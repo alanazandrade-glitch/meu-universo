@@ -1,0 +1,32 @@
+MEU UNIVERSO v3.0 — SUPABASE CONFIGURADO
+
+O projeto Supabase foi criado e o banco já recebeu a tabela public.user_data,
+políticas RLS, permissões autenticadas, trigger updated_at e publicação Realtime.
+
+Projeto:
+- Nome: meu-universo
+- Região: South America (São Paulo)
+- Project URL: https://lmquarqytmojjbwiidkb.supabase.co
+
+O HTML atualizado já vem com a URL e a chave PUBLICÁVEL do projeto preenchidas.
+A chave publicável pode ficar no navegador; nunca coloque uma secret/service_role key
+no HTML, no GitHub ou em qualquer código público.
+
+PRÓXIMOS PASSOS PARA USAR:
+1. Hospede os arquivos em um endereço HTTPS (ex.: GitHub Pages, Netlify ou Vercel).
+   PWA/service worker não funciona plenamente abrindo o HTML por file://.
+2. Abra o site, clique em Sincronizar e use Criar conta com seu e-mail e senha.
+3. Se a confirmação de e-mail estiver habilitada, confirme o e-mail antes de entrar.
+4. Em outro dispositivo, abra o mesmo endereço do site e entre com a mesma conta.
+5. Mantenha backups JSON periódicos como precaução.
+
+SEGURANÇA:
+- RLS está ativado e cada usuário só acessa seu próprio registro.
+- Usuários anônimos não têm acesso à tabela.
+- A chave service_role/secret nunca deve ser compartilhada.
+- A configuração de URL de redirecionamento de Auth deve ser ajustada no Dashboard
+  depois que você definir o endereço HTTPS definitivo do site.
+
+NOTA:
+A sincronização depende de autenticação e hospedagem HTTPS. O banco está configurado,
+mas o cadastro inicial e o primeiro login ainda precisam ser feitos por você.

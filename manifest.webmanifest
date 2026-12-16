@@ -1,0 +1,10 @@
+{
+  "name": "Meu Universo — Agenda pessoal",
+  "short_name": "Meu Universo",
+  "description": "Sua agenda pessoal e organização em um só lugar.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f2ed",
+  "theme_color": "#f5f2ed",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
