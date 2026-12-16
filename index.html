@@ -109,13 +109,15 @@ if(notebookForm)notebookForm.addEventListener('submit',async e=>{e.preventDefaul
 document.addEventListener('change',e=>{const t=e.target.closest('[data-feature-status]');if(t){const [k,rid]=t.dataset.featureStatus.split('|'),item=featureArr(k).find(x=>x.id===rid);if(item){item.status=t.value;save()}}});
 const baseFeatureSubmit=document.querySelectorAll('.feature-form');
 baseFeatureSubmit.forEach(form=>{if(form.dataset.featureForm==='questions')form.addEventListener('submit',()=>{const fd=new FormData(form),n=Number(fd.get('value')),a=Number(fd.get('extra'));if(n>0&&a<=n){const ratio=a/n,days=ratio<.6?1:ratio<.8?3:7,due=new Date(today);due.setDate(due.getDate()+days);setTimeout(()=>{featureArr('reviews').push({id:id(),title:String(fd.get('title')||'Revisão').trim(),date:iso(due),status:'Agendada',detail:'Revisão sugerida automaticamente após '+Math.round(ratio*100)+'% de acertos.'});save();toast('Próxima revisão sugerida para '+fmt(iso(due))+'.')},0)}},true)});
-\n
+
+
 /* Metas com etapas marcáveis */
 const goalForm=document.querySelector('[data-feature-form="goals"]');
 if(goalForm)goalForm.addEventListener('submit',()=>{const raw=String(new FormData(goalForm).get('detail')||'');const stages=raw.split(';').map(x=>x.trim()).filter(Boolean);setTimeout(()=>{const g=featureArr('goals').at(-1);if(g&&stages.length){g.stages=stages.map(title=>({title,done:false}));save()}},0)},true);
 const previousEnhancedRender=renderFeatures;
 renderFeatures=function(){previousEnhancedRender();const host=document.querySelector('[data-feature-list="goals"]');if(host){host.querySelectorAll('[data-feature-edit^="goals|"]').forEach(btn=>{const g=featureArr('goals').find(x=>x.id===btn.dataset.featureEdit.split('|')[1]);if(!g?.stages?.length)return;const wrap=document.createElement('div');wrap.className='goal-stages';wrap.innerHTML='<small>Etapas · '+g.stages.filter(x=>x.done).length+'/'+g.stages.length+'</small>'+g.stages.map((st,i)=>'<label class="habit-check"><input type="checkbox" data-goal-stage="'+g.id+'|'+i+'" '+(st.done?'checked':'')+'> '+safeText(st.title)+'</label>').join('')+'<div class="feature-progress"><i style="width:'+Math.round(g.stages.filter(x=>x.done).length/g.stages.length*100)+'%"></i></div>';btn.closest('.feature-item').appendChild(wrap)})}};
 document.addEventListener('change',e=>{const c=e.target.closest('[data-goal-stage]');if(!c)return;const [gid,idx]=c.dataset.goalStage.split('|'),g=featureArr('goals').find(x=>x.id===gid);if(g?.stages?.[Number(idx)]){g.stages[Number(idx)].done=c.checked;save()}});
-\nconst hour=new Date().getHours();$('#welcomeTitle').innerHTML=(hour<12?'Bom dia.':hour<18?'Boa tarde.':'Boa noite.')+' ✨<br>Vamos organizar seu dia?';renderAll();initCloud();window.addEventListener('focus',()=>{if(sb&&sbUser)pullCloud()});if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+
+const hour=new Date().getHours();$('#welcomeTitle').innerHTML=(hour<12?'Bom dia.':hour<18?'Boa tarde.':'Boa noite.')+' ✨<br>Vamos organizar seu dia?';renderAll();initCloud();window.addEventListener('focus',()=>{if(sb&&sbUser)pullCloud()});if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
 })();
 </script></body></html>
