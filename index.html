@@ -1089,6 +1089,59 @@ a{color:#536f62}
  #page-inicio .pom-dial{width:142px!important;height:142px!important}
 }
 </style>
+<style id="mu-home-pomodoro-rail-and-habits-row">
+/* Início: Pomodoro em trilho lateral independente; cartões alinhados na área principal */
+@media(min-width:1101px){
+ body.mu-home-active .main{
+  width:100%!important;max-width:none!important;
+  padding-left:250px!important;padding-right:clamp(18px,2.5vw,42px)!important;
+ }
+ #page-inicio .mu-main>.pomodoro-card{
+  position:fixed!important;left:12px!important;top:91px!important;
+  width:214px!important;max-width:214px!important;min-width:0!important;
+  height:calc(100vh - 105px)!important;max-height:700px!important;
+  margin:0!important;padding:16px 12px 12px!important;
+  z-index:30!important;align-self:stretch!important;
+  display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+  border:1px solid #e9dfd2!important;border-radius:20px!important;
+  background:linear-gradient(155deg,#fffaf1,#f2e9dc)!important;
+  box-shadow:0 5px 22px rgba(91,73,50,.08)!important;
+ }
+ #page-inicio .pom-card-head{flex-wrap:wrap!important}
+ #page-inicio .pom-card-head select{max-width:100%!important;width:100%!important}
+ #page-inicio .pom-dial{width:145px!important;height:145px!important;margin:20px auto 14px!important}
+ #page-inicio .pom-dial strong{font-size:29px!important}
+ #page-inicio .pom-presets{margin-top:15px!important}
+ #page-inicio .pom-round-controls{margin:12px 0 15px!important}
+ #page-inicio .pom-bottom-tabs{margin-top:2px!important}
+ #page-inicio .pom-footer{display:flex!important;flex-direction:column!important;gap:9px!important;margin-top:12px!important}
+ #page-inicio .pom-footer .focus-history{width:100%!important;justify-content:space-around!important}
+}
+#page-inicio .mu-top{
+ display:grid!important;grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr)!important;
+ grid-template-areas:"mood tasks"!important;gap:14px!important;align-items:stretch!important;
+}
+#page-inicio .mu-top>.mu-mood{grid-area:mood!important;order:0!important}
+#page-inicio .mu-top>.mu-tasks{grid-area:tasks!important;order:0!important}
+#page-inicio .mu-main{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ grid-template-areas:"habits reminders water"!important;gap:14px!important;align-items:stretch!important;
+}
+#page-inicio .mu-main>.mu-habits{grid-area:habits!important;grid-column:auto!important;grid-row:auto!important;order:0!important;min-width:0!important}
+#page-inicio .mu-main>.mu-side{grid-area:reminders!important;grid-column:auto!important;grid-row:auto!important;order:0!important;display:block!important;min-width:0!important}
+#page-inicio .mu-main>.mu-water{grid-area:water!important;grid-column:auto!important;grid-row:auto!important;order:0!important;min-width:0!important}
+#page-inicio .mu-main>.pomodoro-card{order:0!important}
+#page-inicio .mu-side>.mu-reminders{height:100%!important;min-width:0!important}
+@media(max-width:1100px){
+ body.mu-home-active .main{padding-left:clamp(16px,2.5vw,42px)!important}
+ #page-inicio .mu-main{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-areas:"habits reminders" "water water" "focus focus"!important}
+ #page-inicio .mu-main>.pomodoro-card{position:relative!important;left:auto!important;top:auto!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;grid-area:focus!important;margin:0!important}
+}
+@media(max-width:680px){
+ #page-inicio .mu-top{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"mood" "tasks"!important}
+ #page-inicio .mu-main{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"habits" "reminders" "water" "focus"!important}
+}
+</style>
 </head>
 <body><div class="app">
 <aside class="sidebar" id="sidebar"><div class="brand agenda-brand"><button class="brand-mark profile-avatar" id="profilePhotoBtn" title="Adicionar ou trocar foto" aria-label="Adicionar ou trocar foto">＋</button><input id="profilePhotoInput" type="file" accept="image/*" hidden><div class="agenda-brand-copy"><h1>AGENDA</h1><small>seu universo pessoal</small><button class="text-btn" id="profilePhotoEdit" style="font-size:11px;padding:2px 0">Adicionar foto</button></div></div>
