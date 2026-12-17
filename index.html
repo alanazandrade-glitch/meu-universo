@@ -308,9 +308,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 #muLayoutToolbar button{border:1px solid #eadfe0;background:#fff;border-radius:20px;padding:8px 13px;color:#78666b;font-size:11px}
 #muLayoutToolbar button.primary{background:#b98293;color:#fff;border-color:#b98293}
 .layout-edit-mode .mu-layout-item{position:relative;outline:1px dashed #c995a5!important;outline-offset:3px;transition:outline-color .15s}
-.mu-layout-tools{display:none;position:absolute;z-index:5;top:7px;right:7px;gap:4px;align-items:center;padding:4px;background:#fffdfc;border:1px solid #eadfe0;border-radius:11px;box-shadow:0 3px 12px #4b303012}
+.mu-layout-tools{display:none;position:absolute;z-index:5;top:7px;right:7px;gap:5px;align-items:center;padding:5px;background:#fffdfc;border:1px solid #eadfe0;border-radius:11px;box-shadow:0 3px 12px #4b303012}
 .layout-edit-mode .mu-layout-tools{display:flex}
-.mu-layout-tools button{width:27px;height:27px;border:0;border-radius:8px;background:#f7edef;color:#80636c;font-size:14px;line-height:1}
+.mu-layout-tools button{width:32px;height:32px;border:0;border-radius:8px;background:#f7edef;color:#80636c;font-size:14px;line-height:1}
 .mu-layout-tools button:hover{background:#ead7dd}
 .mu-layout-tools .mu-layout-drag{cursor:grab;touch-action:none}
 .mu-layout-item.mu-layout-dragging{opacity:.42}
@@ -972,8 +972,10 @@ function buildTools(page){
   if(e.querySelector(':scope > .mu-layout-tools'))return;
   const bar=document.createElement('div');bar.className='mu-layout-tools';
   const drag=document.createElement('button');drag.type='button';drag.className='mu-layout-drag';drag.draggable=true;drag.title='Arrastar para reorganizar';drag.setAttribute('aria-label','Arrastar bloco');drag.textContent='⠿';
-  const size=document.createElement('button');size.type='button';size.title='Alternar largura';size.setAttribute('aria-label','Alternar largura do bloco');size.textContent='↔';
-  bar.append(drag,size);e.prepend(bar);
+  const up=document.createElement('button');up.type='button';up.className='mu-layout-up';up.title='Mover bloco para cima';up.setAttribute('aria-label','Mover bloco para cima');up.textContent='↑';
+  const down=document.createElement('button');down.type='button';down.className='mu-layout-down';down.title='Mover bloco para baixo';down.setAttribute('aria-label','Mover bloco para baixo');down.textContent='↓';
+  const size=document.createElement('button');size.type='button';size.className='mu-layout-size';size.title='Alternar largura';size.setAttribute('aria-label','Alternar largura do bloco');size.textContent='↔';
+  bar.append(drag,up,down,size);e.prepend(bar);
  });
 }
 function removeTools(page){const p=document.getElementById('page-'+page);if(!p)return;p.querySelectorAll('.mu-layout-tools').forEach(x=>x.remove());p.querySelectorAll('.mu-layout-item').forEach(e=>{e.classList.remove('mu-layout-item','mu-layout-dragging','mu-layout-over');e.draggable=false})}
@@ -981,7 +983,18 @@ function setMode(on){enabled=on;document.body.classList.toggle('layout-edit-mode
 toggle.addEventListener('click',()=>setMode(!enabled));
 reset.addEventListener('click',()=>{if(!confirm('Restaurar a disposição original desta página?'))return;const all=read();delete all[activeId];write(all);removeTools(activeId);applySaved(activeId);if(enabled)buildTools(activeId)});
 document.addEventListener('click',e=>{
- const size=eventElement(e.target)?.closest('.mu-layout-tools button:not(.mu-layout-drag)');if(size){const card=size.closest('.mu-layout-item');if(!card)return;const wide=card.style.gridColumn==='span 2'||card.style.flex==='1 1 100%';if(wide){card.style.removeProperty('grid-column');card.style.removeProperty('flex')}else{card.style.gridColumn='span 2';card.style.flex='1 1 100%'}savePage(activeId);e.preventDefault();e.stopPropagation()}
+ const control=eventElement(e.target)?.closest('.mu-layout-tools button:not(.mu-layout-drag)');if(!control)return;
+ const card=control.closest('.mu-layout-item');if(!card)return;
+ if(control.classList.contains('mu-layout-up')||control.classList.contains('mu-layout-down')){
+  const siblings=[...card.parentElement.children].filter(el=>el.classList.contains('mu-layout-item'));
+  const index=siblings.indexOf(card),step=control.classList.contains('mu-layout-up')?-1:1,target=siblings[index+step];
+  if(target){if(step<0)target.before(card);else target.after(card);savePage(activeId)}
+ }else if(control.classList.contains('mu-layout-size')){
+  const wide=card.style.gridColumn==='span 2'||card.style.flex==='1 1 100%';
+  if(wide){card.style.removeProperty('grid-column');card.style.removeProperty('flex')}else{card.style.gridColumn='span 2';card.style.flex='1 1 100%'}
+  savePage(activeId);
+ }
+ e.preventDefault();e.stopPropagation();
 });
 document.addEventListener('dragstart',e=>{const h=eventElement(e.target)?.closest('.mu-layout-drag');if(!h||!enabled)return;dragged=h.closest('.mu-layout-item');if(!dragged)return;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragged.dataset.muLayoutKey);dragged.classList.add('mu-layout-dragging')});
 document.addEventListener('dragover',e=>{if(!dragged)return;const target=eventElement(e.target)?.closest('.mu-layout-item');if(!target||target===dragged||target.parentElement!==dragged.parentElement)return;e.preventDefault();target.classList.add('mu-layout-over')});
