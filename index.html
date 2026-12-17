@@ -541,10 +541,4 @@ document.querySelectorAll('[data-stage]').forEach(b=>b.addEventListener('click',
 el('newStudyExamSave').addEventListener('click',()=>{d.exams[d.selectedExam].name=el('newStudyExamName').value.trim()||'Edital';save()});
 render();paint();
 })();
-</script>)),h=Number(f.get('hits'));if(n<1||h<0||h>n){alert('Os acertos devem estar entre zero e o total de questões.');return}d.questions.push({subject:String(f.get('subject')).trim(),total:n,hits:h,date:day()});e.currentTarget.reset();save()});
-document.querySelectorAll('[data-exam]').forEach(b=>b.addEventListener('click',()=>{d.selectedExam=Number(b.dataset.exam);render()}));
-document.querySelectorAll('[data-stage]').forEach(b=>b.addEventListener('click',()=>{d.exams[d.selectedExam].stage=Number(b.dataset.stage);save()}));
-el('newStudyExamSave').addEventListener('click',()=>{d.exams[d.selectedExam].name=el('newStudyExamName').value.trim()||'Edital';save()});
-render();paint();
-})();
 </script>
