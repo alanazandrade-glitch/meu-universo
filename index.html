@@ -348,7 +348,97 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .lumi-mobile-nav button span{font-size:18px;line-height:1.1}.lumi-mobile-nav button.active{color:#fff}.lumi-mobile-nav button.active span{color:#e1a9b7}
 .lumi-mobile-nav .lumi-mobile-add{width:54px;height:54px;min-width:54px;border-radius:50%;background:#ce91a3;color:white;border:4px solid #f8f1f0;font-size:29px;margin-top:-25px;box-shadow:0 4px 10px #251a1d33}
 .home-water-panel{gap:12px}}
-</style></head>
+</style>
+<style id="home-reference-style">
+:root{--home-rose:#c77e96;--home-rose-light:#f6e7eb;--home-sage:#e3f0e9;--home-sage-dark:#83b5a5;--home-sand:#f1efe2;--home-ink:#51484a}
+#lumiPageHeading{display:none}
+#page-inicio{color:var(--home-ink)}
+#page-inicio .home-hero{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:112px;margin:0 0 18px;padding:5px 0 10px}
+#page-inicio .home-hero-copy{display:flex;align-items:center;gap:16px;min-width:0}
+#page-inicio .home-heart{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:15px;background:#f5e3e8;color:#c77e96;font-size:29px}
+#page-inicio .home-hero h2{font-family:Georgia,serif;font-size:clamp(28px,3.5vw,43px);font-weight:400;line-height:1.05;margin:0;color:#514448}
+#page-inicio .home-hero p{font-size:14px;color:#898082;margin:4px 0 0}
+#page-inicio .home-hero small{font-size:13px;color:#8c8284}
+#page-inicio .home-hero-art{height:94px;width:34%;min-width:180px;max-width:390px;position:relative;overflow:hidden;border-radius:3px;background:linear-gradient(105deg,#e7c7bd,#f3ded4 48%,#d8c5ad);display:flex;align-items:flex-end;justify-content:center}
+#page-inicio .home-art-sun{position:absolute;width:110px;height:110px;border-radius:50%;background:#fff2d8;right:20%;top:-58px;opacity:.8}
+#page-inicio .home-art-vase{position:absolute;bottom:10px;left:18%;width:42px;height:57px;border-radius:48% 48% 35% 35%;background:#f8f2e8;color:#b68e91;display:grid;place-items:center;font-size:24px;box-shadow:inset -7px 0 0 #e9dcd0}
+#page-inicio .home-art-cup{position:absolute;bottom:8px;left:48%;font-size:42px;color:#a66f62;filter:drop-shadow(0 3px 2px #7b554433)}
+#page-inicio .home-art-leaf{position:absolute;right:8%;top:4px;font-size:55px;color:#7c9077;transform:rotate(-25deg);opacity:.8}
+#page-inicio .home-top-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(290px,1fr);gap:14px;margin-bottom:14px}
+#page-inicio .home-main-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(260px,.98fr);gap:14px;align-items:start}
+#page-inicio .home-side-stack{display:grid;gap:14px}
+#page-inicio .home-card{background:#fff;border:1px solid #f0e9e8;border-radius:18px;padding:17px 19px;box-shadow:0 6px 20px rgba(95,69,71,.035);min-width:0}
+#page-inicio .home-priorities{background:#fff}
+#page-inicio .home-mood{background:#f7e9ed}
+#page-inicio .home-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+#page-inicio .home-card-head h3{font:400 23px/1.15 Georgia,serif;margin:0;color:#574b4e}
+#page-inicio .home-count{font-size:12px;color:#8d8586;white-space:nowrap}
+#page-inicio .home-edit-link,#page-inicio .home-mini-link{border:1px solid #e4d5d9;background:#fff;border-radius:22px;padding:6px 17px;color:#66585c;font-size:12px}
+#page-inicio .home-priority-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#page-inicio .home-priorities #todayTasks{display:contents}
+#page-inicio .home-priorities #todayTasks .task-row{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:7px;min-height:103px;padding:13px;border:0;border-radius:13px;background:#f7e8ec;position:relative}
+#page-inicio .home-priorities #todayTasks .task-row:nth-child(2){background:#e5f1eb}
+#page-inicio .home-priorities #todayTasks .task-row:nth-child(3){background:#f1f0e4}
+#page-inicio .home-priorities #todayTasks .task-row:nth-child(n+4){display:none}
+#page-inicio .home-priorities #todayTasks .task-check{position:absolute;right:12px;top:12px}
+#page-inicio .home-priorities #todayTasks .task-name{width:100%;padding-top:22px}
+#page-inicio .home-priorities #todayTasks .task-name b{white-space:normal;font-size:13px}
+#page-inicio .home-priorities #todayTasks .task-name small,#page-inicio .home-priorities #todayTasks .tag{display:none}
+#page-inicio .home-priorities #todayTasks .empty{grid-column:1/-1;min-height:100px;display:grid;place-items:center;background:#f8f3f2;border-radius:12px}
+#page-inicio .home-add-link{margin-top:10px;border:0;background:transparent;color:#b96f88;font-size:12px;font-weight:600;padding:4px 2px}
+#page-inicio .home-mood-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#page-inicio .home-mood-options button{display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;background:#fff;border-radius:25px;padding:8px 10px;color:#62575a;font-size:13px}
+#page-inicio .home-mood-options button.selected{border-color:#c77e96;box-shadow:0 0 0 2px #c77e9622}
+#page-inicio .mood-dot{width:14px;height:14px;border-radius:50%;display:inline-block}
+#page-inicio .mood-great{background:#82b8a6}.mood-good{background:#bdd6a8}.mood-neutral{background:#f0e4a4}.mood-tired{background:#efc39f}
+#page-inicio .home-mood-save,#page-inicio .home-add-button,#page-inicio .home-water-add{width:100%;border:0;border-radius:22px;background:var(--home-rose);color:#fff;font-size:12px;font-weight:650;padding:9px 12px;margin-top:10px}
+#page-inicio .home-mood-feedback{font-size:11px;color:#876b74;margin:5px 0 0;min-height:12px}
+#page-inicio .home-main-grid .home-card{min-height:220px}
+#page-inicio .home-tasks{background:#fff}
+#page-inicio .home-habits{background:#e6f1eb}
+#page-inicio .home-task-list{display:grid;gap:7px}
+#page-inicio .home-task-row{display:flex;align-items:center;gap:10px;background:#fbf0f1;border-radius:11px;padding:10px 12px;font-size:13px}
+#page-inicio .home-task-row input{width:17px;height:17px;accent-color:#bd7890}
+#page-inicio .home-task-row.done span{text-decoration:line-through;color:#9d9295}
+#page-inicio .home-task-row .home-task-title{flex:1;min-width:0}
+#page-inicio .home-habit-list{display:grid;gap:7px}
+#page-inicio .home-habits .habit-check{display:flex;align-items:center;gap:10px;padding:9px 11px;background:#fff;border-radius:11px;font-size:13px}
+#page-inicio .home-habits .habit-check input{order:-1;width:18px;height:18px;accent-color:#83b5a5}
+#page-inicio .home-habits .home-habit-icon{display:none}
+#page-inicio .home-progress{height:7px;background:#d6e5dc;border-radius:20px;overflow:hidden;margin:12px 0}
+#page-inicio .home-progress i{display:block;height:100%;width:0;background:#83b5a5;border-radius:20px;transition:width .25s}
+#page-inicio .home-outline-button{width:100%;border:1px solid #d9d3d1;border-radius:22px;background:#fff;color:#62575a;padding:8px;font-size:12px;font-weight:600}
+#page-inicio .home-reminder-list{display:grid;gap:7px}
+#page-inicio .home-reminders .event{background:#fbf6f3;border:0;border-radius:10px;padding:9px;gap:9px}
+#page-inicio .home-reminders .event-time{background:#f5e4e9;color:#6d5960;border-radius:20px;padding:4px 7px;width:auto;min-width:45px;text-align:center}
+#page-inicio .home-reminders .event-line{display:none}
+#page-inicio .home-reminders .event b{font-size:12px}
+#page-inicio .home-reminders .event .text-btn{font-size:0}
+#page-inicio .home-reminders .event .text-btn:after{content:"×";font-size:14px}
+#page-inicio .home-reminders .empty{padding:12px 4px}
+#page-inicio .home-add-small{padding:7px;margin-top:8px}
+#page-inicio .home-water{background:#f2f0e4}
+#page-inicio .home-water .home-card-head{align-items:flex-start;flex-direction:column;gap:4px}
+#page-inicio .home-water .home-count{font-size:11px}
+#page-inicio .water-progress{margin:6px 0 0}
+#page-inicio .home-water-add{background:#9bbcaf;margin-top:8px}
+#page-inicio .home-shortcuts{min-height:0!important}
+#page-inicio .home-shortcut-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#page-inicio .home-shortcut-grid button{border:0;border-radius:20px;background:#fbf0f1;padding:8px 10px;color:#7a626a;font-size:15px;text-align:left}
+#page-inicio .home-shortcut-grid button:nth-child(2){background:#f4eee7}
+#page-inicio .home-shortcut-grid button:nth-child(3){background:#eaf1eb}
+#page-inicio .home-shortcut-grid button:nth-child(4){background:#f2eff3}
+#page-inicio .home-shortcut-grid span{font-size:12px;margin-left:6px}
+#page-inicio .home-focus-details{margin-top:14px;background:#fff;border:1px solid #f0e9e8;border-radius:14px;padding:13px 17px}
+#page-inicio .home-focus-details summary{cursor:pointer;color:#7d6a70;font-size:13px;font-weight:600;list-style:none}
+#page-inicio .home-focus-details summary::-webkit-details-marker{display:none}
+#page-inicio .home-focus-inner{padding:16px 0 4px}
+#page-inicio .home-summary-strip{display:flex;justify-content:center;gap:25px;flex-wrap:wrap;color:#8b8284;font-size:11px;margin-top:14px}
+#page-inicio .home-summary-strip b{color:#6d6264}
+@media(max-width:1000px){#page-inicio .home-main-grid{grid-template-columns:1fr 1fr}#page-inicio .home-side-stack{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){#page-inicio .home-hero{min-height:0}#page-inicio .home-hero-art{display:none}#page-inicio .home-top-grid,#page-inicio .home-main-grid{grid-template-columns:1fr}#page-inicio .home-side-stack{grid-column:auto;grid-template-columns:1fr}#page-inicio .home-card{padding:15px}#page-inicio .home-priorities #todayTasks .task-row{min-height:95px}#page-inicio .home-summary-strip{gap:12px}}
+</style>
+</head>
 <body><div class="app">
 <aside class="sidebar" id="sidebar"><div class="brand"><button class="brand-mark" id="profilePhotoBtn" title="Adicionar ou trocar foto">✧</button><input id="profilePhotoInput" type="file" accept="image/*" hidden><div><h1>lumi<span style="color:#bca47b">✦</span></h1><small>seu universo pessoal</small><button class="text-btn" id="profilePhotoEdit" style="font-size:10px;padding:0">Adicionar foto</button></div></div>
 <div><div class="nav-label">Meu espaço</div><nav class="nav" id="mainNav">
@@ -371,26 +461,80 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="sidebar-bottom lumi-tip"><strong>✦ Dica lumi</strong>Pequenas escolhas hoje constroem grandes conquistas amanhã.<div class="lumi-stilllife" aria-hidden="true"><span>✿</span><i></i><b>☕</b></div></div></aside>
 <main class="main"><div class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><div class="crumb">Meu espaço <span style="color:#c3c3bc">/</span> <span id="breadcrumb">Início</span></div></div><div class="top-actions"><span class="today-pill" id="todayLabel"></span><button class="secondary" id="cloudSettings" title="Configurar sincronização">☁ Sincronizar</button><button class="secondary" id="exportData" title="Exportar backup">↧ Backup</button><button class="icon-btn" id="importDataBtn" title="Importar backup">↥</button><input id="importData" type="file" accept="application/json" hidden><button class="icon-btn" id="quickAdd" title="Adicionar tarefa">＋</button></div></div><header class="lumi-page-heading" id="lumiPageHeading"><div class="lumi-heading-icon" id="lumiHeadingIcon">⌂</div><div><h1 id="lumiHeadingTitle">Início</h1><p id="lumiHeadingSubtitle">Seu espaço, seu ritmo. Organize seu dia com leveza.</p></div></header>
 <section class="page active" id="page-inicio">
-<div class="welcome"><div><div class="eyebrow">SEU ESPAÇO, SEU RITMO</div><h2 id="welcomeTitle">Boa noite, Alana.</h2><p id="todayFocusDate">Hoje é 16 de dezembro de 2026.</p></div><button class="primary" id="newTaskHome">＋ Nova tarefa</button></div>
-<div class="focus-layout">
-<section class="panel focus-panel">
- <div class="panel-head"><div><h3>✦ Área de foco</h3><p>Um passo de cada vez. Concentre-se no que está fazendo.</p></div><span class="focus-mode-label" id="pomModeLabel">POMODORO</span></div>
- <div class="focus-category-row"><label for="focusCategory">Vou focar em</label><select id="focusCategory" class="field"><option>Estudos</option><option>Trabalho</option><option>Vida pessoal</option><option>Leitura</option><option>Organização da casa</option><option>Projeto pessoal</option><option>Outro</option></select></div><div class="pom-modes"><button class="active" data-pom-mode="focus">Foco · 25 min</button><button data-pom-mode="short">Pausa · 5 min</button><button data-pom-mode="long">Pausa longa · 15 min</button></div>
- <div class="pom-clock" id="pomClock" aria-live="off">25:00</div>
- <div class="pom-track"><i id="pomProgress"></i></div>
- <div class="pom-controls"><button class="primary" id="pomStart">▶ Iniciar foco</button><button class="secondary" id="pomReset">↺ Reiniciar</button><span class="pom-rounds" id="pomRounds">0 ciclos concluídos</span></div><div class="focus-history"><div><b id="focusToday">0 min</b><small>Hoje</small></div><div><b id="focusMonth">0 h</b><small>Este mês</small></div><div><b id="focusYear">0 h</b><small>Este ano</small></div></div>
-</section>
-<section class="panel home-habits-panel">
- <div class="panel-head"><div><h3>Hábitos de hoje</h3><p>Marque e acompanhe seu progresso.</p></div><button class="text-btn" data-go="habitos">Editar hábitos →</button></div>
- <div id="homeHabitToday" class="home-habit-list"></div>
- <div class="habit-progress-row"><span id="homeHabitPct">0% concluído</span><div class="progress-track"><div id="homeHabitProgress" class="habit-progress-fill"></div></div></div>
-</section>
-</div>
-<section class="panel home-water-panel"><div><h3>Hidratação</h3><p id="homeWaterText">0 ml de 2000 ml · 0%</p><div class="progress-track"><div id="homeWaterProgress" class="habit-progress-fill"></div></div></div><button class="primary" id="homeWaterAdd">＋ 200 ml</button></section><div class="dashboard-grid home-day-grid">
- <div class="panel"><div class="panel-head"><div><h3>Prioridades e tarefas do dia</h3><p id="agendaDate">O que precisa da sua atenção hoje</p></div><button class="text-btn" data-go="tarefas">Ver todas →</button></div><div class="task-list" id="todayTasks"></div><button class="add-inline" id="newTaskPriority">＋ Adicionar tarefa de hoje</button></div>
- <div class="panel"><div class="panel-head"><div><h3>Compromissos de hoje</h3><p>Seus horários e eventos</p></div><button class="text-btn" data-go="agenda">Abrir agenda →</button></div><div id="todayEvents"></div></div>
-</div>
-<div class="home-summary-strip"><span><b id="statToday">0</b> tarefas hoje</span><span><b id="statDone">0</b> concluídas</span><span><b id="statEvents">0</b> compromissos</span><span><b id="statWeek">0</b> nesta semana</span></div>
+  <div class="home-hero">
+    <div class="home-hero-copy">
+      <span class="home-heart">♡</span>
+      <div><h2 id="welcomeTitle">Bom dia, Alana.</h2><p id="todayFocusDate">Hoje é 17 de dezembro de 2026.</p><small>Hoje é um bom dia para cuidar de você.</small></div>
+    </div>
+    <div class="home-hero-art" aria-hidden="true"><span class="home-art-sun"></span><span class="home-art-vase">✿</span><span class="home-art-cup">☕</span><span class="home-art-leaf">❧</span></div>
+  </div>
+
+  <div class="home-top-grid">
+    <section class="home-card home-priorities">
+      <div class="home-card-head"><h3>Minhas 3 prioridades</h3><button class="home-edit-link" data-go="tarefas">Editar</button></div>
+      <div class="home-priority-list" id="todayTasks"></div>
+      <button class="home-add-link" id="newTaskPriority">＋ Adicionar prioridade</button>
+    </section>
+    <section class="home-card home-mood">
+      <div class="home-card-head"><h3>Como você está hoje?</h3></div>
+      <div class="home-mood-options" id="homeMoodOptions">
+        <button type="button" data-home-mood="Ótimo"><i class="mood-dot mood-great"></i>Ótimo</button>
+        <button type="button" data-home-mood="Bem"><i class="mood-dot mood-good"></i>Bem</button>
+        <button type="button" data-home-mood="Neutro"><i class="mood-dot mood-neutral"></i>Neutro</button>
+        <button type="button" data-home-mood="Cansada"><i class="mood-dot mood-tired"></i>Cansada</button>
+      </div>
+      <button type="button" class="home-mood-save" id="homeMoodSave">Registrar meu dia</button>
+      <p class="home-mood-feedback" id="homeMoodFeedback" aria-live="polite"></p>
+    </section>
+  </div>
+
+  <div class="home-main-grid">
+    <section class="home-card home-tasks">
+      <div class="home-card-head"><h3>Tarefas do dia</h3><span class="home-count" id="statToday">0 de 0</span></div>
+      <div id="homeTaskList" class="home-task-list"></div>
+      <button class="home-add-button" id="newTaskHome">＋ Nova tarefa</button>
+    </section>
+    <section class="home-card home-habits">
+      <div class="home-card-head"><h3>Hábitos de hoje</h3><span class="home-count" id="homeHabitPct">0%</span></div>
+      <div id="homeHabitToday" class="home-habit-list"></div>
+      <div class="home-progress"><i id="homeHabitProgress"></i></div>
+      <button class="home-outline-button" data-go="habitos">Ver todos os hábitos</button>
+    </section>
+    <div class="home-side-stack">
+      <section class="home-card home-reminders">
+        <div class="home-card-head"><h3>Lembretes</h3><button class="home-mini-link" id="newEvent">＋ Novo</button></div>
+        <div id="todayEvents" class="home-reminder-list"></div>
+        <button class="home-add-button home-add-small" data-go="agenda">Abrir agenda</button>
+      </section>
+      <section class="home-card home-water">
+        <div class="home-card-head"><h3>Hidratação</h3><span class="home-count" id="homeWaterText">0 ml de 2.000 ml</span></div>
+        <div class="home-progress water-progress"><i id="homeWaterProgress"></i></div>
+        <button class="home-water-add" id="homeWaterAdd">＋ 200 ml de água</button>
+      </section>
+      <section class="home-card home-shortcuts">
+        <div class="home-card-head"><h3>Atalhos</h3></div>
+        <div class="home-shortcut-grid">
+          <button data-go="saude">♡ <span>Saúde</span></button>
+          <button data-go="hobbies">▧ <span>Filmes</span></button>
+          <button data-go="autocuidado">✿ <span>Autocuidado</span></button>
+          <button data-go="notas">⌁ <span>Notas</span></button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <details class="home-focus-details">
+    <summary>Área de foco · Pomodoro</summary>
+    <div class="home-focus-inner">
+      <div class="panel-head"><div><h3>Um passo de cada vez</h3><p>Concentre-se no que está fazendo.</p></div><span class="focus-mode-label" id="pomModeLabel">POMODORO</span></div>
+      <div class="focus-category-row"><label for="focusCategory">Vou focar em</label><select id="focusCategory" class="field"><option>Estudos</option><option>Trabalho</option><option>Vida pessoal</option><option>Leitura</option><option>Organização da casa</option><option>Projeto pessoal</option><option>Outro</option></select></div>
+      <div class="pom-modes"><button class="active" data-pom-mode="focus">Foco · 25 min</button><button data-pom-mode="short">Pausa · 5 min</button><button data-pom-mode="long">Pausa longa · 15 min</button></div>
+      <div class="pom-clock" id="pomClock">25:00</div><div class="pom-track"><i id="pomProgress"></i></div>
+      <div class="pom-controls"><button class="primary" id="pomStart">▶ Iniciar foco</button><button class="secondary" id="pomReset">↺ Reiniciar</button><span class="pom-rounds" id="pomRounds">0 ciclos concluídos</span></div>
+      <div class="focus-history"><div><b id="focusToday">0 min</b><small>Hoje</small></div><div><b id="focusMonth">0 h</b><small>Este mês</small></div><div><b id="focusYear">0 h</b><small>Este ano</small></div></div>
+    </div>
+  </details>
+  <div class="home-summary-strip"><span><b id="statDone">0</b> concluídas</span><span><b id="statEvents">0</b> compromissos</span><span><b id="statWeek">0</b> nesta semana</span></div>
 </section><section class="page" id="page-tarefas"><div class="section-title"><div class="eyebrow">ORGANIZE E REALIZE</div><h2>Minhas tarefas</h2><p>Pequenas ações, grandes progressos.</p></div><div class="toolbar"><input class="field" id="taskSearch" placeholder="Buscar tarefa..." style="flex:1;min-width:170px"><select class="field" id="taskFilter"><option value="all">Todas as tarefas</option><option value="open">Pendentes</option><option value="done">Concluídas</option></select><select class="field" id="taskArea"><option value="all">Todas as áreas</option><option value="estudos">Estudos</option><option value="financas">Finanças</option><option value="saude">Saúde</option><option value="casa">Casa</option><option value="trabalho">Trabalho</option><option value="autocuidado">Autocuidado</option><option value="pessoal">Pessoal</option></select><button class="primary" id="newTask">＋ Adicionar</button></div><div class="panel"><div class="task-list" id="allTasks"></div></div></section>
 <section class="page" id="page-agenda"><div class="section-title"><div class="eyebrow">SEUS COMPROMISSOS</div><h2>Agenda</h2><p>Visualize seus dias e reserve tempo para o que importa.</p></div><div class="panel calendar"><div class="cal-head"><h3 id="monthTitle"></h3><div class="cal-controls"><button id="prevMonth">‹</button><button id="todayMonth">Hoje</button><button id="weekToggle">Semana</button><button id="nextMonth">›</button></div></div><div class="calendar-grid" id="calendarGrid"></div><div class="week-planner panel" style="margin-top:12px"><div class="panel-head"><h3>Planejamento semanal · 2027</h3><div class="cal-controls"><button id="weekPrev" type="button">‹</button><select id="weekSelect" class="field"></select><button id="weekNext" type="button">›</button></div></div><p id="weekRangeLabel" class="muted-caption"></p><div class="form-grid"><label class="form-group">Foco da semana<input class="field" id="weekFocus"></label><label class="form-group">Prioridade<input class="field" id="weekPriority"></label></div><div id="weekView" class="week-view"></div><label class="form-group">Notas da semana<textarea class="field" id="weekNotes" rows="2"></textarea></label><button class="secondary" id="weekAddTask" type="button">＋ Tarefa nesta semana</button></div></div><div class="panel" style="margin-top:15px"><div class="panel-head"><div><h3 id="selectedDateTitle">Compromissos</h3><p>Selecione um dia no calendário para consultar.</p></div><button class="secondary" id="newEvent">＋ Compromisso</button></div><div id="selectedEvents"></div></div></section>
 <section class="page" id="page-estudos"><div class="study-top-layout"><section class="study-pomodoro panel"><div class="study-digital-timer"><div><strong id="newStudyDays">00</strong><small>DIAS</small></div><b>:</b><div><strong id="newStudyHours">00</strong><small>HORAS</small></div><b>:</b><div><strong id="newStudyMins">25</strong><small>MIN</small></div><b>:</b><div><strong id="newStudySecs">00</strong><small>SEG</small></div></div><p class="study-timer-caption">timer pomodoro da área de foco</p><div class="study-mode-tabs"><button class="active" data-study-mode="focus">Foco 25 min</button><button data-study-mode="short">Pausa 5 min</button><button data-study-mode="long">Pausa 15 min</button></div><div class="study-timer-actions"><button class="primary" id="newStudyStart">▶ Iniciar foco</button><button class="secondary" id="newStudyReset">↺ Reiniciar</button><button class="secondary" id="newStudyFinish" disabled>✓ Finalizar estudo</button></div><div class="study-timer-footer"><span id="newStudyCycles">0 ciclos hoje</span><span id="newStudyToday">Hoje: 0 min</span></div></section><section class="study-exam-panel panel"><div class="study-exam-head"><h3>Progresso do edital atual:</h3><div class="study-exam-steps"><button data-stage="0"><small>Autorizado</small><i>✓</i></button><button data-stage="1"><small>Publicado</small><i>✓</i></button><button data-stage="2"><small>Em Andamento</small><i>✓</i></button><button data-stage="3"><small>Finalizado</small><i>✓</i></button></div></div><div class="study-exam-buttons"><button data-exam="0">Edital 1</button><button data-exam="1">Edital 2</button><button data-exam="2">Edital 4</button><button data-exam="3">Edital 3</button></div><div class="study-exam-edit"><input id="newStudyExamName" placeholder="Nome do edital selecionado"><button class="secondary" id="newStudyExamSave">Salvar edital</button></div></section></div><div id="newStudySubjectList"><div class="study-subject-title"><h3>Minhas Disciplinas:</h3><button class="primary" id="newStudyAddSubject">＋ Adicionar disciplina</button></div><div class="study-subject-grid" id="newStudySubjects"></div></div><section class="study-subject-detail panel" id="newStudySubjectDetail" hidden><button class="secondary" id="newStudyDetailBack">← Voltar às disciplinas</button><h2 id="newStudyDetailTitle"></h2><p id="newStudyDetailProgress"></p><div class="study-detail-track"><i id="newStudyDetailBar"></i></div><div id="newStudyTopicList"></div><div class="study-topic-adder"><h3>Adicionar tópicos</h3><textarea id="newStudyTopicPaste" placeholder="Cole um ou vários tópicos, um por linha."></textarea><button class="primary" id="newStudyTopicAdd">Adicionar tópicos</button></div></section><div class="study-progress-summary"><div><b>Desempenho nas questões:</b><div class="study-summary-track"><i id="newStudyAccuracyBar"></i></div><strong id="newStudyAccuracyLabel">0%</strong></div><div><b>Conclusão de Tópicos:</b><div class="study-summary-track"><i id="newStudyTopicsBar"></i></div><strong id="newStudyTopicsLabel">0%</strong></div><div><b>Progresso Geral:</b><div class="study-summary-track"><i id="newStudyOverallBar"></i></div><strong id="newStudyOverallLabel">0%</strong></div></div><section class="study-review-panel panel"><div class="study-review-head"><h3>Revisão e desempenho</h3><span id="newStudyHoursLabel">0h 00min estudados neste mês</span></div><form id="newStudyQuestionForm"><input name="subject" placeholder="Disciplina / assunto" required><input name="total" type="number" min="1" placeholder="Questões" required><input name="hits" type="number" min="0" placeholder="Acertos" required><button class="primary" type="submit">Registrar questões</button></form><p id="newStudyAdvice">Registre suas questões para descobrir onde concentrar suas revisões.</p></section></section><section class="page" id="page-financas"><div class="section-title"><div class="eyebrow">CLAREZA SOBRE SEU DINHEIRO</div><h2>Finanças</h2><p>Registre movimentações e acompanhe suas escolhas financeiras.</p></div><section class="panel finance-insights"><div class="panel-head"><div><h3>Para onde está indo seu dinheiro?</h3><p>Análise automática das despesas por categoria.</p></div><label>Mês <input id="financeInsightMonth" class="field" type="month"></label></div><div class="finance-insight-kpis"><div><small>Maior categoria</small><b id="financeTopCategory">—</b></div><div><small>Gasto no mês</small><b id="financeMonthSpent">R$ 0,00</b></div><div><small>Comprometimento da receita</small><b id="financeCommitment">—</b></div></div><div class="finance-analysis-grid"><div><h4>Despesas por categoria</h4><div id="financeBreakdown"></div></div><div><h4>Leitura inteligente</h4><div id="financeAdvice" class="finance-advice">Adicione lançamentos para receber uma análise.</div></div></div></section><div class="stats">
