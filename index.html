@@ -936,6 +936,7 @@ render();paint();
 const KEY='meuUniverso.layouts.manual.v1',toolbar=document.getElementById('muLayoutToolbar'),toggle=document.getElementById('muLayoutToggle'),reset=document.getElementById('muLayoutReset');
 if(!toolbar||!toggle||!reset)return;
 let enabled=false,dragged=null,activeId='inicio';
+const eventElement=target=>target instanceof Element?target:(target?.parentElement instanceof Element?target.parentElement:null);
 const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return {}}};
 const write=d=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch{}};
 const pageId=p=>(p?.id||'page-inicio').replace(/^page-/,'');
@@ -980,17 +981,17 @@ function setMode(on){enabled=on;document.body.classList.toggle('layout-edit-mode
 toggle.addEventListener('click',()=>setMode(!enabled));
 reset.addEventListener('click',()=>{if(!confirm('Restaurar a disposição original desta página?'))return;const all=read();delete all[activeId];write(all);removeTools(activeId);applySaved(activeId);if(enabled)buildTools(activeId)});
 document.addEventListener('click',e=>{
- const size=e.target.closest('.mu-layout-tools button:not(.mu-layout-drag)');if(size){const card=size.closest('.mu-layout-item');if(!card)return;const wide=card.style.gridColumn==='span 2'||card.style.flex==='1 1 100%';if(wide){card.style.removeProperty('grid-column');card.style.removeProperty('flex')}else{card.style.gridColumn='span 2';card.style.flex='1 1 100%'}savePage(activeId);e.preventDefault();e.stopPropagation()}
+ const size=eventElement(e.target)?.closest('.mu-layout-tools button:not(.mu-layout-drag)');if(size){const card=size.closest('.mu-layout-item');if(!card)return;const wide=card.style.gridColumn==='span 2'||card.style.flex==='1 1 100%';if(wide){card.style.removeProperty('grid-column');card.style.removeProperty('flex')}else{card.style.gridColumn='span 2';card.style.flex='1 1 100%'}savePage(activeId);e.preventDefault();e.stopPropagation()}
 });
-document.addEventListener('dragstart',e=>{const h=e.target.closest('.mu-layout-drag');if(!h||!enabled)return;dragged=h.closest('.mu-layout-item');if(!dragged)return;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragged.dataset.muLayoutKey);dragged.classList.add('mu-layout-dragging')});
-document.addEventListener('dragover',e=>{if(!dragged)return;const target=e.target.closest('.mu-layout-item');if(!target||target===dragged||target.parentElement!==dragged.parentElement)return;e.preventDefault();target.classList.add('mu-layout-over')});
-document.addEventListener('dragleave',e=>{const target=e.target.closest?.('.mu-layout-item');if(target)target.classList.remove('mu-layout-over')});
+document.addEventListener('dragstart',e=>{const h=eventElement(e.target)?.closest('.mu-layout-drag');if(!h||!enabled)return;dragged=h.closest('.mu-layout-item');if(!dragged)return;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragged.dataset.muLayoutKey);dragged.classList.add('mu-layout-dragging')});
+document.addEventListener('dragover',e=>{if(!dragged)return;const target=eventElement(e.target)?.closest('.mu-layout-item');if(!target||target===dragged||target.parentElement!==dragged.parentElement)return;e.preventDefault();target.classList.add('mu-layout-over')});
+document.addEventListener('dragleave',e=>{const target=eventElement(e.target)?.closest('.mu-layout-item');if(target)target.classList.remove('mu-layout-over')});
 document.addEventListener('drop',e=>{if(!dragged)return;const target=e.target.closest('.mu-layout-item');if(!target||target===dragged||target.parentElement!==dragged.parentElement)return;e.preventDefault();const rect=target.getBoundingClientRect(),after=(e.clientY-rect.top)>rect.height/2;if(after)target.after(dragged);else target.before(dragged);savePage(activeId)});
 document.addEventListener('dragend',()=>{if(dragged)dragged.classList.remove('mu-layout-dragging');document.querySelectorAll('.mu-layout-over').forEach(x=>x.classList.remove('mu-layout-over'));dragged=null});
 function syncPage(){const p=document.querySelector('.page.active');if(!p)return;const next=pageId(p);if(next===activeId){applySaved(next);if(enabled)buildTools(next);return}if(enabled)removeTools(activeId);activeId=next;applySaved(next);if(enabled)buildTools(next)}
 const observer=new MutationObserver(()=>{syncPage();if(enabled){applySaved(activeId);buildTools(activeId)}});
 document.querySelectorAll('.page').forEach(p=>observer.observe(p,{attributes:true,attributeFilter:['class']}));
-document.addEventListener('click',e=>{if(e.target.closest('[data-page],[data-go]'))setTimeout(syncPage,80)});
+document.addEventListener('click',e=>{if(eventElement(e.target)?.closest('[data-page],[data-go]'))setTimeout(syncPage,80)});
 applySaved(activeId);
 })();
 </script>
