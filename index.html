@@ -975,7 +975,7 @@ function buildTools(page){
   bar.append(drag,size);e.prepend(bar);
  });
 }
-function removeTools(page){const p=document.getElementById('page-'+page);if(!p)return;p.querySelectorAll('.mu-layout-tools').forEach(x=>x.remove());p.querySelectorAll('.mu-layout-item').forEach(e=>{e.classList.remove('mu-layout-item','mu-layout-dragging','mu-layout-over');e.removeAttribute('data-mu-layout-key');e.draggable=false})}
+function removeTools(page){const p=document.getElementById('page-'+page);if(!p)return;p.querySelectorAll('.mu-layout-tools').forEach(x=>x.remove());p.querySelectorAll('.mu-layout-item').forEach(e=>{e.classList.remove('mu-layout-item','mu-layout-dragging','mu-layout-over');e.draggable=false})}
 function setMode(on){enabled=on;document.body.classList.toggle('layout-edit-mode',on);toggle.classList.toggle('primary',on);toggle.textContent=on?'✓ Concluir ajustes':'✥ Ajustar layout';reset.hidden=!on;const page=document.querySelector('.page.active');activeId=pageId(page);if(on){applySaved(activeId);buildTools(activeId)}else removeTools(activeId)}
 toggle.addEventListener('click',()=>setMode(!enabled));
 reset.addEventListener('click',()=>{if(!confirm('Restaurar a disposição original desta página?'))return;const all=read();delete all[activeId];write(all);removeTools(activeId);applySaved(activeId);if(enabled)buildTools(activeId)});
@@ -987,9 +987,10 @@ document.addEventListener('dragover',e=>{if(!dragged)return;const target=e.targe
 document.addEventListener('dragleave',e=>{const target=e.target.closest?.('.mu-layout-item');if(target)target.classList.remove('mu-layout-over')});
 document.addEventListener('drop',e=>{if(!dragged)return;const target=e.target.closest('.mu-layout-item');if(!target||target===dragged||target.parentElement!==dragged.parentElement)return;e.preventDefault();const rect=target.getBoundingClientRect(),after=(e.clientY-rect.top)>rect.height/2;if(after)target.after(dragged);else target.before(dragged);savePage(activeId)});
 document.addEventListener('dragend',()=>{if(dragged)dragged.classList.remove('mu-layout-dragging');document.querySelectorAll('.mu-layout-over').forEach(x=>x.classList.remove('mu-layout-over'));dragged=null});
-function syncPage(){const p=document.querySelector('.page.active');if(!p)return;const next=pageId(p);if(next===activeId){if(enabled){applySaved(next);buildTools(next)}return}if(enabled)removeTools(activeId);activeId=next;if(enabled){applySaved(next);buildTools(next)}}
+function syncPage(){const p=document.querySelector('.page.active');if(!p)return;const next=pageId(p);if(next===activeId){applySaved(next);if(enabled)buildTools(next);return}if(enabled)removeTools(activeId);activeId=next;applySaved(next);if(enabled)buildTools(next)}
 const observer=new MutationObserver(()=>{syncPage();if(enabled){applySaved(activeId);buildTools(activeId)}});
 document.querySelectorAll('.page').forEach(p=>observer.observe(p,{attributes:true,attributeFilter:['class']}));
 document.addEventListener('click',e=>{if(e.target.closest('[data-page],[data-go]'))setTimeout(syncPage,80)});
+applySaved(activeId);
 })();
 </script>
