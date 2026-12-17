@@ -301,7 +301,24 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .pixel-page-title{min-height:82px}.pixel-mini-preview{display:grid;grid-template-columns:repeat(20,12px);gap:3px;max-width:270px}.pixel-mini-preview i{width:12px;height:12px;border-radius:3px;background:#e5eee8}.pixel-toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border-radius:16px;padding:12px 18px;margin-bottom:14px}.pixel-toolbar>strong{font:18px Georgia,serif;white-space:nowrap}.pixel-toolbar #pixelLegend{display:flex;gap:7px;flex:1;flex-wrap:wrap}.pixel-toolbar #pixelLegend button{border:0;background:#fbf0ef;border-radius:22px;padding:8px 13px;font-size:12px}.pixel-toolbar #pixelLegend button.active{outline:2px solid #b97d94}.pixel-toolbar #pixelLegend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:middle}.pixel-calendar-panel{padding:14px 18px;margin:0}.pixel-days-head,.pixel-month-row{display:grid;grid-template-columns:75px repeat(31,minmax(0,1fr));gap:4px;align-items:center}.pixel-days-head{margin-bottom:7px}.pixel-days-head span{text-align:center;color:#92868a;font-size:10px}.pixel-month-row{margin:5px 0}.pixel-month-label{font:16px Georgia,serif;color:#6a5b61}.pixel-cell{aspect-ratio:1;min-width:0;padding:0;border:1px solid #f0e7e5;border-radius:4px;background:#fbf1ef;cursor:pointer}.pixel-cell:disabled{opacity:.25;cursor:default}.pixel-cell:hover:not(:disabled){outline:2px solid #bd8297;outline-offset:1px}.pixel-foot{font-size:11px;color:#94888c;margin:12px 0 0 75px}
 @media(max-width:950px){.pdf-columns{grid-template-columns:1fr}.notes-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.pixel-days-head,.pixel-month-row{grid-template-columns:48px repeat(31,minmax(0,1fr));gap:2px}.pixel-month-label{font-size:12px}.pixel-cell{border-radius:2px}}
 @media(max-width:650px){#page-pdfs .pdf-page-title,#page-notas .notes-page-title,#page-pixels .pixel-page-title{align-items:flex-start;flex-direction:column}.pdf-kpis{width:100%;min-width:0}.notes-cards{grid-template-columns:1fr}.notes-quick-row{flex-wrap:wrap}.notes-quick-row textarea{flex-basis:100%}.pixel-toolbar{align-items:flex-start}.pixel-days-head,.pixel-month-row{grid-template-columns:38px repeat(31,minmax(0,1fr));gap:1px}.pixel-days-head span{font-size:8px}.pixel-cell{border-radius:1px}.pixel-foot{margin-left:38px}}
-\n/* Garantia de renderização das quatro páginas editoriais */\n#page-hobbies.active,#page-pixels.active,#page-notas.active,#page-pdfs.active{display:block!important;visibility:visible!important;opacity:1!important;min-height:60vh!important;height:auto!important;overflow:visible!important}\n#page-hobbies.active>.reading-kpis,#page-hobbies.active>.catalog-assistant,#page-hobbies.active>.reading-library-heading,#page-hobbies.active>#smartLibrary,#page-pixels.active>.pixel-page-title,#page-pixels.active>.pixel-toolbar,#page-pixels.active>.pixel-calendar-panel,#page-notas.active>.notes-page-title,#page-notas.active>.notes-filterbar,#page-notas.active>.notes-cards,#page-notas.active>.notes-quick,#page-pdfs.active>.pdf-page-title,#page-pdfs.active>.pdf-filterbar,#page-pdfs.active>.pdf-columns,#page-pdfs.active>.pdf-backup-tools{display:flex;visibility:visible;opacity:1}\n#page-hobbies.active>.reading-kpis,#page-pixels.active>.pixel-calendar-panel,#page-notas.active>.notes-cards,#page-pdfs.active>.pdf-columns{display:grid}\n#page-pdfs.active .pdf-upload,#page-pdfs.active .pdf-library{display:block}\n</style><style>
+\n/* Garantia de renderização das quatro páginas editoriais */\n#page-hobbies.active,#page-pixels.active,#page-notas.active,#page-pdfs.active{display:block!important;visibility:visible!important;opacity:1!important;min-height:60vh!important;height:auto!important;overflow:visible!important}\n#page-hobbies.active>.reading-kpis,#page-hobbies.active>.catalog-assistant,#page-hobbies.active>.reading-library-heading,#page-hobbies.active>#smartLibrary,#page-pixels.active>.pixel-page-title,#page-pixels.active>.pixel-toolbar,#page-pixels.active>.pixel-calendar-panel,#page-notas.active>.notes-page-title,#page-notas.active>.notes-filterbar,#page-notas.active>.notes-cards,#page-notas.active>.notes-quick,#page-pdfs.active>.pdf-page-title,#page-pdfs.active>.pdf-filterbar,#page-pdfs.active>.pdf-columns,#page-pdfs.active>.pdf-backup-tools{display:flex;visibility:visible;opacity:1}\n#page-hobbies.active>.reading-kpis,#page-pixels.active>.pixel-calendar-panel,#page-notas.active>.notes-cards,#page-pdfs.active>.pdf-columns{display:grid}\n#page-pdfs.active .pdf-upload,#page-pdfs.active .pdf-library{display:block}\n
+/* Editor manual de layout por página */
+#muLayoutToolbar{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+#muLayoutToolbar .mu-layout-status{margin-right:auto;color:#918487;font-size:11px}
+#muLayoutToolbar button{border:1px solid #eadfe0;background:#fff;border-radius:20px;padding:8px 13px;color:#78666b;font-size:11px}
+#muLayoutToolbar button.primary{background:#b98293;color:#fff;border-color:#b98293}
+.layout-edit-mode .mu-layout-item{position:relative;outline:1px dashed #c995a5!important;outline-offset:3px;transition:outline-color .15s}
+.mu-layout-tools{display:none;position:absolute;z-index:5;top:7px;right:7px;gap:4px;align-items:center;padding:4px;background:#fffdfc;border:1px solid #eadfe0;border-radius:11px;box-shadow:0 3px 12px #4b303012}
+.layout-edit-mode .mu-layout-tools{display:flex}
+.mu-layout-tools button{width:27px;height:27px;border:0;border-radius:8px;background:#f7edef;color:#80636c;font-size:14px;line-height:1}
+.mu-layout-tools button:hover{background:#ead7dd}
+.mu-layout-tools .mu-layout-drag{cursor:grab;touch-action:none}
+.mu-layout-item.mu-layout-dragging{opacity:.42}
+.mu-layout-item.mu-layout-over{outline:2px solid #b98293!important}
+.layout-edit-mode .mu-layout-item{padding-top:36px}
+@media(max-width:680px){#muLayoutToolbar{justify-content:flex-start}#muLayoutToolbar .mu-layout-status{flex-basis:100%}.mu-layout-tools{top:5px;right:5px}}
+
+</style><style>
 /* Planner 2027 — identidade editorial */
 :root{--bg:#f7f2ee;--paper:#fffefd;--ink:#302b29;--muted:#89817d;--line:#e9e1dc;--sage:#e7eee8;--sage-ink:#657c6d;--rose:#f2e7e4;--rose-ink:#9a756e;--sand:#f5eddf;--radius:20px}
 body{background:#f7f2ee;color:#302b29}.sidebar{background:#fff;border-right:1px solid #e9e1dc}.brand-mark{background:#b78e84;color:white;border-radius:12px}.brand h1{font-family:Georgia,serif;font-size:19px}.nav button.active{background:#f2e7e4;color:#8b6962}.nav-label{margin-top:12px}.main{max-width:1600px}.panel,.stat,.module-card,.quick-card{border-radius:20px;box-shadow:0 2px 0 #5e473b08;border-color:#e9e1dc}.primary{background:#b58b81}.primary:hover{background:#9f766d}.pixel-grid{display:grid;grid-template-columns:repeat(12,minmax(18px,1fr));gap:5px;max-width:900px;margin:18px auto}.pixel{aspect-ratio:1;border:1px solid #e8e1dc;background:#faf8f5;border-radius:5px;cursor:pointer;min-width:0}.pixel:hover{outline:2px solid #b58b81}.pixel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.pixel-choice{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 11px;font-size:12px}.pixel-choice.active{outline:2px solid #8b7770}.pixel-choice i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}.notes-paper{max-width:1000px;margin:auto;padding:25px 30px;background:repeating-linear-gradient(#fffefd 0,#fffefd 29px,#eae5e0 30px)}.notes-paper textarea{min-height:480px;border:0;background:transparent;line-height:30px;resize:vertical}.notes-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.nav button{padding:9px 12px}.section-title h2{font-family:Georgia,serif;font-weight:500}.section-title h2 i{color:#a98278;font-weight:400}
@@ -527,7 +544,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <button data-page="pdfs"><span class="ico">▧</span>Central de PDFs</button></nav></div>
 
 <div class="sidebar-bottom lumi-tip"><strong>✦ Dica lumi</strong>Pequenas escolhas hoje constroem grandes conquistas amanhã.<div class="lumi-stilllife" aria-hidden="true"><span>✿</span><i></i><b>☕</b></div></div></aside>
-<main class="main"><div class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><div class="crumb">Meu espaço <span style="color:#c3c3bc">/</span> <span id="breadcrumb">Início</span></div></div><div class="top-actions"><span class="today-pill" id="todayLabel"></span><button class="secondary" id="cloudSettings" title="Configurar sincronização">☁ Sincronizar</button><button class="secondary" id="exportData" title="Exportar backup">↧ Backup</button><button class="icon-btn" id="importDataBtn" title="Importar backup">↥</button><input id="importData" type="file" accept="application/json" hidden><button class="icon-btn" id="quickAdd" title="Adicionar tarefa">＋</button></div></div><header class="lumi-page-heading" id="lumiPageHeading"><div class="lumi-heading-icon" id="lumiHeadingIcon">⌂</div><div><h1 id="lumiHeadingTitle">Início</h1><p id="lumiHeadingSubtitle">Seu espaço, seu ritmo. Organize seu dia com leveza.</p></div></header>
+<main class="main"><div class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><div class="crumb">Meu espaço <span style="color:#c3c3bc">/</span> <span id="breadcrumb">Início</span></div></div><div class="top-actions"><span class="today-pill" id="todayLabel"></span><button class="secondary" id="cloudSettings" title="Configurar sincronização">☁ Sincronizar</button><button class="secondary" id="exportData" title="Exportar backup">↧ Backup</button><button class="icon-btn" id="importDataBtn" title="Importar backup">↥</button><input id="importData" type="file" accept="application/json" hidden><button class="icon-btn" id="quickAdd" title="Adicionar tarefa">＋</button></div></div><div id="muLayoutToolbar" aria-label="Organização do layout"><span class="mu-layout-status">Personalize a disposição dos blocos desta página.</span><button type="button" id="muLayoutToggle">✥ Ajustar layout</button><button type="button" id="muLayoutReset" hidden>Restaurar página</button></div><header class="lumi-page-heading" id="lumiPageHeading"><div class="lumi-heading-icon" id="lumiHeadingIcon">⌂</div><div><h1 id="lumiHeadingTitle">Início</h1><p id="lumiHeadingSubtitle">Seu espaço, seu ritmo. Organize seu dia com leveza.</p></div></header>
 <section class="page active" id="page-inicio">
 <div class="mu-hero"><div class="mu-greeting"><span class="mu-heart">♡</span><div><h2 id="welcomeTitle">Bom dia, Alana.</h2><p id="todayFocusDate">Hoje é 17 de dezembro de 2026.</p><small>Hoje é um bom dia para cuidar de você.</small></div></div><div class="mu-stilllife" aria-hidden="true"><span>✿</span><b>☕</b><i>❧</i></div></div>
 <details class="mu-focus"><summary>Área de foco · Pomodoro</summary><div class="panel focus-panel"><div class="panel-head"><div><h3>Um passo de cada vez</h3><p>Concentre-se no que está fazendo.</p></div><span id="pomModeLabel" class="focus-mode-label">POMODORO</span></div><div class="focus-category-row"><label for="focusCategory">Vou focar em</label><select id="focusCategory" class="field"><option>Estudos</option><option>Trabalho</option><option>Vida pessoal</option><option>Leitura</option><option>Organização da casa</option><option>Projeto pessoal</option><option>Outro</option></select></div><div class="pom-modes"><button type="button" class="active" data-pom-mode="focus">Foco · 25 min</button><button type="button" data-pom-mode="short">Pausa · 5 min</button><button type="button" data-pom-mode="long">Pausa longa · 15 min</button></div><div class="pom-clock" id="pomClock">25:00</div><div class="pom-track"><i id="pomProgress"></i></div><div class="pom-controls"><button type="button" class="primary" id="pomStart">▶ Iniciar foco</button><button type="button" class="secondary" id="pomReset">↺ Reiniciar</button><span id="pomRounds">0 ciclos concluídos</span></div><div class="focus-history"><div><b id="focusToday">0 min</b><small>Hoje</small></div><div><b id="focusMonth">0 h</b><small>Este mês</small></div><div><b id="focusYear">0 h</b><small>Este ano</small></div></div></div></details>
@@ -911,4 +928,68 @@ render();paint();
 </script>
 <script>
 (function(){if(window.__muNavFallbackInstalled)return;window.__muNavFallbackInstalled=true;document.addEventListener('click',function(event){const item=event.target&&event.target.closest?event.target.closest('[data-page],[data-go]'):null;if(!item)return;const page=item.getAttribute('data-page')||item.getAttribute('data-go');if(!page)return;const target=document.getElementById('page-'+page);if(target&&target.classList.contains('active'))return;if(typeof window.__muNavigate==='function'){window.__muNavigate(page);return;}if(!target)return;document.querySelectorAll('.page').forEach(p=>{const active=p===target;p.classList.toggle('active',active);p.hidden=!active;if(active)p.removeAttribute('hidden');p.style.setProperty('display',active?'block':'none','important')});document.querySelectorAll('#mainNav button,#areaNav button,#lumiMobileNav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo(0,0);},false)})();
+</script>
+
+<script>
+/* mu-layout-editor-v1: arrastar, redimensionar e salvar a organização de cada página */
+(()=>{'use strict';
+const KEY='meuUniverso.layouts.manual.v1',toolbar=document.getElementById('muLayoutToolbar'),toggle=document.getElementById('muLayoutToggle'),reset=document.getElementById('muLayoutReset');
+if(!toolbar||!toggle||!reset)return;
+let enabled=false,dragged=null,activeId='inicio';
+const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return {}}};
+const write=d=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch{}};
+const pageId=p=>(p?.id||'page-inicio').replace(/^page-/,'');
+const isCandidate=e=>e.matches('.panel,.stat,.module-card,.selfcare-panel,.selfcare-routine-card,.feature-panel,.notes-quick,.notes-list-panel,.pdf-columns>.panel,.pixel-card,.reading-kpi,.reading-card,.habit-card,.goal-card,.finance-card,.health-mini-card,.room-progress-card,.study-subject-card,.note-card,.quick-card,.home-widget,.home-widgets>.panel,.dashboard-grid>.panel,.module-grid>.module-card');
+function parentKey(parent,page){if(parent.id)return page+'|#'+parent.id;let c=parent.classList?.length?[...parent.classList].sort().join('.'):parent.tagName.toLowerCase();return page+'|'+parent.tagName.toLowerCase()+'.'+c}
+function candidates(page){
+ const p=document.getElementById('page-'+page);if(!p)return [];
+ return [...p.querySelectorAll('*')].filter(e=>{
+  if(!isCandidate(e)||!e.parentElement)return false;
+  const d=getComputedStyle(e.parentElement).display;
+  if(d!=='grid'&&d!=='inline-grid'&&d!=='flex'&&d!=='inline-flex')return false;
+  if(e.closest('.mu-layout-tools'))return false;
+  return true;
+ });
+}
+function keyFor(e,page){const par=e.parentElement,base=parentKey(par,page),cls=[...e.classList].filter(x=>!['mu-layout-item'].includes(x)).sort().join('.');const siblings=[...par.children].filter(x=>isCandidate(x)&&[...x.classList].filter(y=>y!=='mu-layout-item').sort().join('.')===cls);return base+'|'+(e.id||cls||e.tagName)+'|'+siblings.indexOf(e)}
+function applySaved(page){
+ const data=read()[page]||{},groups={};
+ candidates(page).forEach(e=>{const pk=parentKey(e.parentElement,page);(groups[pk]??=[]).push(e)});
+ Object.entries(groups).forEach(([pk,items])=>{
+  const order=data.orders?.[pk];if(order?.length){const map=new Map(items.map(e=>[keyFor(e,page),e]));order.forEach(k=>{const el=map.get(k);if(el)el.parentElement.appendChild(el)})}
+ });
+ candidates(page).forEach(e=>{const k=keyFor(e,page),wide=data.widths?.[k];e.classList.add('mu-layout-item');e.dataset.muLayoutKey=k;if(wide){e.style.gridColumn='span 2';e.style.flex='1 1 100%'}else{e.style.removeProperty('grid-column');e.style.removeProperty('flex')}});
+}
+function savePage(page){
+ const all=read(),entry=all[page]||{orders:{},widths:{}},groups={};
+ candidates(page).forEach(e=>{const pk=parentKey(e.parentElement,page);(groups[pk]??=[]).push(keyFor(e,page));const k=keyFor(e,page);if(e.style.gridColumn==='span 2'||e.style.flex==='1 1 100%')entry.widths[k]=true;else delete entry.widths[k]});
+ Object.entries(groups).forEach(([pk,keys])=>entry.orders[pk]=keys);
+ all[page]=entry;write(all);
+}
+function buildTools(page){
+ candidates(page).forEach(e=>{
+  if(e.querySelector(':scope > .mu-layout-tools'))return;
+  const bar=document.createElement('div');bar.className='mu-layout-tools';
+  const drag=document.createElement('button');drag.type='button';drag.className='mu-layout-drag';drag.draggable=true;drag.title='Arrastar para reorganizar';drag.setAttribute('aria-label','Arrastar bloco');drag.textContent='⠿';
+  const size=document.createElement('button');size.type='button';size.title='Alternar largura';size.setAttribute('aria-label','Alternar largura do bloco');size.textContent='↔';
+  bar.append(drag,size);e.prepend(bar);
+ });
+}
+function removeTools(page){const p=document.getElementById('page-'+page);if(!p)return;p.querySelectorAll('.mu-layout-tools').forEach(x=>x.remove());p.querySelectorAll('.mu-layout-item').forEach(e=>{e.classList.remove('mu-layout-item','mu-layout-dragging','mu-layout-over');e.removeAttribute('data-mu-layout-key');e.draggable=false})}
+function setMode(on){enabled=on;document.body.classList.toggle('layout-edit-mode',on);toggle.classList.toggle('primary',on);toggle.textContent=on?'✓ Concluir ajustes':'✥ Ajustar layout';reset.hidden=!on;const page=document.querySelector('.page.active');activeId=pageId(page);if(on){applySaved(activeId);buildTools(activeId)}else removeTools(activeId)}
+toggle.addEventListener('click',()=>setMode(!enabled));
+reset.addEventListener('click',()=>{if(!confirm('Restaurar a disposição original desta página?'))return;const all=read();delete all[activeId];write(all);removeTools(activeId);applySaved(activeId);if(enabled)buildTools(activeId)});
+document.addEventListener('click',e=>{
+ const size=e.target.closest('.mu-layout-tools button:not(.mu-layout-drag)');if(size){const card=size.closest('.mu-layout-item');if(!card)return;const wide=card.style.gridColumn==='span 2'||card.style.flex==='1 1 100%';if(wide){card.style.removeProperty('grid-column');card.style.removeProperty('flex')}else{card.style.gridColumn='span 2';card.style.flex='1 1 100%'}savePage(activeId);e.preventDefault();e.stopPropagation()}
+});
+document.addEventListener('dragstart',e=>{const h=e.target.closest('.mu-layout-drag');if(!h||!enabled)return;dragged=h.closest('.mu-layout-item');if(!dragged)return;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragged.dataset.muLayoutKey);dragged.classList.add('mu-layout-dragging')});
+document.addEventListener('dragover',e=>{if(!dragged)return;const target=e.target.closest('.mu-layout-item');if(!target||target===dragged||target.parentElement!==dragged.parentElement)return;e.preventDefault();target.classList.add('mu-layout-over')});
+document.addEventListener('dragleave',e=>{const target=e.target.closest?.('.mu-layout-item');if(target)target.classList.remove('mu-layout-over')});
+document.addEventListener('drop',e=>{if(!dragged)return;const target=e.target.closest('.mu-layout-item');if(!target||target===dragged||target.parentElement!==dragged.parentElement)return;e.preventDefault();const rect=target.getBoundingClientRect(),after=(e.clientY-rect.top)>rect.height/2;if(after)target.after(dragged);else target.before(dragged);savePage(activeId)});
+document.addEventListener('dragend',()=>{if(dragged)dragged.classList.remove('mu-layout-dragging');document.querySelectorAll('.mu-layout-over').forEach(x=>x.classList.remove('mu-layout-over'));dragged=null});
+function syncPage(){const p=document.querySelector('.page.active');if(!p)return;const next=pageId(p);if(next===activeId){if(enabled){applySaved(next);buildTools(next)}return}if(enabled)removeTools(activeId);activeId=next;if(enabled){applySaved(next);buildTools(next)}}
+const observer=new MutationObserver(()=>{syncPage();if(enabled){applySaved(activeId);buildTools(activeId)}});
+document.querySelectorAll('.page').forEach(p=>observer.observe(p,{attributes:true,attributeFilter:['class'],childList:true,subtree:true}));
+document.addEventListener('click',e=>{if(e.target.closest('[data-page],[data-go]'))setTimeout(syncPage,80)});
+})();
 </script>
