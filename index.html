@@ -604,6 +604,35 @@ body.mu-home-active #lumiPageHeading{display:none!important}
 .pom-footer .focus-history{display:flex;gap:12px}.pom-footer .focus-history div{display:flex;flex-direction:column;align-items:center}.pom-footer .focus-history b{font-size:10px;color:#75634f}.pom-footer .focus-history small{font-size:8px}
 @media(max-width:680px){#page-inicio .pomodoro-card{width:100%;margin:12px 0!important}.pom-dial{width:138px;height:138px}}
 </style>
+<style id="mu-pomodoro-sidebar-placement">
+/* Pomodoro ocupa o espaço anteriormente reservado à Dica lumi */
+.sidebar{gap:12px!important}
+.sidebar .nav{max-height:calc(100vh - 535px)!important;min-height:125px}
+.pomodoro-sidebar-slot{padding:0!important;margin-top:auto!important;background:transparent!important;border:0!important;overflow:visible}
+.pomodoro-sidebar-slot .pomodoro-card{width:100%!important;max-width:none!important;margin:0!important;padding:10px 9px 9px!important;border-radius:18px!important}
+.pomodoro-sidebar-slot .pom-card-head{gap:4px}
+.pomodoro-sidebar-slot .pom-brand{gap:5px}
+.pomodoro-sidebar-slot .pom-brand-mark{width:23px;height:23px;font-size:15px}
+.pomodoro-sidebar-slot .pom-brand b{font-size:11px}
+.pomodoro-sidebar-slot .pom-brand small{font-size:7px}
+.pomodoro-sidebar-slot .pom-card-head select{width:88px;max-width:88px;padding:5px 4px;font-size:9px}
+.pomodoro-sidebar-slot .pom-presets{gap:4px;margin-top:8px}
+.pomodoro-sidebar-slot .pom-presets button{padding:4px 7px;font-size:9px}
+.pomodoro-sidebar-slot .pom-dial{width:112px;height:112px;margin:9px auto 7px;padding:6px}
+.pomodoro-sidebar-slot .pom-dial strong{font-size:23px}
+.pomodoro-sidebar-slot .pom-dial small{font-size:8px}
+.pomodoro-sidebar-slot .pom-round-controls{gap:10px;margin:6px 0 9px}
+.pomodoro-sidebar-slot .pom-round-controls button{width:29px;height:29px;font-size:14px}
+.pomodoro-sidebar-slot .pom-round-controls .pom-play{width:36px;height:36px}
+.pomodoro-sidebar-slot .pom-bottom-tabs{gap:3px}
+.pomodoro-sidebar-slot .pom-bottom-tabs button{padding:6px 3px;font-size:9px}
+.pomodoro-sidebar-slot .pom-footer{display:block;margin-top:8px;text-align:center;font-size:8px}
+.pomodoro-sidebar-slot .pom-footer .focus-history{justify-content:space-around;gap:4px;margin-top:5px}
+.pomodoro-sidebar-slot .pom-footer .focus-history b{font-size:9px}
+.pomodoro-sidebar-slot .pom-footer .focus-history small{font-size:7px}
+@media(max-height:760px){.sidebar .nav{max-height:calc(100vh - 490px)!important}.pomodoro-sidebar-slot .pom-dial{width:94px;height:94px}.pomodoro-sidebar-slot .pom-dial strong{font-size:20px}}
+@media(max-width:900px){.sidebar .nav{max-height:calc(100vh - 500px)!important}}
+</style>
 </head>
 <body><div class="app">
 <aside class="sidebar" id="sidebar"><div class="brand"><button class="brand-mark" id="profilePhotoBtn" title="Adicionar ou trocar foto">✧</button><input id="profilePhotoInput" type="file" accept="image/*" hidden><div><h1>lumi<span style="color:#bca47b">✦</span></h1><small>seu universo pessoal</small><button class="text-btn" id="profilePhotoEdit" style="font-size:10px;padding:0">Adicionar foto</button></div></div>
@@ -624,18 +653,18 @@ body.mu-home-active #lumiPageHeading{display:none!important}
 
 </nav></div>
 
-<div class="sidebar-bottom lumi-tip"><strong>✦ Dica lumi</strong>Pequenas escolhas hoje constroem grandes conquistas amanhã.<div class="lumi-stilllife" aria-hidden="true"><span>✿</span><i></i><b>☕</b></div></div></aside>
-<main class="main"><div class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><div class="crumb">Meu espaço <span style="color:#c3c3bc">/</span> <span id="breadcrumb">Início</span></div></div><div class="top-actions"><span class="today-pill" id="todayLabel"></span><button class="secondary" id="cloudSettings" title="Configurar sincronização">☁ Sincronizar</button><button class="secondary" id="exportData" title="Exportar backup">↧ Backup</button><button class="icon-btn" id="importDataBtn" title="Importar backup">↥</button><input id="importData" type="file" accept="application/json" hidden><button class="icon-btn" id="quickAdd" title="Adicionar tarefa">＋</button></div></div><div id="muLayoutToolbar" aria-label="Organização do layout"><span class="mu-layout-status">Personalize a disposição dos blocos desta página.</span><button type="button" id="muLayoutToggle">✥ Ajustar layout</button><button type="button" id="muLayoutReset" hidden>Restaurar página</button></div><header class="lumi-page-heading" id="lumiPageHeading"><div class="lumi-heading-icon" id="lumiHeadingIcon">⌂</div><div><h1 id="lumiHeadingTitle">Início</h1><p id="lumiHeadingSubtitle">Seu espaço, seu ritmo. Organize seu dia com leveza.</p></div></header>
-<section class="page active" id="page-inicio">
-<div class="mu-hero"><div class="mu-greeting"><span class="mu-heart">♡</span><div><h2 id="welcomeTitle">Bom dia, Alana.</h2><p id="todayFocusDate">Hoje é 17 de dezembro de 2026.</p><small>Hoje é um bom dia para cuidar de você.</small></div></div></div>
-<section class="mu-focus pomodoro-card" aria-label="Pomodoro e cronômetro">
+<div class="sidebar-bottom pomodoro-sidebar-slot"><section class="mu-focus pomodoro-card" aria-label="Pomodoro e cronômetro">
  <div class="pom-card-head"><div class="pom-brand"><span class="pom-brand-mark">◷</span><div><b>Focus</b><small id="pomModeLabel">FOCUS SESSION</small></div></div><select id="focusCategory" aria-label="Categoria do foco"><option>Estudos</option><option>Trabalho</option><option>Vida pessoal</option><option>Leitura</option><option>Organização da casa</option><option>Projeto pessoal</option><option>Outro</option></select></div>
  <div class="pom-presets"><button type="button" class="active" data-pom-mode="focus">25 min</button><button type="button" data-pom-mode="short">5 min</button><button type="button" data-pom-mode="long">15 min</button></div>
  <div class="pom-dial" id="pomClock" style="--pom-progress:0%"><div class="pom-dial-inner"><strong>25:00</strong><small id="pomCaption">focus session</small></div><div id="pomProgress" hidden></div></div>
  <div class="pom-round-controls"><button type="button" id="pomReset" aria-label="Reiniciar" title="Reiniciar">↺</button><button type="button" class="pom-play" id="pomStart" aria-label="Iniciar">▶</button><button type="button" id="pomSkip" aria-label="Avançar sessão" title="Avançar sessão">→</button></div>
  <div class="pom-bottom-tabs"><button type="button" class="active" id="pomTabTimer">Pomodoro</button><button type="button" id="pomTabStopwatch">Stopwatch</button></div>
  <div class="pom-footer"><span id="pomRounds">0 ciclos concluídos</span><div class="focus-history"><div><b id="focusToday">0 min</b><small>Hoje</small></div><div><b id="focusMonth">0 h</b><small>Mês</small></div><div><b id="focusYear">0 h</b><small>Ano</small></div></div></div>
-</section>
+</section></div></aside>
+<main class="main"><div class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><div class="crumb">Meu espaço <span style="color:#c3c3bc">/</span> <span id="breadcrumb">Início</span></div></div><div class="top-actions"><span class="today-pill" id="todayLabel"></span><button class="secondary" id="cloudSettings" title="Configurar sincronização">☁ Sincronizar</button><button class="secondary" id="exportData" title="Exportar backup">↧ Backup</button><button class="icon-btn" id="importDataBtn" title="Importar backup">↥</button><input id="importData" type="file" accept="application/json" hidden><button class="icon-btn" id="quickAdd" title="Adicionar tarefa">＋</button></div></div><div id="muLayoutToolbar" aria-label="Organização do layout"><span class="mu-layout-status">Personalize a disposição dos blocos desta página.</span><button type="button" id="muLayoutToggle">✥ Ajustar layout</button><button type="button" id="muLayoutReset" hidden>Restaurar página</button></div><header class="lumi-page-heading" id="lumiPageHeading"><div class="lumi-heading-icon" id="lumiHeadingIcon">⌂</div><div><h1 id="lumiHeadingTitle">Início</h1><p id="lumiHeadingSubtitle">Seu espaço, seu ritmo. Organize seu dia com leveza.</p></div></header>
+<section class="page active" id="page-inicio">
+<div class="mu-hero"><div class="mu-greeting"><span class="mu-heart">♡</span><div><h2 id="welcomeTitle">Bom dia, Alana.</h2><p id="todayFocusDate">Hoje é 17 de dezembro de 2026.</p><small>Hoje é um bom dia para cuidar de você.</small></div></div></div>
+
 <div class="mu-top"><div class="mu-card mu-tasks"><div class="mu-head"><h3>Tarefas do dia</h3><span id="muTaskCount">0 tarefas</span></div><div id="muTaskMirror"></div><button class="mu-primary" type="button" id="newTaskHome">＋ Nova tarefa</button></div><div class="mu-card mu-mood"><div class="mu-head"><h3>Como você está hoje?</h3></div><div class="mu-moods"><button type="button" data-mu-mood="Ótimo"><i class="great"></i>Ótimo</button><button type="button" data-mu-mood="Bem"><i class="good"></i>Bem</button><button type="button" data-mu-mood="Neutro"><i class="neutral"></i>Neutro</button><button type="button" data-mu-mood="Cansada"><i class="tired"></i>Cansada</button></div><button class="mu-primary" type="button" id="muMoodSave">Registrar meu dia</button><small id="muMoodFeedback" aria-live="polite"></small></div></div>
 <div class="mu-main"><div class="mu-card mu-habits"><div class="mu-head"><h3>Hábitos de hoje</h3><span id="homeHabitPct">0%</span></div><div id="homeHabitToday" class="home-habit-list"></div><div class="mu-progress"><i id="homeHabitProgress"></i></div><button class="mu-outline" type="button" data-go="habitos">Ver todos os hábitos</button></div><div class="mu-side"><div class="mu-card mu-reminders"><div class="mu-head"><h3>Lembretes</h3><button type="button" id="muNewEvent">＋ Novo</button></div><div id="todayEvents"></div><button class="mu-primary" type="button" data-go="agenda">Abrir agenda</button></div></div><div class="mu-card mu-water"><div class="mu-head"><h3>Hidratação</h3><span id="homeWaterText">0 ml de 2.000 ml</span></div><div class="mu-progress"><i id="homeWaterProgress"></i></div><button class="mu-primary" type="button" id="homeWaterAdd">＋ 200 ml de água</button></div></div>
 
