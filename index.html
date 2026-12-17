@@ -1004,6 +1004,91 @@ a{color:#536f62}
 #page-estudos .study-subject-exam-link select{width:100%;max-width:420px;border:1px solid #d9e1dc;border-radius:9px;background:#fff;padding:9px 11px;font:inherit;color:#53675e}
 #page-estudos .study-subject-exam-link small{font-size:9px;color:#89918b}
 </style>
+<style id="mu-top-navigation-and-home-focus-layout">
+/* Navegação principal horizontal no topo */
+.app{display:block!important;min-height:100vh}
+.sidebar#sidebar{
+ position:sticky!important;top:0!important;left:auto!important;z-index:60!important;
+ width:100%!important;height:auto!important;min-height:74px!important;
+ padding:10px clamp(14px,2vw,30px)!important;margin:0!important;
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ gap:clamp(12px,2vw,28px)!important;overflow:visible!important;
+ background:rgba(251,249,245,.97)!important;border:0!important;
+ border-bottom:1px solid var(--line)!important;box-shadow:0 3px 14px rgba(58,48,44,.035)!important;
+}
+.sidebar#sidebar>.brand{flex:0 0 190px!important;padding:0!important;min-width:0}
+.sidebar#sidebar>.brand .brand-mark{width:42px;height:42px;flex:0 0 42px;border-radius:50%}
+.sidebar#sidebar>div:not(.brand):not(.sidebar-bottom){flex:1 1 auto!important;min-width:0!important}
+.sidebar#sidebar .nav-label{display:none!important}
+.sidebar#sidebar .nav{
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ gap:4px!important;max-height:none!important;height:auto!important;min-height:0!important;
+ overflow-x:auto!important;overflow-y:hidden!important;padding:2px 2px 5px!important;
+ scrollbar-width:thin!important;scrollbar-color:#c8c5bc transparent!important;
+}
+.sidebar#sidebar .nav button{flex:0 0 auto!important;white-space:nowrap!important;padding:10px 12px!important;gap:7px!important;font-size:12px!important;border-radius:22px!important}
+.sidebar#sidebar .nav .ico{width:auto!important;font-size:14px!important}
+.sidebar#sidebar .sidebar-bottom{display:none!important}
+#menuBtn,.mobile-menu{display:none!important}
+.main{width:100%!important;max-width:1600px!important;padding:24px clamp(16px,2.5vw,42px) 48px!important;margin:0 auto!important}
+.topbar{margin-bottom:20px!important}
+@media(max-width:1050px){
+ .sidebar#sidebar{align-items:flex-start!important;gap:10px!important;flex-wrap:wrap!important;padding:9px 14px!important}
+ .sidebar#sidebar>.brand{flex-basis:150px!important}
+ .sidebar#sidebar>.brand .brand-mark{width:36px;height:36px;flex-basis:36px}
+ .sidebar#sidebar .nav button{padding:8px 10px!important;font-size:11px!important}
+}
+@media(max-width:680px){
+ .sidebar#sidebar{position:sticky!important;top:0!important;display:block!important;padding:8px 10px!important}
+ .sidebar#sidebar>.brand{display:flex!important;margin-bottom:6px!important}
+ .sidebar#sidebar>div:not(.brand):not(.sidebar-bottom){width:100%!important}
+ .sidebar#sidebar .nav{width:100%!important;gap:3px!important}
+ .sidebar#sidebar .nav button{font-size:10px!important;padding:7px 9px!important}
+ .main{padding:16px 12px 32px!important}
+ .topbar{gap:8px!important;margin-bottom:15px!important}
+ .top-actions{gap:5px!important}
+ .top-actions .secondary{padding:7px 9px!important;font-size:10px!important}
+}
+/* Pomodoro integrado à grade principal, ao lado dos hábitos */
+#page-inicio .mu-main{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:14px!important;align-items:stretch!important;
+}
+#page-inicio .mu-main>.mu-habits{grid-column:1!important;min-width:0!important}
+#page-inicio .mu-main>.pomodoro-card{
+ grid-column:2!important;grid-row:auto!important;align-self:stretch!important;
+ width:100%!important;max-width:none!important;min-width:0!important;
+ margin:0!important;padding:15px 14px 12px!important;
+ border:1px solid #eee3d6!important;border-radius:20px!important;
+ background:linear-gradient(145deg,#fffaf1,#f4eadb)!important;
+ box-shadow:0 8px 24px #846c4c12!important;color:#51483e!important;
+}
+#page-inicio .mu-main>.mu-side{grid-column:3!important;display:block!important;min-width:0!important}
+#page-inicio .mu-main>.mu-water{grid-column:4!important;align-self:stretch!important;display:flex!important;flex-direction:column!important;justify-content:center!important;min-width:0!important}
+#page-inicio .mu-main>.mu-side>.mu-reminders{height:100%!important;min-width:0!important}
+#page-inicio .pom-card-head{gap:7px!important}
+#page-inicio .pom-card-head select{max-width:125px!important}
+#page-inicio .pom-dial{width:128px!important;height:128px!important;margin:10px auto 8px!important}
+#page-inicio .pom-dial strong{font-size:25px!important}
+#page-inicio .pom-round-controls{margin:7px 0 10px!important}
+#page-inicio .pom-footer{flex-wrap:wrap!important;justify-content:center!important;text-align:center!important}
+#page-inicio .pom-footer .focus-history{width:100%!important;justify-content:space-around!important;gap:5px!important}
+#page-inicio .pom-footer .focus-history b{font-size:10px!important}
+#page-inicio .pom-footer .focus-history small{font-size:8px!important}
+@media(max-width:1100px){
+ #page-inicio .mu-main{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #page-inicio .mu-main>.mu-habits{grid-column:1!important}
+ #page-inicio .mu-main>.pomodoro-card{grid-column:2!important}
+ #page-inicio .mu-main>.mu-side{grid-column:1!important}
+ #page-inicio .mu-main>.mu-water{grid-column:2!important}
+}
+@media(max-width:680px){
+ #page-inicio .mu-top,#page-inicio .mu-main{grid-template-columns:minmax(0,1fr)!important}
+ #page-inicio .mu-main>.mu-habits,#page-inicio .mu-main>.pomodoro-card,
+ #page-inicio .mu-main>.mu-side,#page-inicio .mu-main>.mu-water{grid-column:1!important}
+ #page-inicio .pom-dial{width:142px!important;height:142px!important}
+}
+</style>
 </head>
 <body><div class="app">
 <aside class="sidebar" id="sidebar"><div class="brand agenda-brand"><button class="brand-mark profile-avatar" id="profilePhotoBtn" title="Adicionar ou trocar foto" aria-label="Adicionar ou trocar foto">＋</button><input id="profilePhotoInput" type="file" accept="image/*" hidden><div class="agenda-brand-copy"><h1>AGENDA</h1><small>seu universo pessoal</small><button class="text-btn" id="profilePhotoEdit" style="font-size:11px;padding:2px 0">Adicionar foto</button></div></div>
@@ -1024,20 +1109,20 @@ a{color:#536f62}
 
 </nav></div>
 
-<div class="sidebar-bottom pomodoro-sidebar-slot"><section class="mu-focus pomodoro-card" aria-label="Pomodoro e cronômetro">
+</aside>
+<main class="main"><div class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><div class="crumb">Meu espaço <span style="color:#c3c3bc">/</span> <span id="breadcrumb">Início</span></div></div><div class="top-actions"><span class="today-pill" id="todayLabel"></span><button class="secondary" id="cloudSettings" title="Configurar sincronização">☁ Sincronizar</button><button class="secondary" id="exportData" title="Exportar backup">↧ Backup</button><button class="icon-btn" id="importDataBtn" title="Importar backup">↥</button><input id="importData" type="file" accept="application/json" hidden><button class="icon-btn" id="quickAdd" title="Adicionar tarefa">＋</button></div></div><div id="muLayoutToolbar" aria-label="Organização do layout"><span class="mu-layout-status">Personalize a disposição dos blocos desta página.</span><button type="button" id="muLayoutToggle">✥ Ajustar layout</button><button type="button" id="muLayoutReset" hidden>Restaurar página</button></div><header class="lumi-page-heading" id="lumiPageHeading"><div class="lumi-heading-icon" id="lumiHeadingIcon">⌂</div><div><h1 id="lumiHeadingTitle">Início</h1><p id="lumiHeadingSubtitle">Seu espaço, seu ritmo. Organize seu dia com leveza.</p></div></header>
+<section class="page active" id="page-inicio">
+<div class="mu-hero"><div class="mu-greeting"><span class="mu-heart">♡</span><div><h2 id="welcomeTitle">Bom dia, Alana.</h2><p id="todayFocusDate">Hoje é 17 de dezembro de 2026.</p><small>Hoje é um bom dia para cuidar de você.</small></div></div></div>
+
+<div class="mu-top"><div class="mu-card mu-tasks"><div class="mu-head"><h3>Tarefas do dia</h3><span id="muTaskCount">0 tarefas</span></div><div id="muTaskMirror"></div><button class="mu-primary" type="button" id="newTaskHome">＋ Nova tarefa</button></div><div class="mu-card mu-mood"><div class="mu-head"><h3>Como você está hoje?</h3></div><div class="mu-moods"><button type="button" data-mu-mood="Ótimo"><i class="great"></i>Ótimo</button><button type="button" data-mu-mood="Bem"><i class="good"></i>Bem</button><button type="button" data-mu-mood="Neutro"><i class="neutral"></i>Neutro</button><button type="button" data-mu-mood="Cansada"><i class="tired"></i>Cansada</button></div><button class="mu-primary" type="button" id="muMoodSave">Registrar meu dia</button><small id="muMoodFeedback" aria-live="polite"></small></div></div>
+<div class="mu-main"><div class="mu-card mu-habits"><div class="mu-head"><h3>Hábitos de hoje</h3><span id="homeHabitPct">0%</span></div><div id="homeHabitToday" class="home-habit-list"></div><div class="mu-progress"><i id="homeHabitProgress"></i></div><button class="mu-outline" type="button" data-go="habitos">Ver todos os hábitos</button></div><section class="mu-focus pomodoro-card" aria-label="Pomodoro e cronômetro">
  <div class="pom-card-head"><div class="pom-brand"><span class="pom-brand-mark">◷</span><div><b>Focus</b><small id="pomModeLabel">FOCUS SESSION</small></div></div><select id="focusCategory" aria-label="Categoria do foco"><option>Estudos</option><option>Trabalho</option><option>Vida pessoal</option><option>Leitura</option><option>Organização da casa</option><option>Projeto pessoal</option><option>Outro</option></select></div>
  <div class="pom-presets"><button type="button" class="active" data-pom-mode="focus">25 min</button><button type="button" data-pom-mode="short">5 min</button><button type="button" data-pom-mode="long">15 min</button></div>
  <div class="pom-dial" id="pomClock" style="--pom-progress:0%"><div class="pom-dial-inner"><strong>25:00</strong><small id="pomCaption">focus session</small></div><div id="pomProgress" hidden></div></div>
  <div class="pom-round-controls"><button type="button" id="pomReset" aria-label="Reiniciar" title="Reiniciar">↺</button><button type="button" class="pom-play" id="pomStart" aria-label="Iniciar">▶</button><button type="button" id="pomSkip" aria-label="Avançar sessão" title="Avançar sessão">→</button></div>
  <div class="pom-bottom-tabs"><button type="button" class="active" id="pomTabTimer">Pomodoro</button><button type="button" id="pomTabStopwatch">Stopwatch</button></div>
  <div class="pom-footer"><span id="pomRounds">0 ciclos concluídos</span><div class="focus-history"><div><b id="focusToday">0 min</b><small>Hoje</small></div><div><b id="focusMonth">0 h</b><small>Mês</small></div><div><b id="focusYear">0 h</b><small>Ano</small></div></div></div>
-</section></div></aside>
-<main class="main"><div class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><div class="crumb">Meu espaço <span style="color:#c3c3bc">/</span> <span id="breadcrumb">Início</span></div></div><div class="top-actions"><span class="today-pill" id="todayLabel"></span><button class="secondary" id="cloudSettings" title="Configurar sincronização">☁ Sincronizar</button><button class="secondary" id="exportData" title="Exportar backup">↧ Backup</button><button class="icon-btn" id="importDataBtn" title="Importar backup">↥</button><input id="importData" type="file" accept="application/json" hidden><button class="icon-btn" id="quickAdd" title="Adicionar tarefa">＋</button></div></div><div id="muLayoutToolbar" aria-label="Organização do layout"><span class="mu-layout-status">Personalize a disposição dos blocos desta página.</span><button type="button" id="muLayoutToggle">✥ Ajustar layout</button><button type="button" id="muLayoutReset" hidden>Restaurar página</button></div><header class="lumi-page-heading" id="lumiPageHeading"><div class="lumi-heading-icon" id="lumiHeadingIcon">⌂</div><div><h1 id="lumiHeadingTitle">Início</h1><p id="lumiHeadingSubtitle">Seu espaço, seu ritmo. Organize seu dia com leveza.</p></div></header>
-<section class="page active" id="page-inicio">
-<div class="mu-hero"><div class="mu-greeting"><span class="mu-heart">♡</span><div><h2 id="welcomeTitle">Bom dia, Alana.</h2><p id="todayFocusDate">Hoje é 17 de dezembro de 2026.</p><small>Hoje é um bom dia para cuidar de você.</small></div></div></div>
-
-<div class="mu-top"><div class="mu-card mu-tasks"><div class="mu-head"><h3>Tarefas do dia</h3><span id="muTaskCount">0 tarefas</span></div><div id="muTaskMirror"></div><button class="mu-primary" type="button" id="newTaskHome">＋ Nova tarefa</button></div><div class="mu-card mu-mood"><div class="mu-head"><h3>Como você está hoje?</h3></div><div class="mu-moods"><button type="button" data-mu-mood="Ótimo"><i class="great"></i>Ótimo</button><button type="button" data-mu-mood="Bem"><i class="good"></i>Bem</button><button type="button" data-mu-mood="Neutro"><i class="neutral"></i>Neutro</button><button type="button" data-mu-mood="Cansada"><i class="tired"></i>Cansada</button></div><button class="mu-primary" type="button" id="muMoodSave">Registrar meu dia</button><small id="muMoodFeedback" aria-live="polite"></small></div></div>
-<div class="mu-main"><div class="mu-card mu-habits"><div class="mu-head"><h3>Hábitos de hoje</h3><span id="homeHabitPct">0%</span></div><div id="homeHabitToday" class="home-habit-list"></div><div class="mu-progress"><i id="homeHabitProgress"></i></div><button class="mu-outline" type="button" data-go="habitos">Ver todos os hábitos</button></div><div class="mu-side"><div class="mu-card mu-reminders"><div class="mu-head"><h3>Lembretes</h3><button type="button" id="muNewEvent">＋ Novo</button></div><div id="todayEvents"></div><button class="mu-primary" type="button" data-go="agenda">Abrir agenda</button></div></div><div class="mu-card mu-water"><div class="mu-head"><h3>Hidratação</h3><span id="homeWaterText">0 ml de 2.000 ml</span></div><div class="mu-progress"><i id="homeWaterProgress"></i></div><button class="mu-primary" type="button" id="homeWaterAdd">＋ 200 ml de água</button></div></div>
+</section><div class="mu-side"><div class="mu-card mu-reminders"><div class="mu-head"><h3>Lembretes</h3><button type="button" id="muNewEvent">＋ Novo</button></div><div id="todayEvents"></div><button class="mu-primary" type="button" data-go="agenda">Abrir agenda</button></div></div><div class="mu-card mu-water"><div class="mu-head"><h3>Hidratação</h3><span id="homeWaterText">0 ml de 2.000 ml</span></div><div class="mu-progress"><i id="homeWaterProgress"></i></div><button class="mu-primary" type="button" id="homeWaterAdd">＋ 200 ml de água</button></div></div>
 
 <div class="home-summary-strip"><span><b id="statToday">0</b> tarefas hoje</span><span><b id="statDone">0</b> concluídas</span><span><b id="statEvents">0</b> compromissos</span><span><b id="statWeek">0</b> nesta semana</span></div></section><section class="page" id="page-tarefas"><div class="section-title"><div class="eyebrow">ORGANIZE E REALIZE</div><h2>Minhas tarefas</h2><p>Pequenas ações, grandes progressos.</p></div><div class="toolbar"><input class="field" id="taskSearch" placeholder="Buscar tarefa..." style="flex:1;min-width:170px"><select class="field" id="taskFilter"><option value="all">Todas as tarefas</option><option value="open">Pendentes</option><option value="done">Concluídas</option></select><select class="field" id="taskArea"><option value="all">Todas as áreas</option><option value="estudos">Estudos</option><option value="financas">Finanças</option><option value="saude">Saúde</option><option value="casa">Casa</option><option value="trabalho">Trabalho</option><option value="autocuidado">Autocuidado</option><option value="pessoal">Pessoal</option></select><button class="primary" id="newTask">＋ Adicionar</button></div><div class="panel"><div class="task-list" id="allTasks"></div></div></section>
 <section class="page" id="page-agenda"><div class="section-title"><div class="eyebrow">SEUS COMPROMISSOS</div><h2>Agenda</h2><p>Visualize seus dias e reserve tempo para o que importa.</p></div><div class="panel calendar"><div class="cal-head"><h3 id="monthTitle"></h3><div class="cal-controls"><button id="prevMonth">‹</button><button id="todayMonth">Hoje</button><button id="weekToggle">Semana</button><button id="nextMonth">›</button></div></div><div class="calendar-grid" id="calendarGrid"></div><div class="week-planner panel" style="margin-top:12px"><div class="panel-head"><h3>Planejamento semanal · 2027</h3><div class="cal-controls"><button id="weekPrev" type="button">‹</button><select id="weekSelect" class="field"></select><button id="weekNext" type="button">›</button></div></div><p id="weekRangeLabel" class="muted-caption"></p><div class="form-grid"><label class="form-group">Foco da semana<input class="field" id="weekFocus"></label><label class="form-group">Prioridade<input class="field" id="weekPriority"></label></div><div id="weekView" class="week-view"></div><label class="form-group">Notas da semana<textarea class="field" id="weekNotes" rows="2"></textarea></label><button class="secondary" id="weekAddTask" type="button">＋ Tarefa nesta semana</button></div></div><div class="panel" style="margin-top:15px"><div class="panel-head"><div><h3 id="selectedDateTitle">Compromissos</h3><p>Selecione um dia no calendário para consultar.</p></div><button class="secondary" id="newEvent">＋ Compromisso</button></div><div id="selectedEvents"></div></div></section>
