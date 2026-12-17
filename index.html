@@ -486,8 +486,8 @@ function paint(){const sec=Math.max(0,left);el('newStudyDays').textContent='00';
 function totalElapsed(){return elapsedSec+(timer?Math.floor((Date.now()-started)/1000):0)}
 function recordStudy(){const seconds=totalElapsed();if(seconds>0){d.sessions.push({date:day(),seconds,minutes:Math.round(seconds/60)});elapsedSec=0;save()} }
 function pause(){if(timer){clearInterval(timer);timer=null;elapsedSec+=Math.floor((Date.now()-started)/1000)}paint()}
-function tick(){left--;paint();if(left<=0){clearInterval(timer);timer=null;if(mode==='focus'){elapsedSec+=dur;recordStudy();el('newStudyGoalMessage')?.textContent='Ciclo concluído! Seu tempo de foco foi registrado.'}left=dur;elapsedSec=0;paint()}}
-document.querySelectorAll('[data-study-mode]').forEach(b=>b.addEventListener('click',()=>{pause();mode=b.dataset.studyMode;dur={focus:1500,short:300,long:900}[mode];left=dur;elapsedSec=0;document.querySelectorAll('[data-study-mode]').forEach(x=>x.classList.toggle('active',x===b));paint()}));
+function tick(){left--;paint();if(left<=0){clearInterval(timer);timer=null;if(mode==='focus'){elapsedSec+=dur;recordStudy();if(el('newStudyGoalMessage'))el('newStudyGoalMessage').textContent='Ciclo concluído! Seu tempo de foco foi registrado.'}left=dur;elapsedSec=0;paint()}}
+document.querySelectorAll('[data-study-mode]').forEach(b=>b.addEventListener('click',()=>{pause();if(mode==='focus'&&elapsedSec>0)recordStudy();mode=b.dataset.studyMode;dur={focus:1500,short:300,long:900}[mode];left=dur;elapsedSec=0;document.querySelectorAll('[data-study-mode]').forEach(x=>x.classList.toggle('active',x===b));paint()}));
 el('newStudyStart').addEventListener('click',()=>{if(timer){pause();return}started=Date.now();timer=setInterval(tick,1000);paint()});
 el('newStudyReset').addEventListener('click',()=>{pause();left=dur;elapsedSec=0;paint()});
 el('newStudyFinish').addEventListener('click',()=>{pause();recordStudy();left=dur;elapsedSec=0;paint()});
