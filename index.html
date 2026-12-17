@@ -580,6 +580,30 @@ body.mu-home-active #lumiPageHeading{display:none!important}
 #page-inicio .mu-hero{justify-content:flex-start!important;min-height:94px!important}
 #page-inicio .mu-hero>.mu-greeting{max-width:100%}
 </style>
+<style id="mu-pomodoro-focus-card">
+/* Pomodoro compacto inspirado no cartão Focus da referência */
+#page-inicio .pomodoro-card{width:min(100%,390px);margin:14px 0 18px auto!important;padding:14px 16px 12px!important;border:1px solid #eee3d6!important;border-radius:22px!important;background:linear-gradient(145deg,#fffaf1,#f4eadb)!important;box-shadow:0 8px 24px #846c4c12!important;color:#51483e!important}
+.pom-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pom-brand{display:flex;align-items:center;gap:8px}.pom-brand-mark{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#f1e4d2;color:#a8845b;font-size:18px}
+.pom-brand b{display:block;font-size:13px;color:#51483e}.pom-brand small{display:block;font-size:9px;letter-spacing:.08em;color:#a28e79;margin-top:2px}
+.pom-card-head select{max-width:145px;border:1px solid #e8dccb;border-radius:18px;background:#fffaf3;padding:6px 9px;color:#796b5b;font-size:10px}
+.pom-presets{display:flex;justify-content:center;gap:6px;margin:12px 0 0}
+.pom-presets button{border:0;background:#f2e8da;color:#8b7861;border-radius:18px;padding:5px 11px;font-size:10px}
+.pom-presets button.active{background:#b99369;color:white}
+.pom-dial{--pom-progress:0%;width:148px;height:148px;border-radius:50%;margin:12px auto 10px;padding:7px;display:grid;place-items:center;background:conic-gradient(#b78f62 var(--pom-progress),#eadfce 0);box-shadow:0 2px 8px #a1845a16}
+.pom-dial-inner{width:100%;height:100%;border-radius:50%;background:linear-gradient(145deg,#fffaf1,#f7eee1);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pom-dial strong{font-size:27px;line-height:1;font-weight:750;letter-spacing:-1px;color:#51483e;font-variant-numeric:tabular-nums}
+.pom-dial small{font-size:9px;color:#a18d77;margin-top:6px}
+.pom-round-controls{display:flex;justify-content:center;align-items:center;gap:12px;margin:8px 0 12px}
+.pom-round-controls button{width:34px;height:34px;border:0;border-radius:50%;background:#fffaf2;color:#8a765f;box-shadow:0 2px 7px #806c5018;font-size:16px}
+.pom-round-controls .pom-play{width:43px;height:43px;background:#b78f62;color:white;font-size:17px}
+.pom-bottom-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;border-radius:18px;background:#eee3d4}
+.pom-bottom-tabs button{border:0;border-radius:15px;background:transparent;padding:7px;color:#8d7b66;font-size:10px}
+.pom-bottom-tabs button.active{background:#b78f62;color:white;box-shadow:0 2px 5px #8d6c4926}
+.pom-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;color:#9b8975;font-size:9px}
+.pom-footer .focus-history{display:flex;gap:12px}.pom-footer .focus-history div{display:flex;flex-direction:column;align-items:center}.pom-footer .focus-history b{font-size:10px;color:#75634f}.pom-footer .focus-history small{font-size:8px}
+@media(max-width:680px){#page-inicio .pomodoro-card{width:100%;margin:12px 0!important}.pom-dial{width:138px;height:138px}}
+</style>
 </head>
 <body><div class="app">
 <aside class="sidebar" id="sidebar"><div class="brand"><button class="brand-mark" id="profilePhotoBtn" title="Adicionar ou trocar foto">✧</button><input id="profilePhotoInput" type="file" accept="image/*" hidden><div><h1>lumi<span style="color:#bca47b">✦</span></h1><small>seu universo pessoal</small><button class="text-btn" id="profilePhotoEdit" style="font-size:10px;padding:0">Adicionar foto</button></div></div>
@@ -604,7 +628,14 @@ body.mu-home-active #lumiPageHeading{display:none!important}
 <main class="main"><div class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><div class="crumb">Meu espaço <span style="color:#c3c3bc">/</span> <span id="breadcrumb">Início</span></div></div><div class="top-actions"><span class="today-pill" id="todayLabel"></span><button class="secondary" id="cloudSettings" title="Configurar sincronização">☁ Sincronizar</button><button class="secondary" id="exportData" title="Exportar backup">↧ Backup</button><button class="icon-btn" id="importDataBtn" title="Importar backup">↥</button><input id="importData" type="file" accept="application/json" hidden><button class="icon-btn" id="quickAdd" title="Adicionar tarefa">＋</button></div></div><div id="muLayoutToolbar" aria-label="Organização do layout"><span class="mu-layout-status">Personalize a disposição dos blocos desta página.</span><button type="button" id="muLayoutToggle">✥ Ajustar layout</button><button type="button" id="muLayoutReset" hidden>Restaurar página</button></div><header class="lumi-page-heading" id="lumiPageHeading"><div class="lumi-heading-icon" id="lumiHeadingIcon">⌂</div><div><h1 id="lumiHeadingTitle">Início</h1><p id="lumiHeadingSubtitle">Seu espaço, seu ritmo. Organize seu dia com leveza.</p></div></header>
 <section class="page active" id="page-inicio">
 <div class="mu-hero"><div class="mu-greeting"><span class="mu-heart">♡</span><div><h2 id="welcomeTitle">Bom dia, Alana.</h2><p id="todayFocusDate">Hoje é 17 de dezembro de 2026.</p><small>Hoje é um bom dia para cuidar de você.</small></div></div></div>
-<details class="mu-focus"><summary>Área de foco · Pomodoro</summary><div class="panel focus-panel"><div class="panel-head"><div><h3>Um passo de cada vez</h3><p>Concentre-se no que está fazendo.</p></div><span id="pomModeLabel" class="focus-mode-label">POMODORO</span></div><div class="focus-category-row"><label for="focusCategory">Vou focar em</label><select id="focusCategory" class="field"><option>Estudos</option><option>Trabalho</option><option>Vida pessoal</option><option>Leitura</option><option>Organização da casa</option><option>Projeto pessoal</option><option>Outro</option></select></div><div class="pom-modes"><button type="button" class="active" data-pom-mode="focus">Foco · 25 min</button><button type="button" data-pom-mode="short">Pausa · 5 min</button><button type="button" data-pom-mode="long">Pausa longa · 15 min</button></div><div class="pom-clock" id="pomClock">25:00</div><div class="pom-track"><i id="pomProgress"></i></div><div class="pom-controls"><button type="button" class="primary" id="pomStart">▶ Iniciar foco</button><button type="button" class="secondary" id="pomReset">↺ Reiniciar</button><span id="pomRounds">0 ciclos concluídos</span></div><div class="focus-history"><div><b id="focusToday">0 min</b><small>Hoje</small></div><div><b id="focusMonth">0 h</b><small>Este mês</small></div><div><b id="focusYear">0 h</b><small>Este ano</small></div></div></div></details>
+<section class="mu-focus pomodoro-card" aria-label="Pomodoro e cronômetro">
+ <div class="pom-card-head"><div class="pom-brand"><span class="pom-brand-mark">◷</span><div><b>Focus</b><small id="pomModeLabel">FOCUS SESSION</small></div></div><select id="focusCategory" aria-label="Categoria do foco"><option>Estudos</option><option>Trabalho</option><option>Vida pessoal</option><option>Leitura</option><option>Organização da casa</option><option>Projeto pessoal</option><option>Outro</option></select></div>
+ <div class="pom-presets"><button type="button" class="active" data-pom-mode="focus">25 min</button><button type="button" data-pom-mode="short">5 min</button><button type="button" data-pom-mode="long">15 min</button></div>
+ <div class="pom-dial" id="pomClock" style="--pom-progress:0%"><div class="pom-dial-inner"><strong>25:00</strong><small id="pomCaption">focus session</small></div><div id="pomProgress" hidden></div></div>
+ <div class="pom-round-controls"><button type="button" id="pomReset" aria-label="Reiniciar" title="Reiniciar">↺</button><button type="button" class="pom-play" id="pomStart" aria-label="Iniciar">▶</button><button type="button" id="pomSkip" aria-label="Avançar sessão" title="Avançar sessão">→</button></div>
+ <div class="pom-bottom-tabs"><button type="button" class="active" id="pomTabTimer">Pomodoro</button><button type="button" id="pomTabStopwatch">Stopwatch</button></div>
+ <div class="pom-footer"><span id="pomRounds">0 ciclos concluídos</span><div class="focus-history"><div><b id="focusToday">0 min</b><small>Hoje</small></div><div><b id="focusMonth">0 h</b><small>Mês</small></div><div><b id="focusYear">0 h</b><small>Ano</small></div></div></div>
+</section>
 <div class="mu-top"><div class="mu-card mu-tasks"><div class="mu-head"><h3>Tarefas do dia</h3><span id="muTaskCount">0 tarefas</span></div><div id="muTaskMirror"></div><button class="mu-primary" type="button" id="newTaskHome">＋ Nova tarefa</button></div><div class="mu-card mu-mood"><div class="mu-head"><h3>Como você está hoje?</h3></div><div class="mu-moods"><button type="button" data-mu-mood="Ótimo"><i class="great"></i>Ótimo</button><button type="button" data-mu-mood="Bem"><i class="good"></i>Bem</button><button type="button" data-mu-mood="Neutro"><i class="neutral"></i>Neutro</button><button type="button" data-mu-mood="Cansada"><i class="tired"></i>Cansada</button></div><button class="mu-primary" type="button" id="muMoodSave">Registrar meu dia</button><small id="muMoodFeedback" aria-live="polite"></small></div></div>
 <div class="mu-main"><div class="mu-card mu-habits"><div class="mu-head"><h3>Hábitos de hoje</h3><span id="homeHabitPct">0%</span></div><div id="homeHabitToday" class="home-habit-list"></div><div class="mu-progress"><i id="homeHabitProgress"></i></div><button class="mu-outline" type="button" data-go="habitos">Ver todos os hábitos</button></div><div class="mu-side"><div class="mu-card mu-reminders"><div class="mu-head"><h3>Lembretes</h3><button type="button" id="muNewEvent">＋ Novo</button></div><div id="todayEvents"></div><button class="mu-primary" type="button" data-go="agenda">Abrir agenda</button></div></div><div class="mu-card mu-water"><div class="mu-head"><h3>Hidratação</h3><span id="homeWaterText">0 ml de 2.000 ml</span></div><div class="mu-progress"><i id="homeWaterProgress"></i></div><button class="mu-primary" type="button" id="homeWaterAdd">＋ 200 ml de água</button></div></div>
 
@@ -868,18 +899,36 @@ document.getElementById('homeWaterAdd')?.addEventListener('click',()=>addWater(2
 function focusHistory(){const logs=JSON.parse(localStorage.getItem('mu-focus-sessions')||'[]'),now=new Date(),month=now.getMonth(),year=now.getFullYear(),sum=a=>a.reduce((n,x)=>n+Number(x.minutes||0),0),todayLogs=logs.filter(x=>x.date===iso(now)),monthLogs=logs.filter(x=>{const d=new Date(x.date+'T12:00:00');return d.getMonth()===month&&d.getFullYear()===year}),yearLogs=logs.filter(x=>new Date(x.date+'T12:00:00').getFullYear()===year);const put=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};put('focusToday',sum(todayLogs)+' min');put('focusMonth',(sum(monthLogs)/60).toFixed(1).replace('.',',')+' h');put('focusYear',(sum(yearLogs)/60).toFixed(1).replace('.',',')+' h')}
 function saveFocusSession(category,minutes){const logs=JSON.parse(localStorage.getItem('mu-focus-sessions')||'[]');logs.push({date:iso(new Date()),category,minutes});localStorage.setItem('mu-focus-sessions',JSON.stringify(logs));focusHistory()}
 paintProfile();focusHistory();
-/* Pomodoro: timer local, sem dependências externas */
-(()=>{let mode='focus',duration=1500,left=1500,interval=null,rounds=0,running=false;
-const modes={focus:{seconds:1500,label:'POMODORO'},short:{seconds:300,label:'PAUSA CURTA'},long:{seconds:900,label:'PAUSA LONGA'}};
+/* Pomodoro e cronômetro com controles compactos */
+(()=>{let mode='focus',duration=1500,left=1500,interval=null,rounds=0,running=false,stopwatch=false,elapsed=0;
+const modes={focus:{seconds:1500,label:'FOCUS SESSION'},short:{seconds:300,label:'SHORT BREAK'},long:{seconds:900,label:'LONG BREAK'}};
 const $p=id=>document.getElementById(id);
-function paint(){const m=Math.floor(left/60),sec=left%60;$p('pomClock').textContent=String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');$p('pomProgress').style.width=((duration-left)/duration*100)+'%';$p('pomStart').textContent=running?'Ⅱ Pausar':'▶ '+(left===duration?'Iniciar':'Continuar')+(mode==='focus'?' foco':' pausa')}
+function paint(){
+ const value=stopwatch?elapsed:left,mins=Math.floor(value/60),secs=value%60;
+ $p('pomClock').style.setProperty('--pom-progress',stopwatch?'0%':((duration-left)/duration*100)+'%');
+ $p('pomClock').querySelector('strong').textContent=String(mins).padStart(2,'0')+':'+String(secs).padStart(2,'0');
+ $p('pomCaption').textContent=stopwatch?'stopwatch':(mode==='focus'?'focus session':'break time');
+ $p('pomStart').textContent=running?'Ⅱ':'▶';
+ $p('pomStart').setAttribute('aria-label',running?'Pausar':'Iniciar');
+ $p('pomTabTimer').classList.toggle('active',!stopwatch);$p('pomTabStopwatch').classList.toggle('active',stopwatch);
+ document.querySelectorAll('[data-pom-mode]').forEach(btn=>btn.classList.toggle('active',!stopwatch&&btn.dataset.pomMode===mode));
+}
 function stop(){if(interval)clearInterval(interval);interval=null;running=false;paint()}
-function tick(){if(left>0){left--;paint();return}stop();if(mode==='focus'){saveFocusSession($p('focusCategory')?.value||'Geral',Math.round(duration/60));rounds++;$p('pomRounds').textContent=rounds+' '+(rounds===1?'ciclo concluído':'ciclos concluídos');$p('pomModeLabel').textContent='SESSÃO CONCLUÍDA';}else{$p('pomModeLabel').textContent='PAUSA CONCLUÍDA'}if('Notification'in window&&Notification.permission==='granted')new Notification('Meu Universo',{body:mode==='focus'?'Pomodoro concluído. Faça uma pausa.':'Pausa concluída. Pronto para voltar?'})}
-function setMode(next){stop();mode=next;duration=modes[next].seconds;left=duration;$p('pomModeLabel').textContent=modes[next].label;document.querySelectorAll('[data-pom-mode]').forEach(b=>b.classList.toggle('active',b.dataset.pomMode===next));paint()}
-document.querySelectorAll('[data-pom-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.pomMode)));
+function tick(){
+ if(stopwatch){elapsed++;paint();return}
+ if(left>0){left--;paint();return}
+ stop();
+ if(mode==='focus'){saveFocusSession($p('focusCategory')?.value||'Geral',Math.round(duration/60));rounds++;$p('pomRounds').textContent=rounds+' '+(rounds===1?'ciclo concluído':'ciclos concluídos');$p('pomModeLabel').textContent='SESSION COMPLETE'}
+ else{$p('pomModeLabel').textContent='BREAK COMPLETE'}
+ if('Notification'in window&&Notification.permission==='granted')new Notification('Meu Universo',{body:mode==='focus'?'Pomodoro concluído. Faça uma pausa.':'Pausa concluída. Pronto para voltar?'});
+}
+function setMode(next){stop();stopwatch=false;mode=next;duration=modes[next].seconds;left=duration;$p('pomModeLabel').textContent=modes[next].label;paint()}
+document.querySelectorAll('[data-pom-mode]').forEach(btn=>btn.addEventListener('click',()=>setMode(btn.dataset.pomMode)));
 $p('pomStart').addEventListener('click',()=>{if(running){stop();return}running=true;paint();interval=setInterval(tick,1000)});
-$p('pomReset').addEventListener('click',()=>{stop();left=duration;paint()});
-$p('newTaskPriority')?.addEventListener('click',()=>document.getElementById('newTaskHome').click());
+$p('pomReset').addEventListener('click',()=>{stop();if(stopwatch)elapsed=0;else left=duration;paint()});
+$p('pomSkip').addEventListener('click',()=>{if(stopwatch){elapsed=0;stop();return}const order=['focus','short','long'];setMode(order[(order.indexOf(mode)+1)%order.length])});
+$p('pomTabTimer').addEventListener('click',()=>{stop();stopwatch=false;mode='focus';duration=modes.focus.seconds;left=duration;$p('pomModeLabel').textContent=modes.focus.label;paint()});
+$p('pomTabStopwatch').addEventListener('click',()=>{stop();stopwatch=true;elapsed=0;$p('pomModeLabel').textContent='STOPWATCH';paint()});
 paint();
 })();
 
