@@ -951,7 +951,7 @@ function candidates(page){
   return true;
  });
 }
-function keyFor(e,page){const par=e.parentElement,base=parentKey(par,page),cls=[...e.classList].filter(x=>!['mu-layout-item'].includes(x)).sort().join('.');const siblings=[...par.children].filter(x=>isCandidate(x)&&[...x.classList].filter(y=>y!=='mu-layout-item').sort().join('.')===cls);return base+'|'+(e.id||cls||e.tagName)+'|'+siblings.indexOf(e)}
+function keyFor(e,page){if(e.dataset.muLayoutKey)return e.dataset.muLayoutKey;const par=e.parentElement,base=parentKey(par,page),cls=[...e.classList].filter(x=>!['mu-layout-item'].includes(x)).sort().join('.');const siblings=[...par.children].filter(x=>isCandidate(x)&&[...x.classList].filter(y=>y!=='mu-layout-item').sort().join('.')===cls);const key=base+'|'+(e.id||cls||e.tagName)+'|'+siblings.indexOf(e);e.dataset.muLayoutKey=key;return key}
 function applySaved(page){
  const data=read()[page]||{},groups={};
  candidates(page).forEach(e=>{const pk=parentKey(e.parentElement,page);(groups[pk]??=[]).push(e)});
@@ -989,7 +989,7 @@ document.addEventListener('drop',e=>{if(!dragged)return;const target=e.target.cl
 document.addEventListener('dragend',()=>{if(dragged)dragged.classList.remove('mu-layout-dragging');document.querySelectorAll('.mu-layout-over').forEach(x=>x.classList.remove('mu-layout-over'));dragged=null});
 function syncPage(){const p=document.querySelector('.page.active');if(!p)return;const next=pageId(p);if(next===activeId){if(enabled){applySaved(next);buildTools(next)}return}if(enabled)removeTools(activeId);activeId=next;if(enabled){applySaved(next);buildTools(next)}}
 const observer=new MutationObserver(()=>{syncPage();if(enabled){applySaved(activeId);buildTools(activeId)}});
-document.querySelectorAll('.page').forEach(p=>observer.observe(p,{attributes:true,attributeFilter:['class'],childList:true,subtree:true}));
+document.querySelectorAll('.page').forEach(p=>observer.observe(p,{attributes:true,attributeFilter:['class']}));
 document.addEventListener('click',e=>{if(e.target.closest('[data-page],[data-go]'))setTimeout(syncPage,80)});
 })();
 </script>
