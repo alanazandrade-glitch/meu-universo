@@ -473,7 +473,15 @@ paint();
 
 document.body.classList.add('js-ready');makeOptionalForms();const hour=new Date().getHours(),greeting=hour<12?'Bom dia':hour<18?'Boa tarde':'Boa noite',dateLabel=today.toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});$('#welcomeTitle').textContent=greeting+', Alana.';$('#todayFocusDate').textContent='Hoje é '+dateLabel+'.';renderAll();initCloud();window.addEventListener('focus',()=>{if(sb&&sbUser)pullCloud()});if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
 })();
-</script><script>(()=>{const icons={inicio:"⌂",tarefas:"☑",agenda:"▦",estudos:"♧",financas:"▣",saude:"♡",casa:"⌂",trabalho:"▥",autocuidado:"✿",habitos:"✧",metas:"◎",hobbies:"▤",pixels:"▦",notas:"⌁",pdfs:"▧"};const labels={inicio:"Início",tarefas:"Tarefas",agenda:"Agenda",estudos:"Estudos",financas:"Finanças",saude:"Saúde",casa:"Casa e mercado",trabalho:"Trabalho",autocuidado:"Autocuidado",habitos:"Hábitos",metas:"Metas e Roda da Vida",hobbies:"Leituras e filmes",pixels:"Ano em pixels",notas:"Anotações",pdfs:"Central de PDFs"};function sync(){const active=document.querySelector(".page.active");if(!active)return;const id=(active.id||"page-inicio").replace("page-","");const desc=active.querySelector(".welcome p")||active.querySelector(".section-title p");const h=document.getElementById("lumiHeadingTitle"),p=document.getElementById("lumiHeadingSubtitle"),ic=document.getElementById("lumiHeadingIcon"),bc=document.getElementById("breadcrumb");if(h)h.textContent=labels[id]||"Meu espaço";if(p)p.textContent=desc?.textContent?.trim()||(id==="inicio"?"Seu <script>
+</script><script>
+(()=>{'use strict';
+const labels={inicio:'Início',tarefas:'Tarefas',agenda:'Agenda',estudos:'Estudos',financas:'Finanças',saude:'Saúde',casa:'Casa e mercado',trabalho:'Trabalho',autocuidado:'Autocuidado',habitos:'Hábitos',metas:'Metas e Roda da Vida',hobbies:'Leituras e filmes',pixels:'Ano em pixels',notas:'Anotações',pdfs:'Central de PDFs'};
+function sync(){const active=document.querySelector('.page.active');if(!active)return;const id=(active.id||'page-inicio').replace('page-','');const desc=active.querySelector('.welcome p')||active.querySelector('.section-title p');const h=document.getElementById('lumiHeadingTitle'),p=document.getElementById('lumiHeadingSubtitle'),bc=document.getElementById('breadcrumb');if(h)h.textContent=labels[id]||'Meu espaço';if(p)p.textContent=desc?.textContent?.trim()||(id==='inicio'?'Seu universo pessoal, organizado com leveza.':'Organize sua rotina com leveza e constância.');if(bc)bc.textContent=labels[id]||'Meu espaço'}
+document.addEventListener('click',e=>{if(e.target.closest('[data-page]'))setTimeout(sync,0)});
+const observer=new MutationObserver(sync);document.querySelectorAll('.page').forEach(p=>observer.observe(p,{attributes:true,attributeFilter:['class']}));sync();
+})();
+</script>
+<script>
 (()=>{'use strict';
 const K='meuUniverso.estudos.workspace.v1',el=id=>document.getElementById(id),day=()=>new Date().toISOString().slice(0,10);
 const fresh=()=>({sessions:[],questions:[],subjects:[],exams:[{name:'Edital 1',stage:0},{name:'Edital 2',stage:0},{name:'Edital 3',stage:0},{name:'Edital 4',stage:0}],selectedExam:0});
