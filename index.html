@@ -464,6 +464,47 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  #page-pixels .pixel-page-title{margin-bottom:6px}
 }
 
+
+/* Correção definitiva: cabeçalho global e conteúdo das páginas devem permanecer visíveis */
+#lumiPageHeading{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ align-items:center!important;gap:16px!important;
+ margin:0 0 16px!important;min-height:58px!important;
+}
+#lumiPageHeading>div:last-child,
+#lumiHeadingTitle,#lumiHeadingSubtitle{display:block!important;visibility:visible!important;opacity:1!important}
+#lumiHeadingTitle{margin:0!important}
+#lumiHeadingSubtitle{margin:5px 0 0!important}
+.main>.page.active{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ position:relative!important;min-height:60vh!important;height:auto!important;
+ overflow:visible!important;flex:none!important;
+}
+#page-autocuidado.active>.selfcare-reminders,
+#page-autocuidado.active>.selfcare-top-grid{display:grid!important;visibility:visible!important;opacity:1!important}
+#page-autocuidado.active>.selfcare-reminders{display:block!important}
+#page-hobbies.active>.reading-kpis,
+#page-hobbies.active>.catalog-assistant,
+#page-hobbies.active>.reading-search-panel,
+#page-hobbies.active>.reading-library-heading{display:flex!important;visibility:visible!important;opacity:1!important}
+#page-hobbies.active>#smartLibrary{display:grid!important;visibility:visible!important;opacity:1!important}
+#page-pixels.active>.pixel-toolbar{display:flex!important;visibility:visible!important;opacity:1!important}
+#page-pixels.active>.pixel-calendar-panel{display:block!important;visibility:visible!important;opacity:1!important}
+#page-pixels.active #pixelGrid{display:grid!important;visibility:visible!important;opacity:1!important}
+#page-notas.active>.notes-filterbar{display:flex!important;visibility:visible!important;opacity:1!important}
+#page-notas.active>.notes-cards{display:grid!important;visibility:visible!important;opacity:1!important}
+#page-notas.active>.notes-quick{display:block!important;visibility:visible!important;opacity:1!important}
+#page-pdfs.active>.pdf-filterbar{display:flex!important;visibility:visible!important;opacity:1!important}
+#page-pdfs.active>.pdf-columns{display:grid!important;visibility:visible!important;opacity:1!important}
+#page-pdfs.active>.pdf-backup-tools{display:flex!important;visibility:visible!important;opacity:1!important}
+#page-pdfs.active .pdf-upload,#page-pdfs.active .pdf-library{display:block!important;visibility:visible!important;opacity:1!important}
+@media(max-width:760px){
+ #lumiPageHeading{margin-bottom:12px!important}
+ #page-autocuidado.active>.selfcare-top-grid{grid-template-columns:1fr!important}
+ #page-hobbies.active>.reading-kpis{flex-wrap:wrap}
+ #page-pdfs.active>.pdf-columns{grid-template-columns:1fr!important}
+}
+
 </style>
 </head>
 <body><div class="app">
