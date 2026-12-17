@@ -20,6 +20,7 @@ body:not(.js-ready) .page{display:none}body:not(.js-ready) #page-inicio{display:
 .notion-menu,.study-tools{margin-bottom:18px}.notion-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.notion-links button{border:1px solid var(--line);background:var(--paper);border-radius:13px;padding:15px;text-align:left;color:var(--ink);font-weight:600;min-height:58px}.notion-links button:hover{background:#f0ece5}.pomodoro-tabs{display:flex;gap:7px;flex-wrap:wrap}.pomodoro-tabs button{border:0;border-radius:30px;background:#eee8e1;color:#655d55;padding:9px 13px;font-weight:600}.pomodoro-tabs button.active{background:#4b4841;color:white}.pomodoro-clock{width:min(220px,65vw);height:min(220px,65vw);border:8px solid #d9c7c0;border-radius:50%;display:grid;place-items:center;margin:22px auto;font-size:42px;font-weight:750;letter-spacing:-2px}.pomodoro-actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}.study-checks{display:grid;gap:12px}.study-checks label{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.study-checks input{width:19px;height:19px;accent-color:#78927e}.study-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.study-week div{background:var(--bg);border-radius:10px;padding:9px 5px;text-align:center;font-size:11px}.study-week b{display:block;margin-bottom:5px}.study-week input{width:100%;border:0;background:transparent;text-align:center;color:var(--ink);font:inherit;min-width:0}.study-week input:focus{outline:1px solid var(--rose-ink);border-radius:5px}@media(max-width:650px){.notion-links{grid-template-columns:1fr}.study-week{grid-template-columns:repeat(4,minmax(0,1fr))}.pomodoro-clock{font-size:36px}}
 
 /* Home compacta e área de foco */
+.brand-mark{border:0;cursor:pointer}.focus-category-row{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 4px;font-size:12px;color:#76685e}.focus-category-row .field{max-width:210px;padding:7px 10px;font-size:12px}.focus-panel .pom-modes{margin:12px 0 2px}.focus-panel .pom-clock{font-size:clamp(38px,5vw,50px);padding:2px 0}.focus-panel .pom-track{margin-bottom:12px}.focus-history{display:flex;justify-content:center;gap:24px;margin-top:14px;text-align:center}.focus-history div{display:grid;gap:1px}.focus-history b{font-size:13px}.focus-history small{font-size:10px;color:#8a8178}.home-water-panel{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 16px;padding:14px 18px}.home-water-panel h3{margin:0;font-size:15px}.home-water-panel p{margin:3px 0 8px;color:var(--muted);font-size:12px}.home-water-panel .progress-track{width:min(340px,55vw)}.home-water-panel .primary{white-space:nowrap;padding:9px 14px}.profile-photo{width:100%;height:100%;object-fit:cover;border-radius:inherit}@media(max-width:650px){.home-water-panel{align-items:flex-start}.focus-history{gap:14px}}
 .focus-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.85fr);gap:16px;margin:18px 0}
 .focus-panel{background:linear-gradient(145deg,#fffdfa,#f2ece6);color:#343a3b;border-color:#e8dfd6}
 .focus-panel .panel-head p{color:#85817c}.focus-mode-label{font-size:10px;letter-spacing:.13em;color:#8a7665;font-weight:700}
@@ -35,21 +36,21 @@ body:not(.js-ready) .page{display:none}body:not(.js-ready) #page-inicio{display:
 @media(max-width:800px){.focus-layout{grid-template-columns:1fr}.home-day-grid{grid-template-columns:1fr}.pom-controls{gap:7px}}
 </style></head>
 <body><div class="app">
-<aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-mark">✧</div><div><h1>Meu Universo</h1><small>agenda pessoal</small></div></div>
+<aside class="sidebar" id="sidebar"><div class="brand"><button class="brand-mark" id="profilePhotoBtn" title="Adicionar ou trocar foto">✧</button><input id="profilePhotoInput" type="file" accept="image/*" hidden><div><h1>Meu Universo</h1><small>agenda pessoal</small><button class="text-btn" id="profilePhotoEdit" style="font-size:10px;padding:0">Adicionar foto</button></div></div>
 <div><div class="nav-label">Meu espaço</div><nav class="nav" id="mainNav">
 <button class="active" data-page="inicio"><span class="ico">⌂</span>Início</button><button data-page="agenda"><span class="ico">▦</span>Agenda</button><button data-page="tarefas"><span class="ico">☷</span>Tarefas</button></nav></div>
 <div><div class="nav-label">Meu planner</div><nav class="nav" id="areaNav"><button data-page="saude"><span class="ico">♡</span>Vida pessoal</button><button data-page="estudos"><span class="ico">▤</span>Estudos</button><button data-page="financas"><span class="ico">◈</span>Financeiro</button><button data-page="hobbies"><span class="ico">✧</span>Hobbies e lazer</button></nav></div>
 <div class="sidebar-bottom"><strong>Um passo de cada vez.</strong>Organize sua rotina com leveza e constância.</div></aside>
 <main class="main"><div class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><div class="crumb">Meu espaço <span style="color:#c3c3bc">/</span> <span id="breadcrumb">Início</span></div></div><div class="top-actions"><span class="today-pill" id="todayLabel"></span><button class="secondary" id="cloudSettings" title="Configurar sincronização">☁ Sincronizar</button><button class="secondary" id="exportData" title="Exportar backup">↧ Backup</button><button class="icon-btn" id="importDataBtn" title="Importar backup">↥</button><input id="importData" type="file" accept="application/json" hidden><button class="icon-btn" id="quickAdd" title="Adicionar tarefa">＋</button></div></div>
 <section class="page active" id="page-inicio">
-<div class="welcome"><div><div class="eyebrow">SEU ESPAÇO, SEU RITMO</div><h2 id="welcomeTitle">Vamos organizar seu dia?</h2><p id="todayFocusDate">Seu dia, com foco no que importa.</p></div><button class="primary" id="newTaskHome">＋ Nova tarefa</button></div>
+<div class="welcome"><div><div class="eyebrow">SEU ESPAÇO, SEU RITMO</div><h2 id="welcomeTitle">Boa noite, Alana.</h2><p id="todayFocusDate">Hoje é 16 de dezembro de 2026.</p></div><button class="primary" id="newTaskHome">＋ Nova tarefa</button></div>
 <div class="focus-layout">
 <section class="panel focus-panel">
  <div class="panel-head"><div><h3>✦ Área de foco</h3><p>Um passo de cada vez. Concentre-se no que está fazendo.</p></div><span class="focus-mode-label" id="pomModeLabel">POMODORO</span></div>
- <div class="pom-modes"><button class="active" data-pom-mode="focus">Foco · 25 min</button><button data-pom-mode="short">Pausa · 5 min</button><button data-pom-mode="long">Pausa longa · 15 min</button></div>
+ <div class="focus-category-row"><label for="focusCategory">Vou focar em</label><select id="focusCategory" class="field"><option>Estudos</option><option>Trabalho</option><option>Vida pessoal</option><option>Leitura</option><option>Organização da casa</option><option>Projeto pessoal</option><option>Outro</option></select></div><div class="pom-modes"><button class="active" data-pom-mode="focus">Foco · 25 min</button><button data-pom-mode="short">Pausa · 5 min</button><button data-pom-mode="long">Pausa longa · 15 min</button></div>
  <div class="pom-clock" id="pomClock" aria-live="off">25:00</div>
  <div class="pom-track"><i id="pomProgress"></i></div>
- <div class="pom-controls"><button class="primary" id="pomStart">▶ Iniciar foco</button><button class="secondary" id="pomReset">↺ Reiniciar</button><span class="pom-rounds" id="pomRounds">0 ciclos concluídos</span></div>
+ <div class="pom-controls"><button class="primary" id="pomStart">▶ Iniciar foco</button><button class="secondary" id="pomReset">↺ Reiniciar</button><span class="pom-rounds" id="pomRounds">0 ciclos concluídos</span></div><div class="focus-history"><div><b id="focusToday">0 min</b><small>Hoje</small></div><div><b id="focusMonth">0 h</b><small>Este mês</small></div><div><b id="focusYear">0 h</b><small>Este ano</small></div></div>
 </section>
 <section class="panel home-habits-panel">
  <div class="panel-head"><div><h3>Hábitos de hoje</h3><p>Marque e acompanhe seu progresso.</p></div><button class="text-btn" data-go="habitos">Editar hábitos →</button></div>
@@ -57,7 +58,7 @@ body:not(.js-ready) .page{display:none}body:not(.js-ready) #page-inicio{display:
  <div class="habit-progress-row"><span id="homeHabitPct">0% concluído</span><div class="progress-track"><div id="homeHabitProgress" class="habit-progress-fill"></div></div></div>
 </section>
 </div>
-<div class="dashboard-grid home-day-grid">
+<section class="panel home-water-panel"><div><h3>Hidratação</h3><p id="homeWaterText">0 ml de 2000 ml · 0%</p><div class="progress-track"><div id="homeWaterProgress" class="habit-progress-fill"></div></div></div><button class="primary" id="homeWaterAdd">＋ 200 ml</button></section><div class="dashboard-grid home-day-grid">
  <div class="panel"><div class="panel-head"><div><h3>Prioridades e tarefas do dia</h3><p id="agendaDate">O que precisa da sua atenção hoje</p></div><button class="text-btn" data-go="tarefas">Ver todas →</button></div><div class="task-list" id="todayTasks"></div><button class="add-inline" id="newTaskPriority">＋ Adicionar tarefa de hoje</button></div>
  <div class="panel"><div class="panel-head"><div><h3>Compromissos de hoje</h3><p>Seus horários e eventos</p></div><button class="text-btn" data-go="agenda">Abrir agenda →</button></div><div id="todayEvents"></div></div>
 </div>
@@ -172,13 +173,24 @@ renderFeatures=function(){previousEnhancedRender();const host=document.querySele
 document.addEventListener('change',e=>{const c=e.target.closest('[data-goal-stage]');if(!c)return;const [gid,idx]=c.dataset.goalStage.split('|'),g=featureArr('goals').find(x=>x.id===gid);if(g?.stages?.[Number(idx)]){g.stages[Number(idx)].done=c.checked;save()}});
 
 
+/* Perfil, hidratação rápida e histórico de foco */
+const profileBtn=document.getElementById('profilePhotoBtn'),profileInput=document.getElementById('profilePhotoInput');
+function openProfilePicker(){profileInput?.click()}
+profileBtn?.addEventListener('click',openProfilePicker);document.getElementById('profilePhotoEdit')?.addEventListener('click',openProfilePicker);
+function paintProfile(){const src=localStorage.getItem('mu-profile-photo');if(profileBtn)profileBtn.innerHTML=src?'<img class="profile-photo" alt="Sua foto de perfil" src="'+src+'">':'✧';}
+profileInput?.addEventListener('change',()=>{const file=profileInput.files?.[0];if(!file)return;if(!file.type.startsWith('image/'))return toast('Selecione uma imagem.');if(file.size>1500000)return toast('Escolha uma foto de até 1,5 MB.');const reader=new FileReader();reader.onload=()=>{try{localStorage.setItem('mu-profile-photo',reader.result);paintProfile();toast('Foto de perfil atualizada.')}catch(e){toast('Não foi possível salvar a foto. Tente uma imagem menor.')}};reader.readAsDataURL(file)});
+function addWater(amount){const day=iso(today);data.waterLogs=data.waterLogs||{};data.waterLogs[day]=(Number(data.waterLogs[day])||0)+amount;save();toast(amount+' ml registrados.')}
+document.getElementById('homeWaterAdd')?.addEventListener('click',()=>addWater(200));
+function focusHistory(){const logs=JSON.parse(localStorage.getItem('mu-focus-sessions')||'[]'),now=new Date(),month=now.getMonth(),year=now.getFullYear(),sum=a=>a.reduce((n,x)=>n+Number(x.minutes||0),0),todayLogs=logs.filter(x=>x.date===iso(now)),monthLogs=logs.filter(x=>{const d=new Date(x.date+'T12:00:00');return d.getMonth()===month&&d.getFullYear()===year}),yearLogs=logs.filter(x=>new Date(x.date+'T12:00:00').getFullYear()===year);const put=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};put('focusToday',sum(todayLogs)+' min');put('focusMonth',(sum(monthLogs)/60).toFixed(1).replace('.',',')+' h');put('focusYear',(sum(yearLogs)/60).toFixed(1).replace('.',',')+' h')}
+function saveFocusSession(category,minutes){const logs=JSON.parse(localStorage.getItem('mu-focus-sessions')||'[]');logs.push({date:iso(new Date()),category,minutes});localStorage.setItem('mu-focus-sessions',JSON.stringify(logs));focusHistory()}
+paintProfile();focusHistory();
 /* Pomodoro: timer local, sem dependências externas */
 (()=>{let mode='focus',duration=1500,left=1500,interval=null,rounds=0,running=false;
 const modes={focus:{seconds:1500,label:'POMODORO'},short:{seconds:300,label:'PAUSA CURTA'},long:{seconds:900,label:'PAUSA LONGA'}};
 const $p=id=>document.getElementById(id);
 function paint(){const m=Math.floor(left/60),sec=left%60;$p('pomClock').textContent=String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');$p('pomProgress').style.width=((duration-left)/duration*100)+'%';$p('pomStart').textContent=running?'Ⅱ Pausar':'▶ '+(left===duration?'Iniciar':'Continuar')+(mode==='focus'?' foco':' pausa')}
 function stop(){if(interval)clearInterval(interval);interval=null;running=false;paint()}
-function tick(){if(left>0){left--;paint();return}stop();if(mode==='focus'){rounds++;$p('pomRounds').textContent=rounds+' '+(rounds===1?'ciclo concluído':'ciclos concluídos');$p('pomModeLabel').textContent='SESSÃO CONCLUÍDA';}else{$p('pomModeLabel').textContent='PAUSA CONCLUÍDA'}if('Notification'in window&&Notification.permission==='granted')new Notification('Meu Universo',{body:mode==='focus'?'Pomodoro concluído. Faça uma pausa.':'Pausa concluída. Pronto para voltar?'})}
+function tick(){if(left>0){left--;paint();return}stop();if(mode==='focus'){saveFocusSession($p('focusCategory')?.value||'Geral',Math.round(duration/60));rounds++;$p('pomRounds').textContent=rounds+' '+(rounds===1?'ciclo concluído':'ciclos concluídos');$p('pomModeLabel').textContent='SESSÃO CONCLUÍDA';}else{$p('pomModeLabel').textContent='PAUSA CONCLUÍDA'}if('Notification'in window&&Notification.permission==='granted')new Notification('Meu Universo',{body:mode==='focus'?'Pomodoro concluído. Faça uma pausa.':'Pausa concluída. Pronto para voltar?'})}
 function setMode(next){stop();mode=next;duration=modes[next].seconds;left=duration;$p('pomModeLabel').textContent=modes[next].label;document.querySelectorAll('[data-pom-mode]').forEach(b=>b.classList.toggle('active',b.dataset.pomMode===next));paint()}
 document.querySelectorAll('[data-pom-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.pomMode)));
 $p('pomStart').addEventListener('click',()=>{if(running){stop();return}running=true;paint();interval=setInterval(tick,1000)});
@@ -187,7 +199,7 @@ $p('newTaskPriority')?.addEventListener('click',()=>document.getElementById('new
 paint();
 })();
 
-makeOptionalForms();const hour=new Date().getHours();$('#welcomeTitle').innerHTML=(hour<12?'Bom dia.':hour<18?'Boa tarde.':'Boa noite.')+' ✨<br>Vamos organizar seu dia?';renderAll();initCloud();window.addEventListener('focus',()=>{if(sb&&sbUser)pullCloud()});if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+makeOptionalForms();const hour=new Date().getHours(),greeting=hour<12?'Bom dia':hour<18?'Boa tarde':'Boa noite',dateLabel=today.toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});$('#welcomeTitle').textContent=greeting+', Alana.';$('#todayFocusDate').textContent='Hoje é '+dateLabel+'.';renderAll();initCloud();window.addEventListener('focus',()=>{if(sb&&sbUser)pullCloud()});if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
 document.body.classList.add('js-ready');
 })();
 </script></body></html>
