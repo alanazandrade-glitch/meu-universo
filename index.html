@@ -546,6 +546,18 @@ body.mu-home-active #lumiPageHeading{display:none!important}
  #page-inicio .mu-main>.mu-side{grid-template-columns:minmax(0,1fr)!important}
 }
 </style>
+<style id="mu-notes-filter-placement">
+/* Anotações: barra de busca e filtros no fluxo normal, logo abaixo do título */
+#page-notas{display:block!important;position:relative!important;min-height:0!important}
+#page-notas>.notes-filterbar{
+ position:relative!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+ transform:none!important;float:none!important;order:0!important;
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ width:100%!important;max-width:none!important;align-self:stretch!important;
+ margin:0 0 16px!important;z-index:1!important;
+}
+#page-notas>.notes-cards{position:relative!important;margin-top:0!important}
+</style>
 </head>
 <body><div class="app">
 <aside class="sidebar" id="sidebar"><div class="brand"><button class="brand-mark" id="profilePhotoBtn" title="Adicionar ou trocar foto">✧</button><input id="profilePhotoInput" type="file" accept="image/*" hidden><div><h1>lumi<span style="color:#bca47b">✦</span></h1><small>seu universo pessoal</small><button class="text-btn" id="profilePhotoEdit" style="font-size:10px;padding:0">Adicionar foto</button></div></div>
