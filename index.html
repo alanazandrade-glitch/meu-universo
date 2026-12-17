@@ -483,11 +483,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 
 /* Correção definitiva: cabeçalho global e conteúdo das páginas devem permanecer visíveis */
-#lumiPageHeading{
+body:not(.mu-home-active) #lumiPageHeading{
  display:flex!important;visibility:visible!important;opacity:1!important;
  align-items:center!important;gap:16px!important;
  margin:0 0 16px!important;min-height:58px!important;
 }
+body.mu-home-active #lumiPageHeading{display:none!important}
 #lumiPageHeading>div:last-child,
 #lumiHeadingTitle,#lumiHeadingSubtitle{display:block!important;visibility:visible!important;opacity:1!important}
 #lumiHeadingTitle{margin:0!important}
@@ -996,15 +997,45 @@ document.addEventListener('click',e=>{
  }
  e.preventDefault();e.stopPropagation();
 });
-document.addEventListener('dragstart',e=>{const h=eventElement(e.target)?.closest('.mu-layout-drag');if(!h||!enabled)return;dragged=h.closest('.mu-layout-item');if(!dragged)return;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragged.dataset.muLayoutKey);dragged.classList.add('mu-layout-dragging')});
-document.addEventListener('dragover',e=>{if(!dragged)return;const target=eventElement(e.target)?.closest('.mu-layout-item');if(!target||target===dragged||target.parentElement!==dragged.parentElement)return;e.preventDefault();target.classList.add('mu-layout-over')});
-document.addEventListener('dragleave',e=>{const target=eventElement(e.target)?.closest('.mu-layout-item');if(target)target.classList.remove('mu-layout-over')});
-document.addEventListener('drop',e=>{if(!dragged)return;const target=e.target.closest('.mu-layout-item');if(!target||target===dragged||target.parentElement!==dragged.parentElement)return;e.preventDefault();const rect=target.getBoundingClientRect(),after=(e.clientY-rect.top)>rect.height/2;if(after)target.after(dragged);else target.before(dragged);savePage(activeId)});
-document.addEventListener('dragend',()=>{if(dragged)dragged.classList.remove('mu-layout-dragging');document.querySelectorAll('.mu-layout-over').forEach(x=>x.classList.remove('mu-layout-over'));dragged=null});
-function syncPage(){const p=document.querySelector('.page.active');if(!p)return;const next=pageId(p);if(next===activeId){applySaved(next);if(enabled)buildTools(next);return}if(enabled)removeTools(activeId);activeId=next;applySaved(next);if(enabled)buildTools(next)}
+let pointerStart=null,pointerMoved=false;
+document.addEventListener('pointerdown',e=>{
+ const handle=eventElement(e.target)?.closest('.mu-layout-drag');
+ if(!handle||!enabled||e.isPrimary===false)return;
+ if(e.pointerType==='mouse'&&e.button!==0)return;
+ dragged=handle.closest('.mu-layout-item');if(!dragged)return;
+ pointerStart={x:e.clientX,y:e.clientY};pointerMoved=false;
+ dragged.classList.add('mu-layout-dragging');
+ document.body.style.userSelect='none';
+ e.preventDefault();
+});
+document.addEventListener('pointermove',e=>{
+ if(!dragged||!pointerStart)return;
+ if(!pointerMoved&&Math.hypot(e.clientX-pointerStart.x,e.clientY-pointerStart.y)<5)return;
+ pointerMoved=true;
+ const under=document.elementFromPoint(e.clientX,e.clientY);
+ const target=eventElement(under)?.closest('.mu-layout-item');
+ document.querySelectorAll('.mu-layout-over').forEach(x=>x.classList.remove('mu-layout-over'));
+ if(!target||target===dragged||target.parentElement!==dragged.parentElement)return;
+ const rect=target.getBoundingClientRect(),after=e.clientY>rect.top+rect.height/2;
+ target.classList.add('mu-layout-over');
+ target.parentElement.insertBefore(dragged,after?target.nextSibling:target);
+});
+function finishPointerDrag(){
+ if(!dragged)return;
+ const moved=pointerMoved;
+ dragged.classList.remove('mu-layout-dragging');
+ document.querySelectorAll('.mu-layout-over').forEach(x=>x.classList.remove('mu-layout-over'));
+ document.body.style.userSelect='';
+ dragged=null;pointerStart=null;pointerMoved=false;
+ if(moved)savePage(activeId);
+}
+document.addEventListener('pointerup',finishPointerDrag);
+document.addEventListener('pointercancel',finishPointerDrag);
+function syncPage(){const p=document.querySelector('.page.active');if(!p)return;const next=pageId(p);document.body.classList.toggle('mu-home-active',next==='inicio');if(next===activeId){applySaved(next);if(enabled)buildTools(next);return}if(enabled)removeTools(activeId);activeId=next;applySaved(next);if(enabled)buildTools(next)}
 const observer=new MutationObserver(()=>{syncPage();if(enabled){applySaved(activeId);buildTools(activeId)}});
 document.querySelectorAll('.page').forEach(p=>observer.observe(p,{attributes:true,attributeFilter:['class']}));
 document.addEventListener('click',e=>{if(eventElement(e.target)?.closest('[data-page],[data-go]'))setTimeout(syncPage,80)});
+document.body.classList.toggle('mu-home-active',activeId==='inicio');
 applySaved(activeId);
 })();
 </script>
