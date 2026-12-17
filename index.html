@@ -939,7 +939,7 @@ let enabled=false,dragged=null,activeId='inicio';
 const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return {}}};
 const write=d=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch{}};
 const pageId=p=>(p?.id||'page-inicio').replace(/^page-/,'');
-const isCandidate=e=>e.matches('.panel,.stat,.module-card,.selfcare-panel,.selfcare-routine-card,.feature-panel,.notes-quick,.notes-list-panel,.pdf-columns>.panel,.pixel-card,.reading-kpi,.reading-card,.habit-card,.goal-card,.finance-card,.health-mini-card,.room-progress-card,.study-subject-card,.note-card,.quick-card,.home-widget,.home-widgets>.panel,.dashboard-grid>.panel,.module-grid>.module-card');
+const isCandidate=e=>e.matches('.mu-card,.mu-side,.panel,.stat,.module-card,.selfcare-panel,.selfcare-routine-card,.feature-panel,.notes-quick,.notes-list-panel,.pdf-columns>.panel,.pixel-card,.reading-kpi,.reading-card,.habit-card,.goal-card,.finance-card,.health-mini-card,.room-progress-card,.study-subject-card,.note-card,.quick-card,.home-widget,.home-widgets>.panel,.dashboard-grid>.panel,.module-grid>.module-card');
 function parentKey(parent,page){if(parent.id)return page+'|#'+parent.id;let c=parent.classList?.length?[...parent.classList].sort().join('.'):parent.tagName.toLowerCase();return page+'|'+parent.tagName.toLowerCase()+'.'+c}
 function candidates(page){
  const p=document.getElementById('page-'+page);if(!p)return [];
