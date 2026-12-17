@@ -192,6 +192,27 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 #page-casa .room-stage.done span{text-decoration:line-through;color:#a69ba4}
 #page-casa .room-card-actions{display:flex;gap:7px;justify-content:flex-end;margin-top:13px;flex-wrap:wrap}
 #page-casa .room-card-actions button{font-size:10px;padding:6px 10px}
+/* Cinco ambientes em cards compactos, sem lista vertical extensa */
+#page-casa [data-feature-list="rooms"]{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px;align-items:start}
+#page-casa .room-progress-card{border:1px solid #eee5e8;border-radius:14px;padding:12px;background:#fffdfc;min-width:0}
+#page-casa .room-progress-head{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+#page-casa .room-progress-head b{font-size:12px;color:#514a52}
+#page-casa .room-progress-head small{display:block;color:#918791;font-size:9px;margin-top:4px}
+#page-casa .room-progress-head strong{font-size:12px;color:#9d7f91;white-space:nowrap}
+#page-casa .room-progress-track{height:7px;border-radius:20px;background:#eee9eb;overflow:hidden;margin:10px 0}
+#page-casa .room-progress-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#9b8194,#c68fa1);transition:width .2s}
+#page-casa .room-details summary{font-size:10px;color:#8f7485;cursor:pointer;padding:4px 0;list-style:none}
+#page-casa .room-details summary:after{content:'＋';float:right}
+#page-casa .room-details[open] summary:after{content:'−'}
+#page-casa .room-stages{display:grid;gap:7px;padding:7px 0}
+#page-casa .room-stage{display:flex;align-items:flex-start;gap:6px;font-size:10px;color:#625a63;cursor:pointer;line-height:1.35}
+#page-casa .room-stage input{accent-color:#a98699;width:13px;height:13px;flex:none;margin:0}
+#page-casa .room-stage.done span{text-decoration:line-through;color:#a69ba4}
+#page-casa .room-card-actions{display:flex;gap:5px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap}
+#page-casa .room-card-actions button{font-size:9px;padding:5px 7px}
+@media(max-width:1100px){#page-casa [data-feature-list="rooms"]{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){#page-casa [data-feature-list="rooms"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){#page-casa [data-feature-list="rooms"]{grid-template-columns:1fr}}
 </style><style>
 /* Planner 2027 — identidade editorial */
 :root{--bg:#f7f2ee;--paper:#fffefd;--ink:#302b29;--muted:#89817d;--line:#e9e1dc;--sage:#e7eee8;--sage-ink:#657c6d;--rose:#f2e7e4;--rose-ink:#9a756e;--sand:#f5eddf;--radius:20px}
@@ -500,19 +521,21 @@ paint();
 
 document.body.classList.add('js-ready');makeOptionalForms();const hour=new Date().getHours(),greeting=hour<12?'Bom dia':hour<18?'Boa tarde':'Boa noite',dateLabel=today.toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});$('#welcomeTitle').textContent=greeting+', Alana.';$('#todayFocusDate').textContent='Hoje é '+dateLabel+'.';renderAll();initCloud();window.addEventListener('focus',()=>{if(sb&&sbUser)pullCloud()});if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
 
-/* Ambientes da casa: etapas de decoração com progresso por cômodo. */
+/* Ambientes da casa: cinco cards compactos com etapas recolhidas. */
 (function(){
  const host=document.querySelector('[data-feature-list="rooms"]');
  if(!host)return;
  const defaults=['Planejar o ambiente e medir','Definir paleta de cores','Escolher móveis e disposição','Planejar iluminação','Escolher cortinas, tapetes e tecidos','Adicionar decoração e finalizar'];
+ const names=['Sala','Quarto','Cozinha','Banheiro','Área de serviço'];
+ const rows=featureArr('rooms');
+ names.forEach(name=>{if(!rows.some(x=>(x.title||'').trim().toLocaleLowerCase('pt-BR')===name.toLocaleLowerCase('pt-BR'))){rows.push({id:id(),title:name,status:'Planejamento',detail:'',stages:defaults.map(title=>({title,done:false}))})}});
+ rows.forEach(room=>{if(!Array.isArray(room.stages)||!room.stages.length)room.stages=defaults.map(title=>({title,done:false}))});
  const originalRender=renderFeatures;
  function renderRooms(){
-  const rows=featureArr('rooms');
-  host.innerHTML=rows.length?rows.map(room=>{
-   if(!Array.isArray(room.stages)||!room.stages.length)room.stages=defaults.map(title=>({title,done:false}));
-   const total=room.stages.length,done=room.stages.filter(x=>x.done).length,pct=Math.round(done/total*100);
-   return '<article class="room-progress-card"><div class="room-progress-head"><div><b>'+esc(room.title)+'</b><small>'+esc(room.status||'Planejamento')+(room.detail?' · '+esc(room.detail):'')+'</small></div><strong>'+pct+'%</strong></div><div class="room-progress-track"><i style="width:'+pct+'%"></i></div><div class="room-stages">'+room.stages.map((stage,i)=>'<label class="room-stage '+(stage.done?'done':'')+'"><input type="checkbox" data-room-stage="'+room.id+'|'+i+'" '+(stage.done?'checked':'')+'><span>'+esc(stage.title)+'</span></label>').join('')+'</div><div class="room-card-actions"><button class="secondary" data-room-add-stage="'+room.id+'">＋ Etapa</button><button class="secondary" data-feature-edit="rooms|'+room.id+'">Editar</button><button class="secondary danger" data-feature-delete="rooms|'+room.id+'">Remover</button></div></article>'
-  }).join(''):'<div class="empty">Cadastre o primeiro ambiente para acompanhar as etapas da decoração.</div>';
+  host.innerHTML=rows.map(room=>{
+   const total=room.stages.length,done=room.stages.filter(x=>x.done).length,pct=total?Math.round(done/total*100):0;
+   return '<article class="room-progress-card"><div class="room-progress-head"><div><b>'+esc(room.title)+'</b><small>'+esc(room.status||'Planejamento')+'</small></div><strong>'+pct+'%</strong></div><div class="room-progress-track"><i style="width:'+pct+'%"></i></div><details class="room-details"><summary>Ver etapas ('+done+'/'+total+')</summary><div class="room-stages">'+room.stages.map((stage,i)=>'<label class="room-stage '+(stage.done?'done':'')+'"><input type="checkbox" data-room-stage="'+room.id+'|'+i+'" '+(stage.done?'checked':'')+'><span>'+esc(stage.title)+'</span></label>').join('')+'</div></details><div class="room-card-actions"><button class="secondary" data-room-add-stage="'+room.id+'">＋ Etapa</button><button class="secondary" data-feature-edit="rooms|'+room.id+'">Editar</button></div></article>'
+  }).join('');
  }
  renderFeatures=function(){originalRender();renderRooms()};
  const form=document.querySelector('[data-feature-form="rooms"]');
@@ -520,6 +543,7 @@ document.body.classList.add('js-ready');makeOptionalForms();const hour=new Date(
  document.addEventListener('change',e=>{const c=e.target.closest('[data-room-stage]');if(!c)return;const [rid,index]=c.dataset.roomStage.split('|'),room=featureArr('rooms').find(x=>x.id===rid);if(room?.stages?.[Number(index)]){room.stages[Number(index)].done=c.checked;save()}});
  document.addEventListener('click',e=>{const b=e.target.closest('[data-room-add-stage]');if(!b)return;const room=featureArr('rooms').find(x=>x.id===b.dataset.roomAddStage);if(!room)return;const title=prompt('Nome da nova etapa:');if(title?.trim()){room.stages??=[];room.stages.push({title:title.trim(),done:false});save()}});
  renderRooms();
+})();
 })();
 })();
 </script><script>
