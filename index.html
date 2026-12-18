@@ -1628,38 +1628,7 @@ document.getElementById('homeWaterAdd')?.addEventListener('click',()=>addWater(2
 function focusHistory(){const logs=JSON.parse(localStorage.getItem('mu-focus-sessions')||'[]'),now=new Date(),month=now.getMonth(),year=now.getFullYear(),sum=a=>a.reduce((n,x)=>n+Number(x.minutes||0),0),todayLogs=logs.filter(x=>x.date===iso(now)),monthLogs=logs.filter(x=>{const d=new Date(x.date+'T12:00:00');return d.getMonth()===month&&d.getFullYear()===year}),yearLogs=logs.filter(x=>new Date(x.date+'T12:00:00').getFullYear()===year);const put=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};put('focusToday',sum(todayLogs)+' min');put('focusMonth',(sum(monthLogs)/60).toFixed(1).replace('.',',')+' h');put('focusYear',(sum(yearLogs)/60).toFixed(1).replace('.',',')+' h')}
 function saveFocusSession(category,minutes){const logs=JSON.parse(localStorage.getItem('mu-focus-sessions')||'[]');logs.push({date:iso(new Date()),category,minutes});localStorage.setItem('mu-focus-sessions',JSON.stringify(logs));focusHistory()}
 paintProfile();focusHistory();
-/* Pomodoro e cronômetro com controles compactos */
-(()=>{let mode='focus',duration=1500,left=1500,interval=null,rounds=0,running=false,stopwatch=false,elapsed=0;
-const modes={focus:{seconds:1500,label:'FOCUS SESSION'},short:{seconds:300,label:'SHORT BREAK'},long:{seconds:900,label:'LONG BREAK'}};
-const $p=id=>document.getElementById(id);
-function paint(){
- const value=stopwatch?elapsed:left,mins=Math.floor(value/60),secs=value%60;
- $p('pomClock').style.setProperty('--pom-progress',stopwatch?'0%':((duration-left)/duration*100)+'%');
- $p('pomClock').querySelector('strong').textContent=String(mins).padStart(2,'0')+':'+String(secs).padStart(2,'0');
- $p('pomCaption').textContent=stopwatch?'stopwatch':(mode==='focus'?'focus session':'break time');
- $p('pomStart').textContent=running?'Ⅱ':'▶';
- $p('pomStart').setAttribute('aria-label',running?'Pausar':'Iniciar');
- $p('pomTabTimer').classList.toggle('active',!stopwatch);$p('pomTabStopwatch').classList.toggle('active',stopwatch);
- document.querySelectorAll('[data-pom-mode]').forEach(btn=>btn.classList.toggle('active',!stopwatch&&btn.dataset.pomMode===mode));
-}
-function stop(){if(interval)clearInterval(interval);interval=null;running=false;paint()}
-function tick(){
- if(stopwatch){elapsed++;paint();return}
- if(left>0){left--;paint();return}
- stop();
- if(mode==='focus'){saveFocusSession($p('focusCategory')?.value||'Geral',Math.round(duration/60));rounds++;$p('pomRounds').textContent=rounds+' '+(rounds===1?'ciclo concluído':'ciclos concluídos');$p('pomModeLabel').textContent='SESSION COMPLETE'}
- else{$p('pomModeLabel').textContent='BREAK COMPLETE'}
- if('Notification'in window&&Notification.permission==='granted')new Notification('Meu Universo',{body:mode==='focus'?'Pomodoro concluído. Faça uma pausa.':'Pausa concluída. Pronto para voltar?'});
-}
-function setMode(next){stop();stopwatch=false;mode=next;duration=modes[next].seconds;left=duration;$p('pomModeLabel').textContent=modes[next].label;paint()}
-document.querySelectorAll('[data-pom-mode]').forEach(btn=>btn.addEventListener('click',()=>setMode(btn.dataset.pomMode)));
-$p('pomStart').addEventListener('click',()=>{if(running){stop();return}running=true;paint();interval=setInterval(tick,1000)});
-$p('pomReset').addEventListener('click',()=>{stop();if(stopwatch)elapsed=0;else left=duration;paint()});
-$p('pomSkip').addEventListener('click',()=>{if(stopwatch){elapsed=0;stop();return}const order=['focus','short','long'];setMode(order[(order.indexOf(mode)+1)%order.length])});
-$p('pomTabTimer').addEventListener('click',()=>{stop();stopwatch=false;mode='focus';duration=modes.focus.seconds;left=duration;$p('pomModeLabel').textContent=modes.focus.label;paint()});
-$p('pomTabStopwatch').addEventListener('click',()=>{stop();stopwatch=true;elapsed=0;$p('pomModeLabel').textContent='STOPWATCH';paint()});
-paint();
-})();
+/* O Focus é inicializado pelo módulo isolado após o núcleo principal. */
 
 document.body.classList.add('js-ready');makeOptionalForms();const hour=new Date().getHours(),greeting=hour<12?'Bom dia':hour<18?'Boa tarde':'Boa noite',dateLabel=today.toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});$('#welcomeTitle').textContent=greeting+', Alana.';$('#todayFocusDate').textContent='Hoje é '+dateLabel+'.';renderAll();initCloud();window.addEventListener('focus',()=>{if(sb&&sbUser)pullCloud()});if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
 // Web Push: inscrição por dispositivo e lembretes enviados pelo servidor, inclusive com o site fechado.
@@ -1875,7 +1844,7 @@ document.body.classList.add('js-ready');
  const localDate=d=>{const x=new Date(d);return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate())};
  const elapsedStopwatch=()=>Math.max(0,Number(state.stopwatchElapsed)||0)+(state.stopwatchStartedAt?Math.max(0,Math.floor((Date.now()-state.stopwatchStartedAt)/1000)):0);
  const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}};
- const getSessions=()=>{try{const d=JSON.parse(localStorage.getItem('meuUniverso.v1')||'{}');return Array.isArray(d.pomodoroSessions)?d.pomodoroSessions:[]}catch{return[]}};
+ const getSessions=()=>{let current=[],legacy=[];try{const d=JSON.parse(localStorage.getItem('meuUniverso.v1')||'{}');current=Array.isArray(d.pomodoroSessions)?d.pomodoroSessions:[]}catch{}try{legacy=JSON.parse(localStorage.getItem('mu-focus-sessions')||'[]')}catch{}return [...legacy.map(x=>({...x,kind:'pomodoro'})),...current]};
  const paintStats=()=>{const sessions=getSessions(),now=new Date(),today=localDate(now),month=today.slice(0,7),year=today.slice(0,4);const total=list=>list.reduce((n,x)=>n+Math.max(0,Number(x.minutes)||0),0);const daySessions=sessions.filter(x=>x.date===today);const monthMinutes=total(sessions.filter(x=>String(x.date||'').startsWith(month)));const yearMinutes=total(sessions.filter(x=>String(x.date||'').startsWith(year)));if(todayEl)todayEl.textContent=total(daySessions)+' min';if(monthEl)monthEl.textContent=(monthMinutes/60).toLocaleString('pt-BR',{maximumFractionDigits:1})+' h';if(yearEl)yearEl.textContent=(yearMinutes/60).toLocaleString('pt-BR',{maximumFractionDigits:1})+' h';if(roundsEl)roundsEl.textContent=daySessions.filter(x=>x.kind==='pomodoro').length+' ciclos concluídos'};
  const emitSession=(seconds,kind)=>{const minutes=Math.round(seconds/60);if(minutes<1)return;window.dispatchEvent(new CustomEvent('mu-pomodoro-session',{detail:{minutes,kind,category:category?.value||'Estudos'}}));setTimeout(paintStats,350)};
  const stopInterval=()=>{if(interval)clearInterval(interval);interval=null};
