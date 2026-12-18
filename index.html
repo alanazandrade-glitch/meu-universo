@@ -1335,6 +1335,72 @@ html[data-theme="dark"] .modal-backdrop{background:rgba(0,0,0,.72)!important}
 html[data-theme="dark"] #fatalAppError{background:#302825!important;border-color:#51403A!important;color:#F4E9E4!important}
 html[data-theme="dark"] .task-row,html[data-theme="dark"] .record-item,html[data-theme="dark"] .event{border-color:#40332F!important}
 </style>
+
+<style id="muThemeFix20261218">
+/* Override definitivo da paleta antiga (incluindo variáveis declaradas com !important). */
+:root{
+ --bg:#FFFFFF!important;--paper:#FFFFFF!important;--ink:#302522!important;--muted:#66534D!important;--line:#E2C3B3!important;
+ --sage:#F3E3D3!important;--sage-ink:#49352F!important;--blue:#FFF7EF!important;--blue-ink:#49352F!important;
+ --rose:#F3E3D3!important;--rose-ink:#49352F!important;--sand:#E2C3B3!important;--sand-ink:#49352F!important;
+ --lav:#FFF7EF!important;--lav-ink:#49352F!important;--cielo-taupe:#F3E3D3!important;--cielo-nude:#C09A92!important;
+ --cielo-sage:#C09A92!important;--cielo-deep:#302522!important;--cielo-paper:#FFFFFF!important;
+ --palette-cream:#FFF7EF!important;--palette-tan:#F3E3D3!important;--palette-rust:#C09A92!important;
+ --palette-olive:#C09A92!important;--palette-brown:#302522!important;--shadow:0 10px 28px rgba(74,48,40,.07)!important;
+}
+html,body,.app,.main{background:#FFFFFF!important;color:#302522!important}
+.sidebar,#sidebar,.sidebar-bottom{background:#FFF7EF!important;color:#302522!important;border-color:#E2C3B3!important}
+.topbar,.top-actions,.mu-hero,.welcome,.page{background:transparent!important;color:#302522!important}
+.panel,.stat,.module-card,.mu-card,.quick-card,.today-pill,.modal,.study-module-card,.study-subject-card,.pomodoro-card{
+ background:#FFFFFF!important;color:#302522!important;border-color:#E2C3B3!important;box-shadow:0 8px 24px rgba(74,48,40,.06)!important;
+}
+.mu-tasks,.mu-mood,.mu-habits,.mu-focus,.pomodoro-sidebar-slot .pomodoro-card{background:#FFF7EF!important;color:#302522!important;border-color:#E2C3B3!important}
+.mu-primary,.primary,.pom-play,.pom-round-controls button,.pomodoro-tabs button.active,.pom-bottom-tabs button.active{
+ background:#C09A92!important;color:#241B19!important;border-color:#C09A92!important;box-shadow:0 4px 12px rgba(100,65,58,.12)!important;
+}
+.mu-primary:hover,.primary:hover{background:#A97D74!important;color:#FFFFFF!important}
+.secondary,.icon-btn,.mu-outline,.nav button,.nav-more summary,.notion-links button{
+ background:#FFFFFF!important;color:#49352F!important;border-color:#E2C3B3!important;
+}
+.nav button.active,.nav button:hover,.pomodoro-tabs button,.pom-bottom-tabs button{
+ background:#F3E3D3!important;color:#49352F!important;
+}
+.brand-mark{background:#F3E3D3!important;color:#49352F!important}
+.pom-dial{border-color:#E2C3B3!important;color:#302522!important}
+.pom-dial-inner{background:#FFF7EF!important;color:#302522!important}
+.pom-presets button{background:#F3E3D3!important;color:#49352F!important;border-color:#E2C3B3!important}
+.pom-presets button.active{background:#C09A92!important;color:#241B19!important}
+.mu-progress,.progress-track,.feature-progress,.budget-track{background:#F3E3D3!important}
+.mu-progress i,.feature-progress i{background:#C09A92!important}
+.mu-card h3,.mu-head h3,.panel h3,.module-card h3,.stat strong,.welcome h2,.welcome p,.lumi-page-heading,.lumi-page-heading h1{color:#302522!important}
+.mu-card p,.mu-card small,.mu-head span,.panel p,.stat small,.stat-top,.crumb,.eyebrow,.nav-label,.empty,.muted-caption{color:#66534D!important}
+.mu-moods button{background:#FFFFFF!important;color:#49352F!important;border-color:#E2C3B3!important}
+.mu-moods button.selected,.mu-moods button.active{border-color:#C09A92!important}
+#muLayoutToolbar{background:transparent!important;color:#80645A!important}
+#muThemeToggle{background:#FFFFFF!important;color:#49352F!important;border-color:#E2C3B3!important}
+html[data-theme="dark"]{
+ --bg:#191615!important;--paper:#26211F!important;--ink:#F8F0EC!important;--muted:#D6C2BA!important;--line:#51403A!important;
+ --sage:#40332F!important;--sage-ink:#F4E9E4!important;--blue:#302825!important;--blue-ink:#F4E9E4!important;
+ --rose:#40332F!important;--rose-ink:#F4E9E4!important;--sand:#493832!important;--sand-ink:#FFF4EF!important;
+ --lav:#302825!important;--lav-ink:#F4E9E4!important;--cielo-taupe:#40332F!important;--cielo-nude:#C09A92!important;
+ --cielo-sage:#C09A92!important;--cielo-deep:#F8F0EC!important;--cielo-paper:#26211F!important;
+ --palette-cream:#40332F!important;--palette-tan:#493832!important;--palette-rust:#C09A92!important;
+ --palette-olive:#C09A92!important;--palette-brown:#F8F0EC!important;--shadow:0 12px 32px rgba(0,0,0,.22)!important;
+}
+html[data-theme="dark"],html[data-theme="dark"] body,html[data-theme="dark"] .app,html[data-theme="dark"] .main{background:#191615!important;color:#F8F0EC!important}
+html[data-theme="dark"] .sidebar,html[data-theme="dark"] #sidebar,html[data-theme="dark"] .sidebar-bottom{background:#211B19!important;color:#F8F0EC!important;border-color:#51403A!important}
+html[data-theme="dark"] .panel,html[data-theme="dark"] .stat,html[data-theme="dark"] .module-card,html[data-theme="dark"] .mu-card,html[data-theme="dark"] .quick-card,html[data-theme="dark"] .today-pill,html[data-theme="dark"] .modal,html[data-theme="dark"] .pomodoro-card,html[data-theme="dark"] .study-module-card,html[data-theme="dark"] .study-subject-card{background:#26211F!important;color:#F8F0EC!important;border-color:#51403A!important}
+html[data-theme="dark"] .mu-tasks,html[data-theme="dark"] .mu-mood,html[data-theme="dark"] .mu-habits,html[data-theme="dark"] .mu-focus{background:#302825!important;color:#F8F0EC!important;border-color:#51403A!important}
+html[data-theme="dark"] .mu-card h3,html[data-theme="dark"] .mu-head h3,html[data-theme="dark"] .panel h3,html[data-theme="dark"] .module-card h3,html[data-theme="dark"] .stat strong,html[data-theme="dark"] .welcome h2,html[data-theme="dark"] .welcome p,html[data-theme="dark"] .lumi-page-heading,html[data-theme="dark"] .lumi-page-heading h1,html[data-theme="dark"] .pom-dial-inner{color:#F8F0EC!important}
+html[data-theme="dark"] .mu-card p,html[data-theme="dark"] .mu-card small,html[data-theme="dark"] .mu-head span,html[data-theme="dark"] .panel p,html[data-theme="dark"] .stat small,html[data-theme="dark"] .stat-top,html[data-theme="dark"] .crumb,html[data-theme="dark"] .nav-label,html[data-theme="dark"] .empty{color:#D6C2BA!important}
+html[data-theme="dark"] .secondary,html[data-theme="dark"] .icon-btn,html[data-theme="dark"] .mu-outline,html[data-theme="dark"] .nav button,html[data-theme="dark"] .nav-more summary,html[data-theme="dark"] .notion-links button,html[data-theme="dark"] .mu-moods button,html[data-theme="dark"] #muThemeToggle{background:#302825!important;color:#F4E9E4!important;border-color:#51403A!important}
+html[data-theme="dark"] .nav button.active,html[data-theme="dark"] .nav button:hover,html[data-theme="dark"] .pom-presets button{background:#40332F!important;color:#F4E9E4!important}
+html[data-theme="dark"] .mu-primary,html[data-theme="dark"] .primary,html[data-theme="dark"] .pom-play,html[data-theme="dark"] .pom-round-controls button{background:#C09A92!important;color:#241B19!important}
+html[data-theme="dark"] .pom-dial{border-color:#C09A92!important;color:#F8F0EC!important}
+html[data-theme="dark"] .pom-dial-inner{background:#302825!important}
+html[data-theme="dark"] .mu-progress,html[data-theme="dark"] .progress-track,html[data-theme="dark"] .feature-progress,html[data-theme="dark"] .budget-track{background:#40332F!important}
+html[data-theme="dark"] .mu-progress i,html[data-theme="dark"] .feature-progress i{background:#C09A92!important}
+html[data-theme="dark"] .mu-hero,html[data-theme="dark"] .welcome,html[data-theme="dark"] .topbar{background:transparent!important}
+</style>
 </head>
 <body><div class="app">
 <aside class="sidebar" id="sidebar"><div class="brand agenda-brand"><button class="brand-mark profile-avatar" id="profilePhotoBtn" title="Adicionar ou trocar foto" aria-label="Adicionar ou trocar foto">＋</button><input id="profilePhotoInput" type="file" accept="image/*" hidden><div class="agenda-brand-copy"><h1>AGENDA</h1><small>seu universo pessoal</small><button class="text-btn" id="profilePhotoEdit" style="font-size:11px;padding:2px 0">Adicionar foto</button></div></div>
