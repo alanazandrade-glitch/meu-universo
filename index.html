@@ -1606,6 +1606,70 @@ html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::pla
 html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] h4,html[data-theme="dark"] h5,html[data-theme="dark"] h6,html[data-theme="dark"] .title,html[data-theme="dark"] .heading{color:#F5F5F5!important}
 html[data-theme="dark"] small,html[data-theme="dark"] .muted,html[data-theme="dark"] .description,html[data-theme="dark"] .subtitle,html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .nav-label,html[data-theme="dark"] .caption{color:#C2C2C2!important}
 </style>
+<style id="muDarkTextContrastFix">
+/* Correção de contraste do modo noite: neutraliza cores claras herdadas e textos desbotados */
+html[data-theme="dark"] body,
+html[data-theme="dark"] body *:not(svg):not(path):not(img):not(video){
+ color:#F2F2F2!important;
+ text-shadow:none!important;
+}
+html[data-theme="dark"] body{background:#101010!important;color:#F2F2F2!important}
+html[data-theme="dark"] .app,html[data-theme="dark"] .main,html[data-theme="dark"] .page,html[data-theme="dark"] .page.active,
+html[data-theme="dark"] .content,html[data-theme="dark"] .content-area,html[data-theme="dark"] .workspace,
+html[data-theme="dark"] .dashboard,html[data-theme="dark"] .main-content{background:#101010!important;color:#F2F2F2!important}
+html[data-theme="dark"] .topbar,html[data-theme="dark"] .top-actions{background:#151515!important;color:#F2F2F2!important;border-color:#484848!important}
+html[data-theme="dark"] .sidebar,html[data-theme="dark"] #sidebar,html[data-theme="dark"] .sidebar-bottom,
+html[data-theme="dark"] .pomodoro-card,html[data-theme="dark"] .mu-focus{background:#1B1B1B!important;color:#F2F2F2!important;border-color:#555!important}
+html[data-theme="dark"] .panel,html[data-theme="dark"] .card,html[data-theme="dark"] .stat,
+html[data-theme="dark"] .module-card,html[data-theme="dark"] .mu-card,html[data-theme="dark"] .quick-card,
+html[data-theme="dark"] .today-pill,html[data-theme="dark"] .modal,html[data-theme="dark"] .study-module-card,
+html[data-theme="dark"] .study-subject-card,html[data-theme="dark"] .feature-card,html[data-theme="dark"] .dashboard-card,
+html[data-theme="dark"] .widget,html[data-theme="dark"] .section-card,html[data-theme="dark"] .habit-card,
+html[data-theme="dark"] .task-card,html[data-theme="dark"] .finance-card,html[data-theme="dark"] .health-card,
+html[data-theme="dark"] .calendar-card,html[data-theme="dark"] .study-card,html[data-theme="dark"] .mu-tasks,
+html[data-theme="dark"] .mu-mood,html[data-theme="dark"] .mu-habits,html[data-theme="dark"] .mu-reminders,
+html[data-theme="dark"] .mu-water,html[data-theme="dark"] .home-summary-strip,html[data-theme="dark"] .pom-dial-inner{
+ background:#202020!important;color:#F2F2F2!important;border-color:#555!important;
+}
+html[data-theme="dark"] .mu-reminders,html[data-theme="dark"] .mu-water{background:#242424!important}
+html[data-theme="dark"] .primary,html[data-theme="dark"] .mu-primary,html[data-theme="dark"] .pom-play,
+html[data-theme="dark"] .study-primary,html[data-theme="dark"] .btn-primary,html[data-theme="dark"] .action-primary,
+html[data-theme="dark"] .save-btn,html[data-theme="dark"] .nav button.active,html[data-theme="dark"] .tab-button.active,
+html[data-theme="dark"] .filter-button.active,html[data-theme="dark"] .pomodoro-tabs button.active,
+html[data-theme="dark"] .pom-bottom-tabs button.active,html[data-theme="dark"] .study-workspace-nav button.active{
+ background:#555!important;color:#FFFFFF!important;border-color:#777!important;
+}
+html[data-theme="dark"] .secondary,html[data-theme="dark"] .icon-btn,html[data-theme="dark"] .mu-outline,
+html[data-theme="dark"] #muThemeToggle,html[data-theme="dark"] .nav button,html[data-theme="dark"] .tab-button,
+html[data-theme="dark"] .filter-button,html[data-theme="dark"] .pomodoro-tabs button,
+html[data-theme="dark"] .pom-bottom-tabs button,html[data-theme="dark"] .study-workspace-nav button{
+ background:#303030!important;color:#F2F2F2!important;border-color:#666!important;
+}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea,
+html[data-theme="dark"] .field,html[data-theme="dark"] .note-area{
+ background:#292929!important;color:#F5F5F5!important;border-color:#666!important;
+}
+html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#BDBDBD!important;opacity:1!important}
+html[data-theme="dark"] .muted,html[data-theme="dark"] .muted-caption,html[data-theme="dark"] .eyebrow,
+html[data-theme="dark"] .subtitle,html[data-theme="dark"] .description,html[data-theme="dark"] .crumb,
+html[data-theme="dark"] .nav-label,html[data-theme="dark"] small,html[data-theme="dark"] .pom-footer,
+html[data-theme="dark"] .focus-history small{color:#C8C8C8!important;opacity:1!important}
+html[data-theme="dark"] .pom-dial{border-color:#BDBDBD!important;background:transparent!important}
+html[data-theme="dark"] .pom-dial-inner strong{color:#FFFFFF!important}
+html[data-theme="dark"] .progress,html[data-theme="dark"] .progress-track,html[data-theme="dark"] .feature-progress,
+html[data-theme="dark"] .budget-track,html[data-theme="dark"] .study-detail-track,html[data-theme="dark"] .mu-progress{
+ background:#484848!important}
+html[data-theme="dark"] .progress i,html[data-theme="dark"] .progress-fill,html[data-theme="dark"] .progress-bar,
+html[data-theme="dark"] .feature-progress i,html[data-theme="dark"] .study-detail-track i,html[data-theme="dark"] .mu-progress i{
+ background:#BDBDBD!important}
+html[data-theme="dark"] .tag,html[data-theme="dark"] .smart-action,html[data-theme="dark"] .status-badge,
+html[data-theme="dark"] .chip,html[data-theme="dark"] .pill{background:#383838!important;color:#F2F2F2!important;border-color:#777!important}
+html[data-theme="dark"] .mu-moods button,html[data-theme="dark"] .task-row,html[data-theme="dark"] .event,
+html[data-theme="dark"] .feature-item,html[data-theme="dark"] .record-item{background:transparent!important;color:#F2F2F2!important;border-color:#505050!important}
+html[data-theme="dark"] .mu-moods button[aria-pressed="true"],html[data-theme="dark"] .mu-moods button.active{
+ background:#383838!important;border-color:#BDBDBD!important;color:#FFFFFF!important}
+html[data-theme="dark"] a,html[data-theme="dark"] .text-btn{color:#E0E0E0!important}
+</style>
 </head>
 <body><div class="app">
 <aside class="sidebar" id="sidebar"><div class="brand agenda-brand"><button class="brand-mark profile-avatar" id="profilePhotoBtn" title="Adicionar ou trocar foto" aria-label="Adicionar ou trocar foto">＋</button><input id="profilePhotoInput" type="file" accept="image/*" hidden><div class="agenda-brand-copy"><h1>AGENDA</h1><small>seu universo pessoal</small><button class="text-btn" id="profilePhotoEdit" style="font-size:11px;padding:2px 0">Adicionar foto</button></div></div>
