@@ -1,6 +1,6 @@
 self.addEventListener('push',event=>{let data={};try{data=event.data?event.data.json():{}}catch{data={body:event.data?.text()||''}}const title=data.title||'Meu Universo';const options={body:data.body||'Você tem um lembrete agendado.',icon:data.icon||'./icon.svg',badge:'./icon.svg',tag:data.tag||'meu-universo-push',renotify:false,data:{url:data.url||'./index.html'},requireInteraction:false};event.waitUntil(self.registration.showNotification(title,options))});
 self.addEventListener('notificationclick',event=>{event.notification.close();event.waitUntil((async()=>{const target=new URL('./index.html',self.location.origin).href;const clientsList=await self.clients.matchAll({type:'window',includeUncontrolled:true});for(const client of clientsList){if('focus' in client){await client.focus();if('navigate' in client)await client.navigate(target);return}}if(self.clients.openWindow)await self.clients.openWindow(target)})())});
-const CACHE='meu-universo-v41.0';
+const CACHE='meu-universo-v42.0';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(CORE);await self.skipWaiting()})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)));await self.clients.claim()})()));
