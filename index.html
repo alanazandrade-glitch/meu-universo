@@ -1981,6 +1981,64 @@ html[data-theme="dark"] body [data-mu-contrast="light"]::after{color:#211B19!imp
 html[data-theme="dark"] body [data-mu-contrast="dark"]::placeholder{color:#BDBDBD!important;opacity:1!important}
 html[data-theme="dark"] body [data-mu-contrast="light"]::placeholder{color:#665D58!important;opacity:1!important}
 </style>
+<style id="mu-study-pomodoro-beside-exams">
+/* Na aba Pomodoro, posiciona o Focus ao lado do painel de editais. */
+@media(min-width:1051px){
+ #page-estudos .study-main-layout:has(.study-workspace-nav [data-study-tab="pomodoro"].active){
+  display:grid!important;
+  grid-template-columns:minmax(340px,.9fr) minmax(480px,1.35fr)!important;
+  align-items:start!important;
+  gap:16px!important;
+ }
+ #page-estudos .study-main-layout:has(.study-workspace-nav [data-study-tab="pomodoro"].active)>.study-workspace-column{
+  display:contents!important;
+ }
+ #page-estudos .study-main-layout:has(.study-workspace-nav [data-study-tab="pomodoro"].active)>.study-workspace-column>.study-workspace-nav{
+  grid-column:1/-1!important;
+  grid-row:1!important;
+  min-width:0!important;
+  margin:0 0 4px!important;
+ }
+ #page-estudos .study-main-layout:has(.study-workspace-nav [data-study-tab="pomodoro"].active) [data-study-panel="pomodoro"].active{
+  grid-column:1!important;
+  grid-row:2!important;
+  width:100%!important;
+  min-width:0!important;
+  align-self:start!important;
+ }
+ #page-estudos .study-main-layout:has(.study-workspace-nav [data-study-tab="pomodoro"].active)>.study-exam-panel{
+  grid-column:2!important;
+  grid-row:2!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  align-self:start!important;
+ }
+ #page-estudos .study-main-layout:has(.study-workspace-nav [data-study-tab="pomodoro"].active) .study-pomodoro{
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+ }
+}
+@media(max-width:1050px){
+ #page-estudos .study-main-layout:has(.study-workspace-nav [data-study-tab="pomodoro"].active){
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:14px!important;
+ }
+ #page-estudos .study-main-layout:has(.study-workspace-nav [data-study-tab="pomodoro"].active)>.study-workspace-column{
+  display:contents!important;
+ }
+ #page-estudos .study-main-layout:has(.study-workspace-nav [data-study-tab="pomodoro"].active)>.study-workspace-column>.study-workspace-nav,
+ #page-estudos .study-main-layout:has(.study-workspace-nav [data-study-tab="pomodoro"].active) [data-study-panel="pomodoro"].active,
+ #page-estudos .study-main-layout:has(.study-workspace-nav [data-study-tab="pomodoro"].active)>.study-exam-panel{
+  grid-column:1!important;
+  grid-row:auto!important;
+  width:100%!important;
+  margin:0!important;
+ }
+}
+</style>
 </head>
 <body><div class="app">
 <aside class="sidebar" id="sidebar"><div class="brand agenda-brand"><button class="brand-mark profile-avatar" id="profilePhotoBtn" title="Adicionar ou trocar foto" aria-label="Adicionar ou trocar foto">＋</button><input id="profilePhotoInput" type="file" accept="image/*" hidden><div class="agenda-brand-copy"><h1>AGENDA</h1><small>seu universo pessoal</small><button class="text-btn" id="profilePhotoEdit" style="font-size:11px;padding:2px 0">Adicionar foto</button></div></div>
