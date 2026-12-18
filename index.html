@@ -2392,7 +2392,7 @@ html[data-theme="dark"] #page-estudos .study-exam-summary-link{
 <div class="stat"><div class="stat-top"><span>Receitas registradas</span><span>＋</span></div><strong id="incomeTotal">R$ 0,00</strong><small>total cadastrado</small></div>
 <div class="stat"><div class="stat-top"><span>Despesas registradas</span><span>−</span></div><strong id="expenseTotal">R$ 0,00</strong><small>total cadastrado</small></div>
 <div class="stat"><div class="stat-top"><span>Saldo registrado</span><span>◈</span></div><strong id="balanceTotal">R$ 0,00</strong><small>receitas menos despesas</small></div>
-</div><div class="panel budget-panel"><div class="panel-head"><div><h3>Orçamento mensal</h3><p>Defina um limite para acompanhar suas despesas.</p></div></div><div class="inline-form"><label class="form-group"><span>Limite mensal (R$)</span><input class="field" id="monthlyBudget" type="number" min="0" step="0.01" placeholder="Ex.: 2000"></label><button class="secondary" id="saveBudget">Salvar orçamento</button></div><div class="budget-track"><div id="budgetFill"></div></div><small id="budgetCaption" class="muted-caption">Nenhum orçamento definido.</small></div><div class="toolbar"><button class="primary" id="newTransaction">＋ Lançamento</button></div><div class="panel"><div class="panel-head"><h3>Movimentações</h3></div><div class="toolbar"><label>Mês <input class="field" type="month" id="financeMonth"></label><label>Tipo <select class="field" id="financeType"><option value="all">Todos</option><option value="receita">Receitas</option><option value="despesa">Despesas</option></select></label></div><div id="transactionsList" class="task-list"></div><div id="financeCategoryChart" class="panel"></div></div><div class="panel" style="margin-top:14px"><h3 style="font-size:14px;margin-top:0">Planejamento financeiro</h3><textarea class="note-area" data-area-note="financas" placeholder="Metas, investimentos, orçamento e observações..."></textarea></div></section>
+</div><div class="panel budget-panel" id="budgetPanel"><div class="panel-head"><div><h3>Orçamento mensal</h3><p>Defina um limite para acompanhar suas despesas.</p></div></div><div class="inline-form"><label class="form-group"><span>Limite mensal (R$)</span><input class="field" id="monthlyBudget" type="number" min="0" step="0.01" placeholder="Ex.: 2000"></label><button class="secondary" id="saveBudget">Salvar orçamento</button></div><div class="budget-track"><div id="budgetFill"></div></div><small id="budgetCaption" class="muted-caption">Nenhum orçamento definido.</small></div><div class="toolbar"><button class="primary" id="newTransaction">＋ Lançamento</button></div><div class="panel"><div class="panel-head"><h3>Movimentações</h3></div><div class="toolbar"><label>Mês <input class="field" type="month" id="financeMonth"></label><label>Tipo <select class="field" id="financeType"><option value="all">Todos</option><option value="receita">Receitas</option><option value="despesa">Despesas</option></select></label></div><div id="transactionsList" class="task-list"></div><div id="financeCategoryChart" class="panel"></div></div><div class="panel" style="margin-top:14px"><h3 style="font-size:14px;margin-top:0">Planejamento financeiro</h3><textarea class="note-area" data-area-note="financas" placeholder="Metas, investimentos, orçamento e observações..."></textarea></div></section>
 <section class="page" id="page-saude">
 <div class="section-title"><div class="eyebrow">CUIDAR DE SI TAMBÉM É PRIORIDADE</div><h2>Saúde</h2><p>Registre sua rotina de exercícios, hábitos e bem-estar.</p></div>
 <div class="health-dash-grid">
@@ -2637,6 +2637,27 @@ document.addEventListener('click',e=>{
  const m=e.target.closest('[data-health-mood]');if(m){renderHealthDashboard()}
 });
 document.addEventListener('change',e=>{if(e.target.id==='healthYearGoal'){data.healthWorkoutYearGoal=Number(e.target.value)||0;save();renderHealthDashboard()}if(e.target.id==='healthMonthGoal'){data.healthWorkoutMonthGoal=Number(e.target.value)||0;save();renderHealthDashboard()}});
+let plannerSummaryPeriod='day';
+function renderPlannerSummaries(){
+ const now=iso(today),period=plannerSummaryPeriod;
+ const match=d=>{const v=String(d||'');return period==='day'?v===now:period==='month'?v.slice(0,7)===now.slice(0,7):v.slice(0,4)===now.slice(0,4)};
+ const tasks=(data.tasks||[]).filter(x=>match(x.date)),events=(data.events||[]).filter(x=>match(x.date)),tx=(data.transactions||[]).filter(x=>match(x.date));
+ const habits=featureArr('habits'),logs=data.habitLogs||{},habitDays=Object.entries(logs).filter(([d])=>match(d));
+ const habitChecks=habitDays.reduce((n,[,ids])=>n+(ids||[]).filter(id=>habits.some(h=>h.id===id)).length,0);
+ const moodDays=Object.entries(data.dailyMoods||{}).filter(([d])=>match(d));
+ const sleep=featureArr('sleep').filter(x=>match(x.date)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ const income=tx.filter(x=>x.type==='receita').reduce((n,x)=>n+Number(x.value||0),0),expense=tx.filter(x=>x.type==='despesa').reduce((n,x)=>n+Number(x.value||0),0);
+ const studySessions=Array.isArray(data.studySessions)?data.studySessions.filter(x=>match(x.date||x.day)):[],studyMinutes=studySessions.reduce((n,x)=>n+Number(x.minutes||x.duration||x.time||0),0);
+ const title=period==='day'?'Resumo de hoje':period==='month'?'Resumo do mês':'Resumo do ano';
+ const caption=period==='day'?new Date(now+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):period==='month'?new Date(now.slice(0,7)+'-01T12:00:00').toLocaleDateString('pt-BR',{month:'long',year:'numeric'}):now.slice(0,4);
+ const stats=[['Tarefas pendentes',tasks.length,'na agenda do período'],['Compromissos',events.length,'compromissos registrados'],['Hábitos realizados',habitChecks,habitDays.length+' dia(s) com registros'],['Saldo das movimentações',money(income-expense),money(income)+' entradas · '+money(expense)+' saídas']];
+ const host=document.getElementById('plannerSummaryStats');if(host)host.innerHTML=stats.map(([label,value,small])=>'<div class="stat"><div class="stat-top"><span>'+label+'</span><span>✧</span></div><strong>'+value+'</strong><small>'+small+'</small></div>').join('');
+ const h=document.getElementById('plannerSummaryTitle'),c=document.getElementById('plannerSummaryCaption'),d=document.getElementById('plannerSummaryDetails');
+ if(h)h.textContent=title;if(c)c.textContent=caption;
+ if(d){const rows=[['Hábitos',habitChecks+' marcação(ões) em '+habitDays.length+' dia(s)'],['Humor',moodDays.length+' registro(s) de humor'],['Sono',sleep.length?(sleep[0].hours||sleep[0].value||'Registro salvo')+' · '+fmt(sleep[0].date):'Nenhum registro de sono neste período'],['Estudos',studySessions.length+' sessão(ões) · '+studyMinutes+' minutos registrados'],['Finanças','Entradas: '+money(income)+' · Saídas: '+money(expense)],['Tarefas e compromissos',tasks.length+' tarefa(s) pendente(s) · '+events.length+' compromisso(s)']];d.innerHTML=rows.map(([a,b])=>'<div class="record-item"><div class="record-main"><b>'+esc(a)+'</b><small>'+esc(b)+'</small></div></div>').join('')}
+ document.querySelectorAll('[data-summary-period]').forEach(b=>b.classList.toggle('active',b.dataset.summaryPeriod===period));
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-summary-period]');if(b){plannerSummaryPeriod=b.dataset.summaryPeriod;renderPlannerSummaries()}});
 function renderAll(){
  const jobs=[
   ['Estrutura de estudos',renderStudyStructure],
@@ -3213,4 +3234,38 @@ html:not([data-theme="dark"]) #page-financas .finance-advice{background:var(--af
 html:not([data-theme="dark"]) #page-financas .finance-bar{background:rgba(41,37,38,.12)!important}
 html:not([data-theme="dark"]) #page-financas .finance-bar i{background:var(--afeto-slate,#838D91)!important}
 </style>
-<style id="mu-habits-layout-controls">#page-habitos .habit-collapse-btn{white-space:nowrap;min-width:112px;font-size:12px;padding:8px 13px}#page-habitos #habitManageContent[hidden]{display:none!important}#page-habitos .habit-feedback{order:0;margin-bottom:12px}#page-habitos #habitsManageCard{order:1}#page-habitos .habit-tracker{order:2}</style><script id="mu-habits-collapse-init">(()=>{const key='mu.habits.manage.collapsed.v1',card=document.getElementById('habitsManageCard'),content=document.getElementById('habitManageContent'),btn=document.getElementById('habitManageToggle');if(!card||!content||!btn)return;const apply=collapsed=>{content.hidden=collapsed;btn.textContent=collapsed?'＋ Expandir':'− Minimizar';btn.setAttribute('aria-expanded',String(!collapsed));card.classList.toggle('is-collapsed',collapsed)};let collapsed=false;try{collapsed=localStorage.getItem(key)==='1'}catch(e){}apply(collapsed);btn.addEventListener('click',()=>{collapsed=!collapsed;apply(collapsed);try{localStorage.setItem(key,collapsed?'1':'0')}catch(e){}})})();</script>
+<style id="mu-habits-layout-controls">#page-habitos .habit-collapse-btn{white-space:nowrap;min-width:112px;font-size:12px;padding:8px 13px}#page-habitos #habitManageContent[hidden]{display:none!important}#page-habitos .habit-feedback{order:0;margin-bottom:12px}#page-habitos #habitsManageCard{order:1}#page-habitos .habit-tracker{order:2}</style><script id="mu-habits-collapse-init">(()=>{const key='mu.habits.manage.collapsed.v1',card=document.getElementById('habitsManageCard'),content=document.getElementById('habitManageContent'),btn=document.getElementById('habitManageToggle');if(!card||!content||!btn)return;const apply=collapsed=>{content.hidden=collapsed;btn.textContent=collapsed?'＋ Expandir':'− Minimizar';btn.setAttribute('aria-expanded',String(!collapsed));card.classList.toggle('is-collapsed',collapsed)};let collapsed=false;try{collapsed=localStorage.getItem(key)==='1'}catch(e){}apply(collapsed);btn.addEventListener('click',()=>{collapsed=!collapsed;apply(collapsed);try{localStorage.setItem(key,collapsed?'1':'0')}catch(e){}})})();</script><style id="mu-four-area-navigation">
+#sidebar#sidebar{min-height:104px!important;padding:10px clamp(14px,2vw,30px)!important}
+#sidebar#sidebar>.mu-navigation-stack{flex:1 1 auto!important;min-width:0!important}
+#mainNav.nav{display:grid!important;grid-template-columns:1fr!important;gap:7px!important;max-height:none!important;overflow:visible!important;padding:0!important}
+#mainNav .mu-nav-primary{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#mainNav .mu-nav-primary button{display:inline-flex!important;align-items:center;gap:8px!important;border:1px solid transparent!important;background:transparent!important;border-radius:22px!important;padding:9px 14px!important;font-size:12px!important;font-weight:600!important;color:#75645F!important;white-space:nowrap!important}
+#mainNav .mu-nav-primary button.active{background:#FFFFFF!important;border-color:#D8BAB0!important;color:#452c1c!important;box-shadow:0 2px 8px rgba(69,44,28,.05)!important}
+#mainNav .mu-nav-primary .mu-config-link{margin-left:auto!important;width:36px;height:36px;padding:0!important;justify-content:center!important;border:1px solid #D8BAB0!important;border-radius:50%!important}
+#mainNav .mu-nav-subnav{display:none;align-items:center;gap:5px;flex-wrap:wrap;padding:1px 2px 0}
+#mainNav .mu-nav-subnav.active{display:flex}
+#mainNav .mu-nav-subnav button{display:inline-flex!important;align-items:center!important;border:1px solid transparent!important;border-radius:18px!important;background:transparent!important;color:#75645F!important;padding:6px 10px!important;font-size:11px!important;white-space:nowrap!important}
+#mainNav .mu-nav-subnav button.active{background:#FFFFFF!important;border-color:#E5D6D0!important;color:#452c1c!important;font-weight:600!important}
+#mainNav .mu-nav-subnav button:hover,#mainNav .mu-nav-primary button:hover{background:#FFFFFF!important}
+#page-resumos .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+#page-resumos .toolbar button.active{background:#75645F!important;color:#FFFFFF!important;border-color:#75645F!important}
+#page-goals .feature-form{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+@media(max-width:760px){
+ #sidebar#sidebar{display:block!important;min-height:0!important;padding:9px 12px!important}
+ #sidebar#sidebar>.brand{margin-bottom:7px!important}
+ #mainNav .mu-nav-primary{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:3px}
+ #mainNav .mu-nav-primary button{font-size:11px!important;padding:8px 11px!important}
+ #mainNav .mu-nav-primary .mu-config-link{margin-left:0!important;flex:0 0 34px}
+ #mainNav .mu-nav-subnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+ #mainNav .mu-nav-subnav button{flex:0 0 auto!important}
+ #page-resumos .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style><script id="mu-four-area-navigation-script">
+(()=>{'use strict';
+ const groups={vida:['inicio','habitos','saude','autocuidado','casa','goals','hobbies','notas'],estudos:['estudos'],financas:['financas'],tarefas:['tarefas','agenda','pixels','resumos','trabalho','pdfs']};
+ const groupFor=page=>Object.keys(groups).find(k=>groups[k].includes(page))||'vida';
+ function syncNav(page){const group=groupFor(page);document.querySelectorAll('#mainNav [data-menu-primary]').forEach(b=>b.classList.toggle('active',b.dataset.menuPrimary===group));document.querySelectorAll('#mainNav [data-menu-subnav]').forEach(n=>n.classList.toggle('active',n.dataset.menuSubnav===group));document.querySelectorAll('#mainNav .mu-nav-subnav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page&&!b.hasAttribute('data-scroll-to')&&!b.hasAttribute('data-study-tab')))}
+ document.addEventListener('click',e=>{const link=e.target.closest('#mainNav button[data-page]');if(!link)return;const page=link.dataset.page;setTimeout(()=>{syncNav(page);if(link.dataset.studyTab){const inner=document.querySelector('#page-estudos .study-workspace-nav [data-study-tab="'+link.dataset.studyTab+'"]');if(inner)inner.click()}if(link.dataset.scrollTo){const el=document.getElementById(link.dataset.scrollTo);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}},80)});
+ const active=document.querySelector('.page.active');if(active)syncNav(active.id.replace('page-',''));
+})();
+</script>
