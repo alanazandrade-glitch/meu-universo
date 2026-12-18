@@ -2039,6 +2039,84 @@ html[data-theme="dark"] body [data-mu-contrast="light"]::placeholder{color:#665D
  }
 }
 </style>
+<style id="mu-afeto-palette-all-pages-20261218">
+/* Paleta Afeto: cinza suave, rosa queimado, taupe, azul acinzentado e branco.
+   Mantém a tipografia existente e conserva o modo noite monocromático. */
+:root{
+ --afeto-gray:#E4DFDF;
+ --afeto-rose:#DDC5C0;
+ --afeto-taupe:#C6A99A;
+ --afeto-slate:#838D91;
+ --afeto-white:#FDFDFD;
+ --bg:var(--afeto-gray);
+ --surface:var(--afeto-white);
+ --surface-soft:var(--afeto-rose);
+ --ink:#292526;
+ --muted:#625B5A;
+ --line:#C6A99A;
+ --accent:var(--afeto-slate);
+ --primary:var(--afeto-slate);
+ --shadow:0 5px 18px rgba(62,49,47,.07)!important;
+}
+html:not([data-theme="dark"]),html:not([data-theme="dark"]) body{
+ background:var(--afeto-gray)!important;color:#292526!important;
+}
+html:not([data-theme="dark"]) body :is(.panel,.card,.stat,.modal,.modal-content,.popover,.dropdown-menu,.event,.task-row,.record-item,.note-card,.habit-card,.finance-card,.study-card,.health-card,.home-card,.mu-card,.study-exam-panel,.study-pomodoro,.pomodoro-card,.health-water-card,.health-sleep-card){
+ border-color:var(--afeto-taupe)!important;
+}
+html:not([data-theme="dark"]) body :is(.panel,.card,.stat,.modal-content,.popover,.dropdown-menu,.task-row,.record-item,.note-card,.habit-card,.finance-card,.study-card,.health-card,.home-card,.mu-card,.study-exam-panel,.study-pomodoro,.pomodoro-card,.health-water-card,.health-sleep-card){
+ background-color:var(--afeto-white)!important;
+ color:#292526!important;
+}
+html:not([data-theme="dark"]) body :is(.panel.soft,.card.soft,.mu-water,.mu-reminders,.study-welcome-strip,.study-progress-summary,.finance-insights,.home-management-grid .room-progress-card){
+ background-color:var(--afeto-rose)!important;color:#292526!important;
+}
+html:not([data-theme="dark"]) body :is(h1,h2,h3,h4,h5,h6,p,span,strong,b,label,small,em,li,dt,dd,summary,legend,.muted,.description,.subtitle,.eyebrow,.caption,.section-title){
+ color:inherit;
+}
+html:not([data-theme="dark"]) body{--ink:#292526!important}
+html:not([data-theme="dark"]) body :is(input,select,textarea,.field,.note-area){
+ background:#FDFDFD!important;color:#292526!important;border-color:var(--afeto-taupe)!important;
+}
+html:not([data-theme="dark"]) body :is(input,textarea)::placeholder{color:#746A68!important;opacity:1}
+html:not([data-theme="dark"]) body a{color:#59666B}
+html:not([data-theme="dark"]) body :is(button,.button,[role="button"],input[type="button"],input[type="submit"]){
+ border-color:var(--afeto-taupe)!important;
+}
+html:not([data-theme="dark"]) body :is(button,.button,[role="button"],input[type="button"],input[type="submit"]):not(.primary):not(.mu-primary):not(.active):not([aria-pressed="true"]):not(.selected){
+ background:var(--afeto-white)!important;color:#373132!important;
+}
+html:not([data-theme="dark"]) body :is(button.primary,button.mu-primary,.primary,.mu-primary,.btn-primary,button.active,[aria-pressed="true"],button.selected,.nav button.active,.study-workspace-nav button.active,.pom-bottom-tabs button.active){
+ background:var(--afeto-slate)!important;color:#FFFFFF!important;border-color:var(--afeto-slate)!important;
+}
+html:not([data-theme="dark"]) body :is(.progress-track,.health-water-track,.pom-progress,.feature-progress,.budget-track){background:#D3C5C1!important}
+html:not([data-theme="dark"]) body :is(.progress-fill,.health-water-track i,.mu-progress i,.feature-progress i,.chart-accent){background:var(--afeto-slate)!important}
+html:not([data-theme="dark"]) body :is(button,input,select,textarea):focus-visible{outline-color:var(--afeto-slate)!important}
+html[data-theme="dark"]{
+ --bg:#191A1C;--surface:#242629;--surface-soft:#33343A;--ink:#F5F5F5;--muted:#C2C2C2;
+ --line:#50565B;--accent:#BEBFBA;--primary:#45494D;
+}
+html[data-theme="dark"],html[data-theme="dark"] body{background:#191A1C!important;color:#F5F5F5!important}
+html[data-theme="dark"] body :is(.panel,.card,.stat,.modal-content,.popover,.dropdown-menu,.task-row,.record-item,.note-card,.habit-card,.finance-card,.study-card,.health-card,.home-card,.mu-card,.study-exam-panel,.study-pomodoro,.pomodoro-card,.health-water-card,.health-sleep-card){
+ background:#242629!important;color:#F5F5F5!important;border-color:#50565B!important;
+}
+html[data-theme="dark"] body :is(.panel.soft,.card.soft,.mu-water,.mu-reminders,.study-welcome-strip,.study-progress-summary,.finance-insights){
+ background:#33343A!important;color:#F5F5F5!important;border-color:#50565B!important;
+}
+html[data-theme="dark"] body :is(input,select,textarea,.field,.note-area){
+ background:#242629!important;color:#F5F5F5!important;border-color:#50565B!important;
+}
+html[data-theme="dark"] body :is(input,textarea)::placeholder{color:#BDBDBD!important;opacity:1}
+html[data-theme="dark"] body :is(button,.button,[role="button"],input[type="button"],input[type="submit"]):not(.primary):not(.mu-primary):not(.active):not([aria-pressed="true"]):not(.selected){
+ background:#33343A!important;color:#F5F5F5!important;border-color:#50565B!important;
+}
+html[data-theme="dark"] body :is(button.primary,button.mu-primary,.primary,.mu-primary,.btn-primary,button.active,[aria-pressed="true"],button.selected,.nav button.active,.study-workspace-nav button.active,.pom-bottom-tabs button.active){
+ background:#45494D!important;color:#FFFFFF!important;border-color:#70767B!important;
+}
+html[data-theme="dark"] body :is(.progress-track,.health-water-track,.pom-progress,.feature-progress,.budget-track){background:#45494D!important}
+html[data-theme="dark"] body :is(.progress-fill,.health-water-track i,.mu-progress i,.feature-progress i,.chart-accent){background:#BEBFBA!important}
+html[data-theme="dark"] body :is(a,.text-btn){color:#E0E0E0!important}
+</style>
 </head>
 <body><div class="app">
 <aside class="sidebar" id="sidebar"><div class="brand agenda-brand"><button class="brand-mark profile-avatar" id="profilePhotoBtn" title="Adicionar ou trocar foto" aria-label="Adicionar ou trocar foto">＋</button><input id="profilePhotoInput" type="file" accept="image/*" hidden><div class="agenda-brand-copy"><h1>AGENDA</h1><small>seu universo pessoal</small><button class="text-btn" id="profilePhotoEdit" style="font-size:11px;padding:2px 0">Adicionar foto</button></div></div>
