@@ -468,7 +468,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 #page-inicio .mu-year-word label{font-size:12px;font-weight:650;color:#75645F}
 #page-inicio .mu-year-word input{width:100%;border:0;border-bottom:1px solid #D8BAB0;background:transparent;padding:7px 3px;color:#332725;font:italic 17px Georgia,serif;outline:none}
 #page-inicio .mu-year-word small{grid-column:2;color:#93817B;font-size:10px}
-#page-inicio .mu-annual-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#page-inicio .mu-annual-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 #page-inicio .mu-annual-grid article{min-width:0;padding:13px;background:#FFFFFF;border:1px solid #F0E9E5;border-radius:14px;display:flex;flex-direction:column;align-items:flex-start}
 #page-inicio .mu-annual-grid article>span{font-size:19px;color:#A77E75}
 #page-inicio .mu-annual-grid article>small{font-size:9px;letter-spacing:1px;color:#93817B;margin-top:5px}
@@ -2367,12 +2367,11 @@ html[data-theme="dark"] #page-estudos .study-exam-summary-link{
  </div>
 </section>
 <section class="mu-annual-panel" id="muAnnualPanel" aria-label="Planejamento anual 2027">
- <div class="mu-annual-heading"><div><span>SEU PLANEJAMENTO 2027</span><h3>Um ano construído aos poucos</h3><p>Indicadores conectados aos seus registros reais no Meu Universo.</p></div><div class="mu-year-ring" aria-label="Progresso do ano"><strong id="muYearDays">0/365</strong><small>dias registrados</small></div></div>
+ <div class="mu-annual-heading"><div><span>SEU PLANEJAMENTO 2027</span><h3>Um ano construído aos poucos</h3><p>Indicadores conectados aos seus registros reais no Meu Universo.</p></div><div class="mu-year-ring" aria-label="Progresso do ano"><strong id="muYearDays">0/365</strong><small>dias do ano</small></div></div>
  <div class="mu-year-word"><label for="muYearWord">Minha palavra de 2027</label><input id="muYearWord" maxlength="40" placeholder="Ex.: constância, equilíbrio, coragem"><small>Uma intenção para orientar suas escolhas ao longo do ano.</small></div>
  <div class="mu-annual-grid">
   <article><span>◎</span><small>METAS DO ANO</small><strong id="muYearGoals">0%</strong><p id="muYearGoalsNote">Acompanhe suas etapas concluídas.</p><button type="button" data-go="goals">Ver minhas metas ↗</button></article>
   <article><span>▦</span><small>ANO EM PIXELS</small><strong id="muYearPixels">0/365</strong><p id="muYearPixelsNote">Registros de humor em 2027.</p><button type="button" data-go="pixels">Registrar meu dia ↗</button></article>
-  <article><span>◷</span><small>HÁBITOS DA SEMANA</small><strong id="muYearHabits">0%</strong><p id="muYearHabitsNote">Check-ins realizados nos últimos 7 dias.</p><button type="button" data-go="habitos">Acompanhar hábitos ↗</button></article>
   <article><span>¤</span><small>SALDO FINANCEIRO</small><strong id="muYearBalance">R$ 0,00</strong><p id="muYearBalanceNote">Resultado dos lançamentos de 2027.</p><button type="button" data-go="financas">Abrir finanças ↗</button></article>
  </div>
  <div class="mu-annual-links"><div><b>Equilíbrio e planejamento</b><small>Atalhos para as áreas complementares do seu planner.</small></div><button type="button" data-go="metas">Roda da Vida</button><button type="button" data-go="hobbies">Leituras & Filmes</button><button type="button" data-go="resumos">Resumos</button><button type="button" data-go="pdfs">Central de PDFs</button></div>
@@ -2484,7 +2483,6 @@ html[data-theme="dark"] #page-estudos .study-exam-summary-link{
  <div class="panel feature-panel"><div class="panel-head"><div><h3>Nova meta</h3><p>Defina uma área, prazo e etapas para acompanhar sua evolução.</p></div></div>
  <form class="inline-form feature-form" data-feature-form="goals"><input class="field" name="title" required placeholder="Qual é a meta?"><select class="field" name="category"><option>Estudos</option><option>Saúde</option><option>Finanças</option><option>Casa</option><option>Trabalho</option><option>Pessoal</option></select><input class="field" name="date" type="date" aria-label="Prazo"><input class="field" name="detail" placeholder="Etapas separadas por ; (ex.: pesquisar; planejar; executar)"><button class="primary" type="submit">＋ Adicionar meta</button></form>
  <div class="record-list" data-feature-list="goals"></div></div>
- <div class="panel feature-panel"><div class="panel-head"><div><h3>Roda da Vida</h3><p>Avalie suas áreas e visualize seu equilíbrio geral.</p></div><button class="secondary" type="button" data-go="metas">Abrir avaliação</button></div><p class="muted-caption">Sua avaliação e histórico continuam preservados na página Roda da Vida.</p></div>
 </section><section class="page" id="page-hobbies">
 <div class="section-title reading-title"><div class="eyebrow">SEU CANTINHO DE HISTÓRIAS</div><h2>Filmes e Leitura</h2><p>Acompanhe o que você assistiu, quer ver e está lendo.</p><span class="reading-banner">✧ Um capítulo, uma história, um momento seu.</span></div>
 <div class="reading-kpis"><article class="reading-kpi reading-kpi-mint"><span>Filmes e séries concluídos</span><strong id="watchFinishedKpi">0</strong><small>neste ano</small></article><article class="reading-kpi reading-kpi-rose"><span>Livros em leitura</span><strong id="booksReadingKpi">0</strong><small id="booksReadingCaption">nenhum livro em andamento</small></article><article class="reading-kpi reading-kpi-sand"><span>Meta de leitura</span><strong id="readingGoalKpi">0 / 12</strong><small>livros concluídos no ano</small><button class="secondary" id="readingGoalButton">Definir meta</button></article></div>
@@ -2619,12 +2617,12 @@ function renderHomeControlCenter(){
 function renderAnnualPlannerPanel(){
  const goals=featureArr('goals'),goalSteps=goals.reduce((n,g)=>n+(Array.isArray(g.steps)?g.steps.length:0),0),doneSteps=goals.reduce((n,g)=>n+(Array.isArray(g.steps)?g.steps.filter(s=>s.done).length:0),0),goalPct=goalSteps?Math.round(doneSteps/goalSteps*100):0;
  const pixels=Object.keys(data.pixels||{}).filter(k=>k.startsWith('2027-')&&(data.pixels[k]||'')).length;
- const habitList=featureArr('habits'),logs=data.habitLogs||{},days=Array.from({length:7},(_,i)=>iso(new Date(today.getFullYear(),today.getMonth(),today.getDate()-i))),total=habitList.length*7,checked=days.reduce((n,d)=>n+(logs[d]||[]).filter(id=>habitList.some(h=>h.id===id)).length,0),habitPct=total?Math.round(checked/total*100):0;
+ const yearStart=new Date(2027,0,1),yearEnd=new Date(2028,0,1),todayKey=new Date(today.getFullYear(),today.getMonth(),today.getDate()),elapsed=todayKey<yearStart?0:todayKey>=yearEnd?365:Math.floor((todayKey-yearStart)/86400000)+1;
  const tx=(data.transactions||[]).filter(x=>(x.date||'').startsWith('2027-')),income=tx.filter(x=>x.type==='receita').reduce((n,x)=>n+Number(x.value||0),0),expense=tx.filter(x=>x.type==='despesa').reduce((n,x)=>n+Number(x.value||0),0);
  const put=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v};
  put('muYearGoals',goalPct+'%');put('muYearGoalsNote',doneSteps+' de '+goalSteps+' etapas concluídas');
  put('muYearPixels',pixels+'/365');put('muYearPixelsNote',pixels?'Dias com registro de humor.':'Registre seu humor na página Ano em Pixels.');
- put('muYearDays',pixels+'/365');put('muYearHabits',habitPct+'%');put('muYearHabitsNote',habitList.length?checked+' de '+total+' check-ins nos últimos 7 dias.':'Cadastre hábitos para acompanhar a semana.');
+ put('muYearDays',elapsed+'/365');
  put('muYearBalance',money(income-expense));put('muYearBalanceNote',tx.length?tx.length+' lançamentos registrados em 2027.':'Nenhum lançamento de 2027 ainda.');
  const word=document.getElementById('muYearWord');if(word&&document.activeElement!==word)word.value=data.yearWord2027||'';
 }
