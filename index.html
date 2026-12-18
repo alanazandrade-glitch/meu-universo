@@ -3151,3 +3151,12 @@ applySaved(activeId);
  loadForm();apply();storageInfo();backupStatus();[['focus',prefs.focus],['short',prefs.short],['long',prefs.long]].forEach(([mode,value])=>document.querySelectorAll('[data-pom-mode="'+mode+'"]').forEach(b=>b.textContent=value+' min'));const financeObserver=new MutationObserver(()=>{if(prefs.hideFinance)document.querySelectorAll('#page-inicio *').forEach(x=>{if(x.children.length===0&&/R\\$\\s?[\\d.]/.test(x.textContent||''))x.setAttribute('data-financial-value','')})});const home=document.getElementById('page-inicio');if(home)financeObserver.observe(home,{childList:true,subtree:true,characterData:true});
 })();
 </script>
+<style id="mu-finance-palette-typography-fix">
+html:not([data-theme="dark"]) #page-financas .finance-insights{background:var(--afeto-rose,#DDC5C0)!important;color:#292526!important;border:1px solid var(--afeto-taupe,#C6A99A)!important;box-shadow:var(--shadow)!important}
+html:not([data-theme="dark"]) #page-financas .finance-insights :is(h3,h4,p,small,b,span){color:#292526!important}
+html:not([data-theme="dark"]) #page-financas .finance-insight-kpis>div{background:var(--afeto-white,#FDFDFD)!important;border:1px solid var(--afeto-taupe,#C6A99A)!important;border-radius:14px!important}
+html:not([data-theme="dark"]) #page-financas .finance-insight-kpis b,html:not([data-theme="dark"]) #page-financas .stats .stat strong{font-family:inherit!important;font-size:25px!important;font-weight:620!important;letter-spacing:-.04em!important;color:#292526!important}
+html:not([data-theme="dark"]) #page-financas .finance-advice{background:var(--afeto-white,#FDFDFD)!important;color:#292526!important;border:1px solid var(--afeto-taupe,#C6A99A)!important}
+html:not([data-theme="dark"]) #page-financas .finance-bar{background:rgba(41,37,38,.12)!important}
+html:not([data-theme="dark"]) #page-financas .finance-bar i{background:var(--afeto-slate,#838D91)!important}
+</style>
