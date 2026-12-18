@@ -1898,7 +1898,7 @@ document.body.classList.add('js-ready');
  document.getElementById('studyWeekClear')?.addEventListener('click',()=>{if(confirm('Limpar o planejamento da semana?')){localStorage.removeItem('mu-study-week');document.querySelectorAll('#studyWeek input').forEach(x=>x.value='')}});
  const week=document.getElementById('studyWeek'),days=['SEG','TER','QUA','QUI','SEX','SÁB','DOM'];
  if(week){let saved={};try{saved=JSON.parse(localStorage.getItem('mu-study-week')||'{}')}catch{}week.innerHTML=days.map(d=>'<div><b>'+d+'</b><input aria-label="Foco '+d+'" placeholder="Foco" value="'+String(saved[d]||'').replace(/["&<>]/g,'')+'"></div>').join('');week.querySelectorAll('input').forEach((el,i)=>el.addEventListener('change',()=>{const obj={};week.querySelectorAll('input').forEach((x,j)=>obj[days[j]]=x.value);localStorage.setItem('mu-study-week',JSON.stringify(obj))}))}
- if(state.running&&state.endAt<=Date.now())completeTimer();else if(state.stopwatchStartedAt)state.stopwatchElapsed=elapsedStopwatch(),state.stopwatchStartedAt=Date.now();
+ if(state.running&&state.endAt<=Date.now())completeTimer();else if(state.stopwatchStartedAt){state.stopwatchElapsed=elapsedStopwatch();state.stopwatchStartedAt=state.tab==='stopwatch'?Date.now():0;}
  paint();paintStats();interval=setInterval(tick,250);
 })();
 </script>
