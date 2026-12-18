@@ -4,7 +4,14 @@
   "description": "Sua agenda pessoal e organização em um só lugar.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f5f2ed",
-  "theme_color": "#f5f2ed",
-  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "background_color": "#f5eee3",
+  "theme_color": "#555938",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
