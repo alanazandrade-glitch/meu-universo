@@ -2336,7 +2336,7 @@ html[data-theme="dark"] #page-estudos .study-exam-summary-link{
  <div class="mu-control-heading"><div><span>ORGANIZAÇÃO DO DIA</span><h3>Sua rotina em andamento</h3><p>Uma visão prática do que merece sua atenção.</p></div><button type="button" data-go="tarefas">Abrir agenda completa ↗</button></div>
  <div class="mu-control-grid">
   <article class="mu-control-card"><div class="mu-control-card-head"><span>✧</span><div><small>PRIORIDADES</small><h4>Tarefas pendentes</h4></div></div><strong id="muControlTaskCount">0</strong><div id="muControlTasks" class="mu-control-list"></div><button type="button" data-go="tarefas">Organizar tarefas ↗</button></article>
-  <article class="mu-control-card"><div class="mu-control-card-head"><span>◷</span><div><small>AGENDA</small><h4>Próximos compromissos</h4></div></div><strong id="muControlEventCount">0</strong><div id="muControlEvents" class="mu-control-list"></div><button type="button" data-go="mes">Ver calendário ↗</button></article>
+  <article class="mu-control-card"><div class="mu-control-card-head"><span>◷</span><div><small>AGENDA</small><h4>Próximos compromissos</h4></div></div><strong id="muControlEventCount">0</strong><div id="muControlEvents" class="mu-control-list"></div><button type="button" data-go="agenda">Ver calendário ↗</button></article>
   <article class="mu-control-card"><div class="mu-control-card-head"><span>▤</span><div><small>DESENVOLVIMENTO</small><h4>Estudos</h4></div></div><strong id="muControlStudyPct">0%</strong><p id="muControlStudyNote">Seu progresso aparecerá aqui.</p><div class="mu-control-track"><i id="muControlStudyBar"></i></div><button type="button" data-go="estudos">Continuar estudando ↗</button></article>
   <article class="mu-control-card mu-control-care"><div class="mu-control-card-head"><span>♡</span><div><small>AUTOCUIDADO</small><h4>Pequenos cuidados</h4></div></div><strong id="muControlCarePct">0%</strong><p id="muControlCareNote">Hábitos e hidratação de hoje.</p><div class="mu-control-track"><i id="muControlCareBar"></i></div><button type="button" data-go="habitos">Acompanhar hábitos ↗</button></article>
  </div>
@@ -2560,7 +2560,7 @@ function renderHomeLifeOverview(){
 
 function renderHomeControlCenter(){
  const day=iso(today),end=iso(new Date(today.getFullYear(),today.getMonth(),today.getDate()+6));
- const pending=(data.tasks||[]).filter(t=>!t.done).sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.time||'').localeCompare(b.time||''));
+ const pending=(data.tasks||[]).filter(t=>!t.done).sort((a,b)=>{const ad=a.date||'9999-12-31',bd=b.date||'9999-12-31';return ad.localeCompare(bd)||({alta:0,normal:1,baixa:2}[a.priority]??1)-({alta:0,normal:1,baixa:2}[b.priority]??1)||(a.time||'').localeCompare(b.time||'')});
  const urgent=pending.filter(t=>!t.date||t.date<=end).slice(0,3);
  const events=(data.events||[]).filter(e=>e.date>=day&&e.date<=end).sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.time||'').localeCompare(b.time||'')).slice(0,3);
  const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value};
