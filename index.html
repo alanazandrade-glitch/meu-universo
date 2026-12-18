@@ -2872,7 +2872,7 @@ function saveFocusSession(category,minutes){const logs=JSON.parse(localStorage.g
 paintProfile();focusHistory();
 /* O Focus é inicializado pelo módulo isolado após o núcleo principal. */
 
-document.body.classList.add('js-ready');makeOptionalForms();const hour=new Date().getHours(),greeting=hour<12?'Bom dia':hour<18?'Boa tarde':'Boa noite',dateLabel=today.toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});$('#welcomeTitle').textContent=greeting+', '+(data.profileName||'Alana')+'.';$('#todayFocusDate').textContent='Hoje é '+dateLabel+'.';renderAll();initCloud();window.addEventListener('focus',()=>{if(sb&&sbUser)pullCloud()});if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+document.body.classList.add('js-ready');makeOptionalForms();const hour=new Date().getHours(),greeting=hour<12?'Bom dia':hour<18?'Boa tarde':'Boa noite',dateLabel=today.toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});$('#welcomeTitle').textContent=greeting+', '+(data.profileName||'Alana')+'.';$('#todayFocusDate').textContent='Hoje é '+dateLabel+'.';renderAll();initCloud();window.addEventListener('focus',()=>{if(sb&&sbUser)pullCloud()});/* Registro automático pausado durante a recuperação do cache. */
 // Web Push: inscrição por dispositivo e lembretes enviados pelo servidor, inclusive com o site fechado.
 const MU_NOTIFY_KEY='meuUniverso.notifications.v1';
 function muNotificationPrefs(){try{return Object.assign({tasks:true,events:true,overdue:true,lead:10},JSON.parse(localStorage.getItem(MU_NOTIFY_KEY)||'{}'))}catch{return{tasks:true,events:true,overdue:true,lead:10}}}
