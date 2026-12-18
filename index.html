@@ -1781,6 +1781,43 @@ html[data-theme="dark"] :is(.panel,.feature-panel,.workspace,.selfcare-panel,.se
 #page-casa .room-progress-track{background:#FFFFFF!important}
 #page-casa .room-progress-track i{background:#83B9D6!important}
 </style>
+<style id="muDarkModeTextContrastFix">
+/* Modo escuro: superfícies escuras usam texto off-white; superfícies claras usam texto preto. */
+html[data-theme="dark"] body,
+html[data-theme="dark"] body :not(svg):not(path):not(i):not(.ico){
+ color:#F4EDE8!important;
+}
+/* Superfícies claras que permanecem claras no modo escuro: texto preto em todo o conteúdo. */
+html[data-theme="dark"] :is(
+ .study-welcome-strip,.study-countdown,.study-kpi,.study-module-card,.study-subject-card,
+ .flashcard-item,.catalog-result,.library-row,.selfcare-panel,.selfcare-records,.selfcare-empty,
+ .room-progress-card,.mu-water,.mu-water .mu-progress,.mu-moods button,
+ .cycle-day,.health-quick-panel,.health-mini-card,.bmi-panel,.notes-paper,
+ .notes-filterbar,.notes-card,.white-card,.light-card
+),
+html[data-theme="dark"] :is(
+ .study-welcome-strip,.study-countdown,.study-kpi,.study-module-card,.study-subject-card,
+ .flashcard-item,.catalog-result,.library-row,.selfcare-panel,.selfcare-records,.selfcare-empty,
+ .room-progress-card,.mu-water,.mu-water .mu-progress,.mu-moods button,
+ .cycle-day,.health-quick-panel,.health-mini-card,.bmi-panel,.notes-paper,
+ .notes-filterbar,.notes-card,.white-card,.light-card
+) *{
+ color:#211B19!important;
+}
+/* Inputs claros também precisam de texto escuro e placeholder legível. */
+html[data-theme="dark"] :is(input,textarea,select):is([style*="background: white"],[style*="background:#fff"],[style*="background: #fff"],.light-field){
+ color:#211B19!important;
+}
+html[data-theme="dark"] :is(.study-welcome-strip,.study-countdown,.study-kpi,.study-module-card,.study-subject-card,.flashcard-item,.catalog-result,.library-row,.selfcare-panel,.selfcare-records,.selfcare-empty,.room-progress-card,.mu-water,.health-quick-panel,.health-mini-card,.bmi-panel,.notes-paper,.notes-filterbar,.notes-card,.white-card,.light-card) :is(input,textarea,select){
+ color:#211B19!important;
+}
+/* Botões de ação com fundo terracota claro mantêm texto escuro; controles em cinza escuro ficam off-white. */
+html[data-theme="dark"] :is(.primary,.mu-primary,.pom-play,.pom-round-controls button){color:#211B19!important}
+html[data-theme="dark"] :is(.secondary,.icon-btn,.mu-outline,.nav button,.nav-more summary,#muThemeToggle){color:#F4EDE8!important}
+html[data-theme="dark"] #page-saude .cycle-day{color:#211B19!important}
+html[data-theme="dark"] #page-saude .cycle-day small{color:#211B19!important}
+html[data-theme="dark"] #page-inicio .mu-water :is(h1,h2,h3,h4,p,span,small,b,strong){color:#211B19!important}
+</style>
 </head>
 <body><div class="app">
 <aside class="sidebar" id="sidebar"><div class="brand agenda-brand"><button class="brand-mark profile-avatar" id="profilePhotoBtn" title="Adicionar ou trocar foto" aria-label="Adicionar ou trocar foto">＋</button><input id="profilePhotoInput" type="file" accept="image/*" hidden><div class="agenda-brand-copy"><h1>AGENDA</h1><small>seu universo pessoal</small><button class="text-btn" id="profilePhotoEdit" style="font-size:11px;padding:2px 0">Adicionar foto</button></div></div>
