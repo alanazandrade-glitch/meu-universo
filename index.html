@@ -3121,7 +3121,7 @@ applySaved(activeId);
   document.body.classList.toggle('mu-hide-finance-values',prefs.hideFinance);
   document.body.classList.toggle('mu-hide-wellbeing',!prefs.wellbeing);
   document.querySelectorAll('#page-inicio *').forEach(x=>{if(x.children.length===0&&/R\\$\\s?[\\d.]/.test(x.textContent||''))x.setAttribute('data-financial-value','')});
-  const name=(data.profileName||'Alana').trim()||'Alana',hour=new Date().getHours(),g=hour<12?'Bom dia':hour<18?'Boa tarde':'Boa noite';
+  const current=readPlannerData(),name=(current.profileName||'Alana').trim()||'Alana',hour=new Date().getHours(),g=hour<12?'Bom dia':hour<18?'Boa tarde':'Boa noite';
   if(el('welcomeTitle'))el('welcomeTitle').textContent=g+', '+name+'.';
  };
  const loadForm=()=>{const current=readPlannerData();put('settingsProfileName',current.profileName||'');put('settingsFocus',prefs.focus);put('settingsShort',prefs.short);put('settingsLong',prefs.long);put('settingsRounds',prefs.rounds);put('settingsBackupInterval',prefs.backupInterval);check('settingsHideFinance',prefs.hideFinance);check('settingsFocusSound',prefs.sound);check('settingsWellbeing',prefs.wellbeing);backupStatus()};
