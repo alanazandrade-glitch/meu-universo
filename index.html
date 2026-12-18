@@ -1970,6 +1970,17 @@ html[data-theme="dark"] body [data-mu-contrast="dark"]:not(svg):not(path):not(im
 html[data-theme="dark"] body [data-mu-contrast="light"]::placeholder{color:#665D58!important;opacity:1}
 html[data-theme="dark"] body [data-mu-contrast="dark"]::placeholder{color:#BDBDBD!important;opacity:1}
 </style>
+<style id="muNightTextContrastUniversal">
+/* Contraste universal do modo noite: o script calcula a superfície efetiva de cada elemento. */
+html[data-theme="dark"] body [data-mu-contrast="dark"],
+html[data-theme="dark"] body [data-mu-contrast="dark"]::before,
+html[data-theme="dark"] body [data-mu-contrast="dark"]::after{color:#F5F5F5!important}
+html[data-theme="dark"] body [data-mu-contrast="light"],
+html[data-theme="dark"] body [data-mu-contrast="light"]::before,
+html[data-theme="dark"] body [data-mu-contrast="light"]::after{color:#211B19!important}
+html[data-theme="dark"] body [data-mu-contrast="dark"]::placeholder{color:#BDBDBD!important;opacity:1!important}
+html[data-theme="dark"] body [data-mu-contrast="light"]::placeholder{color:#665D58!important;opacity:1!important}
+</style>
 </head>
 <body><div class="app">
 <aside class="sidebar" id="sidebar"><div class="brand agenda-brand"><button class="brand-mark profile-avatar" id="profilePhotoBtn" title="Adicionar ou trocar foto" aria-label="Adicionar ou trocar foto">＋</button><input id="profilePhotoInput" type="file" accept="image/*" hidden><div class="agenda-brand-copy"><h1>AGENDA</h1><small>seu universo pessoal</small><button class="text-btn" id="profilePhotoEdit" style="font-size:11px;padding:2px 0">Adicionar foto</button></div></div>
@@ -2692,55 +2703,65 @@ applySaved(activeId);
  btn?.addEventListener('click',()=>{const next=root.dataset.theme==='dark'?'light':'dark';apply(next);try{localStorage.setItem(key,next)}catch{}});
 })();
 </script>
-<script id="muAutomaticSurfaceContrast">
+<script id="muNightTextContrastUniversalEngine">
 (()=>{'use strict';
  const root=document.documentElement;
- const excluded=new Set(['SVG','PATH','IMG','CANVAS','VIDEO','SOURCE','DEFS','USE','LINEARGRADIENT','STOP']);
- const parseColor=value=>{
+ const ignored=new Set(['SVG','PATH','IMG','CANVAS','VIDEO','SOURCE','DEFS','USE','LINEARGRADIENT','STOP']);
+ const original=new WeakMap();
+ const parse=value=>{
   const m=String(value||'').match(/rgba?\(([^)]+)\)/i);if(!m)return null;
-  const nums=m[1].match(/[\d.]+/g);if(!nums||nums.length<3)return null;
-  const a=nums.length>3?Number(nums[3]):1;
-  return [Number(nums[0]),Number(nums[1]),Number(nums[2]),a];
+  const n=m[1].match(/[\d.]+/g);if(!n||n.length<3)return null;
+  return [Number(n[0]),Number(n[1]),Number(n[2]),n.length>3?Number(n[3]):1];
  };
- const composite=(top,bottom)=>{
+ const blend=(top,bottom)=>{
   if(!top)return bottom;
   const a=Math.max(0,Math.min(1,top[3]));
   return [0,1,2].map(i=>top[i]*a+bottom[i]*(1-a)).concat(1);
  };
- const lum=c=>{
-  const rgb=c.slice(0,3).map(v=>{v=v/255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});
-  return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
+ const luminance=c=>{
+  const v=c.slice(0,3).map(x=>{x=x/255;return x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4)});
+  return .2126*v[0]+.7152*v[1]+.0722*v[2];
  };
- let queued=false;
- const scan=()=>{
-  queued=false;
+ let pending=false;
+ const run=()=>{
+  pending=false;
+  const nodes=document.querySelectorAll('body,body *');
   if(root.dataset.theme!=='dark'){
-   document.querySelectorAll('[data-mu-contrast]').forEach(el=>el.removeAttribute('data-mu-contrast'));
+   nodes.forEach(el=>{
+    if(!original.has(el))return;
+    const old=original.get(el);
+    if(old.value)el.style.setProperty('color',old.value,old.priority);
+    else el.style.removeProperty('color');
+    original.delete(el);
+    el.removeAttribute('data-mu-contrast');
+   });
    return;
   }
-  const base=parseColor(getComputedStyle(root).backgroundColor)||[16,16,16,1];
-  const visit=(el,inherited)=>{
+  const rootBg=parse(getComputedStyle(root).backgroundColor);
+  const fallback=rootBg&&rootBg[3]>.01?blend(rootBg,[16,16,16,1]):[16,16,16,1];
+  const walk=(el,parentSurface)=>{
    if(!(el instanceof Element))return;
-   const bg=parseColor(getComputedStyle(el).backgroundColor);
-   const surface=bg?composite(bg,inherited):inherited;
-   if(!excluded.has(el.tagName)){
-    const value=lum(surface)>=.46?'light':'dark';
-    if(el.getAttribute('data-mu-contrast')!==value)el.setAttribute('data-mu-contrast',value);
+   const bg=parse(getComputedStyle(el).backgroundColor);
+   const surface=bg?blend(bg,parentSurface):parentSurface;
+   if(!ignored.has(el.tagName)){
+    const light=luminance(surface)>=.46;
+    const value=light?'light':'dark';
+    el.setAttribute('data-mu-contrast',value);
+    if(!original.has(el))original.set(el,{value:el.style.getPropertyValue('color'),priority:el.style.getPropertyPriority('color')});
+    el.style.setProperty('color',light?'#211B19':'#F5F5F5','important');
    }
-   for(const child of el.children)visit(child,surface);
+   for(const child of el.children)walk(child,surface);
   };
-  if(document.body)visit(document.body,base);
+  if(document.body)walk(document.body,fallback);
  };
- const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(scan)}};
+ const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(run)}};
  const start=()=>{
   schedule();
   const observer=new MutationObserver(records=>{
    if(records.some(r=>r.type==='childList'||r.attributeName==='class'||r.attributeName==='style'||r.attributeName==='hidden'||r.attributeName==='data-theme'))schedule();
   });
   observer.observe(root,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style','hidden','data-theme']});
-  document.addEventListener('click',e=>{
-   if(e.target.closest('#muThemeToggle,[data-page],[data-go],.nav button'))schedule();
-  },true);
+  document.addEventListener('click',e=>{if(e.target.closest('#muThemeToggle,[data-page],[data-go],.nav button'))schedule()},true);
   window.addEventListener('pageshow',schedule);
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
