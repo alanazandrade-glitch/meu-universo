@@ -1,3 +1,4 @@
+self.addEventListener('notificationclick',event=>{event.notification.close();event.waitUntil((async()=>{const target=new URL('./index.html',self.location.origin).href;const clientsList=await self.clients.matchAll({type:'window',includeUncontrolled:true});for(const client of clientsList){if('focus' in client){await client.focus();if('navigate' in client)await client.navigate(target);return}}if(self.clients.openWindow)await self.clients.openWindow(target)})())});
 const CACHE='meu-universo-v35.0';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(CORE);await self.skipWaiting()})()));
