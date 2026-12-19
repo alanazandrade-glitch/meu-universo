@@ -2323,13 +2323,37 @@ html[data-theme="dark"] #page-estudos .study-exam-summary-link{
 <!-- asset-mime-fix 2026-12-19 -->
 
 <style id="mu-study-exam-progress-style">
-/* Etapas do edital: círculos preenchidos e conectores contínuos na mesma cor. */
-.study-exam-steps{align-items:flex-start;isolation:isolate}
-.study-exam-steps button,
-.study-exam-steps button.active{background:transparent!important;box-shadow:none!important}
-.study-exam-steps button i{background:#F7F3EF!important;border-color:#332725!important;color:#332725!important;position:relative;z-index:2}
-.study-exam-steps button.active i{background:#332725!important;border-color:#332725!important;color:#fff!important}
-.study-exam-steps button:not(:last-child):after{height:2px;background:#332725!important;top:42px;z-index:1}
+/* Progresso dos editais: somente círculos e conectores, sem cartões retangulares. */
+#page-estudos .study-exam-steps{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ align-items:start!important;gap:0!important;isolation:isolate;margin:12px 0 16px;padding:3px 0 9px;
+}
+#page-estudos .study-exam-steps button,
+#page-estudos .study-exam-steps button.active{
+ position:relative!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:flex-start!important;gap:5px!important;
+ min-width:0!important;width:100%!important;padding:0 2px!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;color:#452c1c!important;z-index:1;
+}
+#page-estudos .study-exam-steps button small{font-size:8px!important;white-space:nowrap;color:#452c1c!important}
+#page-estudos .study-exam-steps button i{
+ position:relative;z-index:2;display:grid!important;place-items:center!important;
+ width:31px!important;height:31px!important;border:2px solid #C6A99A!important;
+ border-radius:50%!important;background:#F7F3EF!important;color:#C6A99A!important;
+ box-shadow:none!important;font-style:normal;
+}
+#page-estudos .study-exam-steps button.active i{
+ background:#838D91!important;border-color:#838D91!important;color:#FFFFFF!important;
+}
+#page-estudos .study-exam-steps button:not(:last-child):after{
+ content:""!important;display:block!important;position:absolute!important;
+ left:calc(50% + 16px)!important;top:43px!important;
+ width:calc(100% - 32px)!important;height:2px!important;
+ padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
+ background:#C6A99A!important;z-index:1!important;
+}
+#page-estudos .study-exam-steps button.active:not(:last-child):after{background:#838D91!important}
 </style>
 </head>
 <body><div class="app">
