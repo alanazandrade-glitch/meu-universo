@@ -3891,3 +3891,55 @@ body.mu-sidebar-collapsed #mainNav .mu-flat-nav-item .ico{font-size:18px!importa
  if(active)setActive(active.id.replace('page-',''));
 })();
 </script>
+
+<style id="mu-sidebar-horizontal-fix-v9">
+/* Correção final da barra lateral: rótulos horizontais e minimizador funcional */
+@media(min-width:761px){
+ .app{display:grid!important;grid-template-columns:250px minmax(0,1fr)!important;gap:0!important;width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+ #sidebar#sidebar{display:flex!important;flex-direction:column!important;align-items:stretch!important;flex-wrap:nowrap!important;box-sizing:border-box!important;width:250px!important;min-width:250px!important;max-width:250px!important;height:100vh!important;min-height:100vh!important;max-height:100vh!important;overflow:hidden!important}
+ #sidebar>.brand{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;width:100%!important;min-width:0!important;box-sizing:border-box!important}
+ #sidebar .agenda-brand-copy{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;align-items:flex-start!important;min-width:0!important;width:auto!important;writing-mode:horizontal-tb!important}
+ #sidebar .agenda-brand-copy h1,#sidebar .agenda-brand-copy small{display:block!important;max-width:100%!important;white-space:nowrap!important;writing-mode:horizontal-tb!important;word-break:normal!important;overflow-wrap:normal!important}
+ #sidebar .mu-sidebar-collapse{display:grid!important;flex:0 0 36px!important;place-items:center!important;width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;padding:0!important;border:1px solid #E6E1D8!important;border-radius:9px!important;background:#F7F6F1!important;color:#66796D!important;cursor:pointer!important;writing-mode:horizontal-tb!important}
+ #sidebar>.mu-navigation-stack{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;width:100%!important;min-width:0!important;min-height:0!important;overflow:hidden!important}
+ #mainNav.nav{display:block!important;flex:1 1 auto!important;width:100%!important;min-width:0!important;height:100%!important;max-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important}
+ #mainNav .mu-flat-nav-list,#mainNav .mu-nav-system{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;min-width:0!important;gap:3px!important}
+ #mainNav .mu-flat-nav-item{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:11px!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:40px!important;height:auto!important;padding:8px 10px!important;white-space:normal!important;writing-mode:horizontal-tb!important;word-break:normal!important;overflow-wrap:normal!important}
+ #mainNav .mu-flat-nav-item .ico{display:inline-flex!important;flex:0 0 20px!important;align-items:center!important;justify-content:center!important;width:20px!important;min-width:20px!important;height:20px!important;writing-mode:horizontal-tb!important}
+ #mainNav .mu-flat-nav-item .mu-flat-nav-label{display:block!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;max-width:100%!important;white-space:normal!important;writing-mode:horizontal-tb!important;word-break:normal!important;overflow-wrap:anywhere!important;text-orientation:mixed!important;line-height:1.35!important;text-align:left!important}
+ body.mu-sidebar-collapsed .app{grid-template-columns:68px minmax(0,1fr)!important}
+ body.mu-sidebar-collapsed #sidebar#sidebar{width:68px!important;min-width:68px!important;max-width:68px!important;padding:18px 6px 14px!important}
+ body.mu-sidebar-collapsed #sidebar>.brand{justify-content:center!important;padding:0!important;margin-bottom:22px!important}
+ body.mu-sidebar-collapsed #sidebar .agenda-brand-copy{display:none!important}
+ body.mu-sidebar-collapsed #sidebar .mu-sidebar-collapse{flex:0 0 40px!important;width:40px!important;min-width:40px!important;height:40px!important;transform:rotate(180deg)!important}
+ body.mu-sidebar-collapsed #mainNav .mu-nav-group-label,body.mu-sidebar-collapsed #mainNav .mu-nav-system-label{display:none!important}
+ body.mu-sidebar-collapsed #mainNav .mu-flat-nav-item{display:flex!important;flex-direction:row!important;justify-content:center!important;width:50px!important;min-width:50px!important;min-height:44px!important;margin:2px auto!important;padding:8px 0!important}
+ body.mu-sidebar-collapsed #mainNav .mu-flat-nav-item .mu-flat-nav-label{display:none!important}
+ body.mu-sidebar-collapsed #mainNav .mu-flat-nav-item .ico{flex:0 0 20px!important;width:20px!important;min-width:20px!important}
+}
+@media(max-width:760px){
+ #sidebar .agenda-brand-copy h1,#sidebar .agenda-brand-copy small{writing-mode:horizontal-tb!important;white-space:nowrap!important}
+ #mainNav .mu-flat-nav-item{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;width:100%!important;min-width:0!important;writing-mode:horizontal-tb!important}
+ #mainNav .mu-flat-nav-item .mu-flat-nav-label{display:block!important;writing-mode:horizontal-tb!important;word-break:normal!important;overflow-wrap:anywhere!important}
+}
+</style>
+<script id="mu-sidebar-horizontal-fix-script-v9">
+(()=>{'use strict';
+ const sidebar=document.getElementById('sidebar');
+ const button=document.getElementById('muSidebarCollapse');
+ if(!sidebar||!button||button.dataset.muToggleReady==='1')return;
+ button.dataset.muToggleReady='1';
+ const apply=collapsed=>{
+  document.body.classList.toggle('mu-sidebar-collapsed',collapsed);
+  button.setAttribute('aria-label',collapsed?'Expandir menu':'Recolher menu');
+  button.setAttribute('title',collapsed?'Expandir menu':'Recolher menu');
+  button.innerHTML=collapsed?'<span aria-hidden="true">▥</span>':'<span aria-hidden="true">▥</span>';
+  button.setAttribute('aria-expanded',String(!collapsed));
+ };
+ button.addEventListener('click',event=>{
+  event.preventDefault();event.stopPropagation();
+  apply(!document.body.classList.contains('mu-sidebar-collapsed'));
+ },true);
+ apply(document.body.classList.contains('mu-sidebar-collapsed'));
+})();
+</script>
