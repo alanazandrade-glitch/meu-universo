@@ -3943,3 +3943,16 @@ body.mu-sidebar-collapsed #mainNav .mu-flat-nav-item .ico{font-size:18px!importa
  apply(document.body.classList.contains('mu-sidebar-collapsed'));
 })();
 </script>
+
+<style id="mu-nav-label-font-repair-v10">
+/* Rótulos do menu no mesmo Jost da Agenda, sempre em linha horizontal */
+#sidebar#sidebar,#sidebar#sidebar *{writing-mode:horizontal-tb!important;text-orientation:mixed!important}
+#sidebar #mainNav,#sidebar #mainNav *{writing-mode:horizontal-tb!important;text-orientation:mixed!important}
+#sidebar #mainNav .mu-flat-nav-list,#sidebar #mainNav .mu-nav-system{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;min-width:0!important}
+#sidebar #mainNav .mu-flat-nav-item{display:grid!important;grid-template-columns:20px minmax(0,1fr)!important;grid-template-rows:auto!important;align-items:center!important;justify-items:stretch!important;column-gap:11px!important;row-gap:0!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:40px!important;height:auto!important;padding:8px 10px!important;white-space:normal!important;word-break:normal!important;overflow-wrap:normal!important;font-family:"Jost",Arial,sans-serif!important;font-size:13px!important;font-weight:500!important;line-height:1.35!important;letter-spacing:0!important;text-align:left!important}
+#sidebar #mainNav .mu-flat-nav-item .ico{grid-column:1!important;grid-row:1!important;display:flex!important;align-items:center!important;justify-content:center!important;width:20px!important;min-width:20px!important;max-width:20px!important;height:20px!important;margin:0!important;padding:0!important}
+#sidebar #mainNav .mu-flat-nav-item .mu-flat-nav-label{grid-column:2!important;grid-row:1!important;display:block!important;position:static!important;float:none!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important;writing-mode:horizontal-tb!important;text-orientation:mixed!important;font-family:"Jost",Arial,sans-serif!important;font-size:13px!important;font-weight:500!important;line-height:1.35!important;letter-spacing:0!important;text-align:left!important;transform:none!important}
+#sidebar #mainNav .mu-nav-group-label,#sidebar #mainNav .mu-nav-system-label{font-family:"Jost",Arial,sans-serif!important;writing-mode:horizontal-tb!important;white-space:nowrap!important}
+body.mu-sidebar-collapsed #sidebar #mainNav .mu-flat-nav-item{display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;width:50px!important;min-width:50px!important;padding:8px 0!important}
+body.mu-sidebar-collapsed #sidebar #mainNav .mu-flat-nav-item .mu-flat-nav-label{display:none!important}
+</style>
