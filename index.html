@@ -2321,6 +2321,16 @@ html[data-theme="dark"] #page-estudos .study-exam-summary-link{
 #page-inicio .mu-habits,#page-inicio .pomodoro-card,#page-inicio .mu-exam-countdown,#page-inicio .mu-water{display:none!important}
 </style>
 <!-- asset-mime-fix 2026-12-19 -->
+
+<style id="mu-study-exam-progress-style">
+/* Etapas do edital: círculos preenchidos e conectores contínuos na mesma cor. */
+.study-exam-steps{align-items:flex-start;isolation:isolate}
+.study-exam-steps button,
+.study-exam-steps button.active{background:transparent!important;box-shadow:none!important}
+.study-exam-steps button i{background:#F7F3EF!important;border-color:#332725!important;color:#332725!important;position:relative;z-index:2}
+.study-exam-steps button.active i{background:#332725!important;border-color:#332725!important;color:#fff!important}
+.study-exam-steps button:not(:last-child):after{height:2px;background:#332725!important;top:42px;z-index:1}
+</style>
 </head>
 <body><div class="app">
 <aside class="sidebar" id="sidebar"><div class="brand agenda-brand"><button class="brand-mark profile-avatar" id="profilePhotoBtn" title="Adicionar ou trocar foto" aria-label="Adicionar ou trocar foto">＋</button><input id="profilePhotoInput" type="file" accept="image/*" hidden><div class="agenda-brand-copy"><h1>AGENDA</h1><small>seu universo pessoal</small><button class="text-btn" id="profilePhotoEdit" style="font-size:11px;padding:2px 0">Adicionar foto</button></div></div>
