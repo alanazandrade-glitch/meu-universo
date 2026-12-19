@@ -3976,3 +3976,36 @@ body.mu-sidebar-collapsed #sidebar #mainNav .mu-flat-nav-item .mu-flat-nav-label
  #sidebar #mainNav .mu-flat-nav-item>.mu-flat-nav-label{display:block!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;writing-mode:horizontal-tb!important;word-break:normal!important;overflow-wrap:break-word!important;font-family:"Jost",Arial,sans-serif!important;font-size:13px!important;line-height:1.4!important;transform:none!important}
 }
 </style>
+
+
+<style id="mu-header-greeting-task-cleanup-v12">
+#sidebar .agenda-brand-copy h1#sidebarGreeting{font-family:"Jost",Arial,sans-serif!important;font-size:19px!important;font-weight:600!important;letter-spacing:-.35px!important;text-transform:none!important;color:#667D70!important;line-height:1.2!important;margin:0 0 7px!important;white-space:nowrap!important}
+#sidebar .agenda-brand-copy small#sidebarGreetingName{display:block!important;font-family:"Jost",Arial,sans-serif!important;font-size:10px!important;font-weight:600!important;letter-spacing:1.8px!important;color:#776C61!important}
+#sidebar .agenda-brand-copy{min-width:0!important}
+#sidebar .agenda-brand-copy h1,#sidebar .agenda-brand-copy small{writing-mode:horizontal-tb!important}
+.task-check{appearance:none!important;-webkit-appearance:none!important;display:inline-grid!important;place-content:center!important;flex:0 0 21px!important;width:21px!important;min-width:21px!important;height:21px!important;min-height:21px!important;margin:0 10px 0 0!important;border:2px solid #829187!important;border-radius:6px!important;background:#FFFFFF!important;cursor:pointer!important;vertical-align:middle!important;box-shadow:0 1px 3px rgba(45,55,48,.12)!important}
+.task-check:checked{background:#71877A!important;border-color:#71877A!important}
+.task-check:checked:after{content:"✓"!important;color:#FFFFFF!important;font-size:15px!important;font-weight:800!important;line-height:1!important}
+.task-row{align-items:center!important;gap:8px!important}
+.record-complete-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;min-height:30px!important;padding:5px 10px!important;border:1px solid #9BA99E!important;border-radius:18px!important;background:#EEF2ED!important;color:#425B4B!important;font-family:"Jost",Arial,sans-serif!important;font-size:11px!important;font-weight:600!important;cursor:pointer!important;white-space:nowrap!important}
+.record-complete-button:hover{background:#DDE7DE!important}
+.record-actions{display:flex!important;align-items:center!important;gap:7px!important}
+body.mu-sidebar-collapsed #sidebar .agenda-brand-copy{display:none!important}
+</style>
+<script id="mu-header-greeting-task-cleanup-script-v12">
+(()=>{'use strict';
+ const update=()=>{
+  const hour=new Date().getHours();
+  const greeting=hour>=5&&hour<12?'Bom dia':hour>=12&&hour<18?'Boa tarde':'Boa noite';
+  let profile={};try{profile=JSON.parse(localStorage.getItem('meuUniverso.v1')||'{}')}catch(e){}
+  const name=String(profile.profileName||'Alana').trim()||'Alana';
+  const title=document.getElementById('sidebarGreeting'),sub=document.getElementById('sidebarGreetingName');
+  if(title)title.textContent=greeting;
+  if(sub)sub.textContent=name.toLocaleUpperCase('pt-BR');
+  const welcome=document.getElementById('welcomeTitle');if(welcome)welcome.textContent=greeting+', '+name+'.';
+  const date=document.getElementById('todayFocusDate');if(date)date.textContent='Hoje é '+new Date().toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'})+'.';
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',update,{once:true});else update();
+ window.addEventListener('pageshow',update);
+})();
+</script>
