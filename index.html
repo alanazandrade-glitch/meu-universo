@@ -3643,20 +3643,19 @@ body.mu-home-active .main{padding-left:clamp(18px,3vw,44px)!important}
  const groups=[...nav.querySelectorAll('[data-menu-subnav]')];
  const primaries=[...nav.querySelectorAll('[data-menu-primary]')];
  const openGroup=(key)=>{
-  groups.forEach(g=>g.classList.toggle('active',g.dataset.menuSubnav===key));
-  primaries.forEach(b=>{const active=b.dataset.menuPrimary===key;b.classList.toggle('active',active);b.setAttribute('aria-expanded',active?'true':'false')});
+  groups.forEach(g=>g.classList.add('active'));
+  primaries.forEach(b=>{const active=b.dataset.menuPrimary===key;b.classList.toggle('active',active);b.setAttribute('aria-expanded','true')});
  };
  const pageGroups={inicio:'vida',tarefas:'vida',agenda:'vida',pixels:'vida',goals:'vida',notas:'vida',saude:'vida',autocuidado:'vida',casa:'vida',hobbies:'vida',financas:'financas',habitos:'rotina',estudos:'rotina',resumos:'rotina'};
  nav.addEventListener('click',e=>{
   const primary=e.target.closest('[data-menu-primary]');
-  if(primary){openGroup(primary.dataset.menuPrimary);return;}
-  const sub=e.target.closest('.mu-nav-subnav button');
-  if(!sub)return;
+  if(primary){const group=pageGroups[primary.dataset.page]||primary.dataset.menuPrimary;openGroup(group);return;}
+  const sub=e.target.closest('.mu-nav-subnav button');if(!sub)return;
   const group=sub.closest('[data-menu-subnav]')?.dataset.menuSubnav;
   if(group)openGroup(group);
   nav.querySelectorAll('.mu-nav-subnav button').forEach(b=>b.classList.toggle('active',b===sub));
   const studyTab=sub.dataset.studyTab;
-  if(studyTab)setTimeout(()=>{const target=nav.ownerDocument.querySelector('#page-estudos [data-study-tab="'+studyTab+'"]');if(target)target.click()},80);
+  if(studyTab)setTimeout(()=>{const target=document.querySelector('#page-estudos [data-study-tab="'+studyTab+'"]');if(target)target.click()},80);
   const calendarView=sub.dataset.calendarView;
   if(calendarView==='week')setTimeout(()=>{const t=document.getElementById('weekToggle');if(t&&!t.classList.contains('active'))t.click()},100);
   if(calendarView==='month')setTimeout(()=>{const t=document.getElementById('weekToggle');if(t&&t.classList.contains('active'))t.click()},100);
@@ -3669,7 +3668,26 @@ body.mu-home-active .main{padding-left:clamp(18px,3vw,44px)!important}
   const p=e.target.closest('[data-page]');if(!p||nav.contains(p))return;
   const group=pageGroups[p.dataset.page];if(group)openGroup(group);
  });
+ groups.forEach(g=>g.classList.add('active'));
+ primaries.forEach(b=>b.setAttribute('aria-expanded','true'));
  const active=nav.querySelector('.mu-nav-subnav button.active');if(active){const group=active.closest('[data-menu-subnav]')?.dataset.menuSubnav;if(group)openGroup(group)}
 })();
 </script>
 
+
+<style id="mu-sidebar-all-items-vertical-v4">
+/* Menu lateral integral: todos os grupos abertos e empilhados verticalmente */
+#sidebar#sidebar{overflow:hidden!important}
+#sidebar>.mu-navigation-stack{min-height:0!important;overflow:hidden!important}
+#mainNav.nav{display:flex!important;flex-direction:column!important;align-items:stretch!important;overflow-y:auto!important;overflow-x:hidden!important;max-width:100%!important;white-space:normal!important}
+#mainNav .mu-nav-primary{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:2px!important;width:100%!important;min-width:0!important}
+#mainNav .mu-nav-subnav,#mainNav .mu-nav-subnav.active{display:flex!important;flex-direction:column!important;align-items:stretch!important;flex-wrap:nowrap!important;width:auto!important;max-width:100%!important;overflow:visible!important;margin:0 0 8px 17px!important;padding:3px 0 7px 13px!important;border-left:1px solid #E4DED5!important}
+#mainNav .mu-nav-subnav button{display:flex!important;width:100%!important;max-width:100%!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:left!important}
+#mainNav .mu-main-nav-button{width:100%!important;max-width:100%!important;white-space:normal!important}
+#mainNav .mu-nav-chevron{display:none!important}
+#mainNav .mu-nav-system{display:flex!important;flex-direction:column!important;width:100%!important}
+#mainNav .mu-nav-system button{width:100%!important;white-space:normal!important}
+#sidebar .mu-sidebar-wellbeing{flex:0 0 auto!important}
+@media(max-width:900px) and (min-width:761px){#sidebar#sidebar{width:235px!important;min-width:235px!important;max-width:235px!important;padding:15px 10px 12px!important}#mainNav .mu-nav-subnav button{font-size:10px!important;padding:6px 8px!important}#mainNav .mu-main-nav-button{font-size:11px!important;padding:8px!important}}
+@media(max-width:760px){#sidebar#sidebar{overflow:hidden!important}#mainNav.nav{overflow-y:auto!important;overflow-x:hidden!important}#mainNav .mu-nav-subnav,#mainNav .mu-nav-subnav.active{display:flex!important}}
+</style>
