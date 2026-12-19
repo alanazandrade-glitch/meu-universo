@@ -2382,6 +2382,25 @@ html[data-theme="dark"] #page-estudos .study-exam-summary-link{
  #page-inicio .mu-main>.pomodoro-card{width:100%!important;max-width:none!important}
 }
 </style>
+
+<style id="mu-sidebar-wellbeing-style">
+/* Bem-estar compacto na lateral, acima do Focus */
+.mu-sidebar-wellbeing{display:grid;gap:8px;width:100%;margin:2px 0 4px;flex:0 0 auto}
+.mu-sidebar-wellbeing:empty{display:none}
+.mu-sidebar-wellbeing>.mu-card{width:100%!important;min-width:0!important;margin:0!important;padding:10px 11px!important;border-radius:15px!important;box-shadow:0 4px 12px rgba(68,42,27,.06)!important}
+.mu-sidebar-wellbeing .mu-head{gap:5px;margin-bottom:7px!important;align-items:center}
+.mu-sidebar-wellbeing .mu-head h3{font-size:12px!important;line-height:1.2;margin:0!important}
+.mu-sidebar-wellbeing .mu-head span{font-size:9px!important;white-space:nowrap}
+.mu-sidebar-wellbeing .mu-moods{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;margin:0 0 7px!important}
+.mu-sidebar-wellbeing .mu-moods button{min-width:0!important;padding:5px 4px!important;font-size:9px!important;gap:4px!important;border-radius:14px!important}
+.mu-sidebar-wellbeing .mu-moods i{width:8px!important;height:8px!important;flex:0 0 8px}
+.mu-sidebar-wellbeing #muMoodSave,.mu-sidebar-wellbeing #homeWaterAdd{width:100%!important;min-height:29px!important;padding:6px 7px!important;font-size:9px!important;border-radius:15px!important}
+.mu-sidebar-wellbeing #muMoodFeedback{display:block;font-size:8px!important;line-height:1.25;margin-top:4px}
+.mu-sidebar-wellbeing .mu-water .mu-head h3:before{font-size:13px!important;margin-right:5px!important}
+.mu-sidebar-wellbeing .mu-water .mu-progress{height:7px!important;margin:6px 0 8px!important}
+@media(max-width:900px){.mu-sidebar-wellbeing{margin:8px 0}}
+</style>
+
 </head>
 <body><div class="app">
 <aside class="sidebar" id="sidebar"><div class="brand agenda-brand"><button class="brand-mark profile-avatar" id="profilePhotoBtn" title="Adicionar ou trocar foto" aria-label="Adicionar ou trocar foto">＋</button><input id="profilePhotoInput" type="file" accept="image/*" hidden><div class="agenda-brand-copy"><h1>AGENDA</h1><small>seu universo pessoal</small><button class="text-btn" id="profilePhotoEdit" style="font-size:11px;padding:2px 0">Adicionar foto</button></div></div>
@@ -2407,6 +2426,7 @@ html[data-theme="dark"] #page-estudos .study-exam-summary-link{
   <button class="active" data-page="tarefas">Meu Dia</button><button data-page="agenda">Meu Mês</button><button data-page="pixels">Meu Ano</button><button data-page="resumos">Resumos</button><button data-page="trabalho">Rotina profissional</button><button data-page="pdfs">Central de PDFs</button>
  </div>
 </nav></div>
+<div class="mu-sidebar-wellbeing" id="muSidebarWellbeing" aria-label="Bem-estar diário"></div>
 
 </aside>
 <main class="main"><div class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><div class="crumb">Meu espaço <span style="color:#dbc4a4">/</span> <span id="breadcrumb">Início</span></div></div></div><div id="muLayoutToolbar" aria-label="Organização do layout"><span class="mu-layout-status">Personalize a disposição dos blocos desta página.</span><button type="button" id="muLayoutToggle">✥ Ajustar layout</button><button type="button" id="muLayoutReset" hidden>Restaurar página</button></div><header class="lumi-page-heading" id="lumiPageHeading"><div class="lumi-heading-icon" id="lumiHeadingIcon">⌂</div><div><h1 id="lumiHeadingTitle">Início</h1><p id="lumiHeadingSubtitle">Seu espaço, seu ritmo. Organize seu dia com leveza.</p></div></header>
@@ -3483,3 +3503,19 @@ html:not([data-theme="dark"]) #page-financas .finance-bar i{background:var(--afe
 .mu-control-center{margin:18px 0 22px;padding:20px;border:1px solid var(--line);border-radius:22px;background:var(--surface, #fff)}.mu-control-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:16px}.mu-control-heading>div>span{font-size:10px;letter-spacing:1.5px;color:var(--muted);font-weight:700}.mu-control-heading h3{margin:5px 0;font-size:19px;color:var(--text)}.mu-control-heading p{margin:0;color:var(--muted);font-size:12px}.mu-control-heading>button,.mu-control-card>button{border:0;background:transparent;color:var(--accent,var(--primary));font:inherit;font-size:12px;font-weight:650;cursor:pointer}.mu-control-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.mu-control-card{min-width:0;padding:15px;border:1px solid var(--line);border-radius:17px;background:var(--card, #fff)}.mu-control-card-head{display:flex;align-items:center;gap:9px;margin-bottom:12px}.mu-control-card-head>span{width:32px;height:32px;display:grid;place-items:center;border-radius:11px;background:var(--soft,var(--surface));color:var(--accent,var(--primary));font-size:17px}.mu-control-card-head small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.1px;font-weight:700}.mu-control-card h4{margin:2px 0 0;font-size:13px;color:var(--text)}.mu-control-card>strong{display:block;font-size:25px;line-height:1.2;color:var(--text);margin-bottom:8px}.mu-control-card>p{min-height:36px;margin:0 0 12px;color:var(--muted);font-size:11px;line-height:1.5}.mu-control-list{min-height:62px;margin:0 0 12px}.mu-control-item{padding:7px 0;border-bottom:1px solid var(--line);font-size:11px;color:var(--text);line-height:1.4}.mu-control-item:last-child{border-bottom:0}.mu-control-item small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.mu-control-empty{font-size:11px;color:var(--muted);padding:8px 0}.mu-control-track{height:5px;border-radius:20px;background:var(--line);overflow:hidden;margin:12px 0 15px}.mu-control-track i{display:block;height:100%;width:0;border-radius:20px;background:var(--accent,var(--primary));transition:width .25s}.mu-control-card>button{padding:0;margin-top:4px}@media(max-width:900px){.mu-control-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.mu-control-center{padding:15px;border-radius:18px}.mu-control-heading{align-items:flex-start}.mu-control-heading>button{max-width:110px;text-align:right}.mu-control-grid{gap:8px}.mu-control-card{padding:12px}.mu-control-card>strong{font-size:22px}}
 </style>
 <!-- pages-html-asset-v3 -->
+
+
+<script id="mu-sidebar-wellbeing-move">
+(()=>{'use strict';
+ const place=()=>{
+  const target=document.getElementById('muSidebarWellbeing');
+  const mood=document.querySelector('#page-inicio .mu-home-quick-grid>.mu-mood');
+  const water=document.querySelector('#page-inicio .mu-home-quick-grid>.mu-water');
+  if(!target)return;
+  if(mood&&mood.parentElement!==target)target.appendChild(mood);
+  if(water&&water.parentElement!==target)target.appendChild(water);
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',place,{once:true});else place();
+})();
+</script>
+
