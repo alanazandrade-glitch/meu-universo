@@ -2406,8 +2406,6 @@ html[data-theme="dark"] #page-estudos .study-exam-summary-link{
 <aside class="sidebar" id="sidebar"><div class="brand agenda-brand"><button class="brand-mark profile-avatar" id="profilePhotoBtn" title="Adicionar ou trocar foto" aria-label="Adicionar ou trocar foto">＋</button><input id="profilePhotoInput" type="file" accept="image/*" hidden><div class="agenda-brand-copy"><h1>meu plano.</h1><small>SEU UNIVERSO PESSOAL</small><button class="text-btn" id="profilePhotoEdit" style="font-size:10px;padding:2px 0">Editar perfil</button></div><button type="button" class="mu-sidebar-collapse" id="muSidebarCollapse" aria-label="Recolher menu" title="Recolher menu"><span>▥</span></button></div>
 <div class="mu-navigation-stack">
 <nav class="nav" id="mainNav" aria-label="Navegação principal">
- <div class="mu-nav-home-label">INÍCIO</div>
- <button class="mu-flat-nav-item active" data-page="inicio"><span class="ico">⌂</span><span class="mu-flat-nav-label">Meu painel</span></button>
  <div class="mu-nav-group-label">PÁGINAS</div>
  <div class="mu-flat-nav-list">
   <button class="mu-flat-nav-item" data-page="agenda"><span class="ico">▦</span><span class="mu-flat-nav-label">Agenda</span></button>
@@ -2433,7 +2431,7 @@ html[data-theme="dark"] #page-estudos .study-exam-summary-link{
 <div class="mu-sidebar-wellbeing" id="muSidebarWellbeing" aria-label="Bem-estar diário"></div>
 
 </aside>
-<main class="main"><div class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><div class="crumb">Meu espaço <span style="color:#dbc4a4">/</span> <span id="breadcrumb">Início</span></div></div></div><div id="muLayoutToolbar" aria-label="Organização do layout"><span class="mu-layout-status">Personalize a disposição dos blocos desta página.</span><button type="button" id="muLayoutToggle">✥ Ajustar layout</button><button type="button" id="muLayoutReset" hidden>Restaurar página</button></div><header class="lumi-page-heading" id="lumiPageHeading"><div class="lumi-heading-icon" id="lumiHeadingIcon">⌂</div><div><h1 id="lumiHeadingTitle">Início</h1><p id="lumiHeadingSubtitle">Seu espaço, seu ritmo. Organize seu dia com leveza.</p></div></header>
+<main class="main"><div class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><button type="button" class="mu-top-home-button" data-page="inicio" aria-label="Ir para Meu painel"><span aria-hidden="true">⌂</span> Meu painel</button><div class="crumb"><span style="color:#dbc4a4">/</span> <span id="breadcrumb">Início</span></div></div></div><div id="muLayoutToolbar" aria-label="Organização do layout"><span class="mu-layout-status">Personalize a disposição dos blocos desta página.</span><button type="button" id="muLayoutToggle">✥ Ajustar layout</button><button type="button" id="muLayoutReset" hidden>Restaurar página</button></div><header class="lumi-page-heading" id="lumiPageHeading"><div class="lumi-heading-icon" id="lumiHeadingIcon">⌂</div><div><h1 id="lumiHeadingTitle">Início</h1><p id="lumiHeadingSubtitle">Seu espaço, seu ritmo. Organize seu dia com leveza.</p></div></header>
 <section class="page active" id="page-inicio">
 <div class="mu-hero"><div class="mu-greeting"><span class="mu-heart">♡</span><div><h2 id="welcomeTitle">Bom dia, Alana.</h2><p id="todayFocusDate">Hoje é 17 de dezembro de 2026.</p></div></div></div><section class="mu-life-overview" aria-label="Resumo da Minha Vida">
  <div class="mu-life-heading"><div><span>SEU UNIVERSO EM EQUILÍBRIO</span><h3>Minha Vida, em um olhar</h3></div><button type="button" data-go="saude">Ver meu bem-estar ↗</button></div>
@@ -3842,5 +3840,54 @@ body.mu-sidebar-collapsed #mainNav .mu-flat-nav-item .ico{font-size:18px!importa
  nav.querySelectorAll('.mu-flat-nav-item[data-page]').forEach(b=>b.addEventListener('click',()=>{nav.querySelectorAll('.mu-flat-nav-item').forEach(x=>x.classList.toggle('active',x===b))}));
  const current=document.querySelector('.page.active');
  if(current){const page=current.id.replace('page-','');nav.querySelectorAll('.mu-flat-nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page))}
+})();
+</script>
+
+<style id="mu-top-home-separation-v8">
+/* Separar o acesso ao painel do menu de páginas: sem navegação em árvore */
+.app{display:grid!important;grid-template-columns:250px minmax(0,1fr)!important;align-items:stretch!important;min-height:100vh!important;width:100%!important;max-width:100%!important;overflow-x:clip!important}
+#sidebar#sidebar{position:sticky!important;top:0!important;left:auto!important;display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;width:250px!important;min-width:250px!important;max-width:250px!important;height:100vh!important;min-height:100vh!important;max-height:100vh!important;margin:0!important;padding:22px 12px 14px!important;gap:0!important;overflow:hidden!important;background:#FFFEFC!important;border-right:1px solid #E8E2D9!important;border-bottom:0!important;box-shadow:none!important}
+#sidebar>.brand{display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:space-between!important;width:100%!important;margin:0 0 22px!important;padding:0 8px!important}
+#sidebar>.mu-navigation-stack{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;min-width:0!important;min-height:0!important;width:100%!important;overflow:hidden!important}
+#mainNav.nav{display:block!important;flex:1 1 auto!important;width:100%!important;min-width:0!important;min-height:0!important;max-height:100%!important;height:100%!important;margin:0!important;padding:0 4px 18px 0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain!important;white-space:normal!important;scrollbar-width:thin!important;scrollbar-color:#E1DBD2 transparent!important}
+#mainNav .mu-nav-group-label,#mainNav .mu-nav-system-label{display:block!important;width:100%!important;margin:0 0 9px!important;padding:0 9px!important;color:#76695E!important;font-size:10px!important;font-weight:550!important;letter-spacing:1.4px!important}
+#mainNav .mu-nav-system-label{margin-top:22px!important}
+#mainNav .mu-flat-nav-list,#mainNav .mu-nav-system{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:3px!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;overflow:visible!important}
+#mainNav .mu-flat-nav-item{display:flex!important;position:relative!important;float:none!important;flex:0 0 auto!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;width:100%!important;max-width:100%!important;min-width:0!important;min-height:40px!important;height:auto!important;margin:0!important;padding:8px 9px!important;border:1px solid transparent!important;border-radius:9px!important;background:transparent!important;color:#303B35!important;text-align:left!important;text-decoration:none!important;white-space:normal!important;overflow-wrap:anywhere!important;font-size:12px!important;font-weight:500!important;line-height:1.3!important;box-shadow:none!important;cursor:pointer!important}
+#mainNav .mu-flat-nav-item .ico{display:inline-flex!important;flex:0 0 19px!important;align-items:center!important;justify-content:center!important;width:19px!important;min-width:19px!important;font-size:16px!important;color:#718176!important}
+#mainNav .mu-flat-nav-item .mu-flat-nav-label{display:block!important;flex:1 1 auto!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#mainNav .mu-flat-nav-item.active{background:#E8EBE6!important;border-color:#E8EBE6!important;color:#35463D!important;font-weight:650!important}
+#mainNav .mu-flat-nav-item.active:before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:4px;background:#71877A}
+#mainNav .mu-flat-nav-item:hover{background:#F2F2ED!important}
+#sidebar .agenda-brand-copy h1{font-family:Arial,sans-serif!important;font-size:20px!important;font-weight:650!important;letter-spacing:-.8px!important;color:#667D70!important;margin:0 0 9px!important}
+#sidebar .agenda-brand-copy small{font-size:10px!important;letter-spacing:1.5px!important;color:#776C61!important}
+#sidebar .agenda-brand-copy .text-btn,#sidebar .brand-mark,#sidebar .mu-sidebar-wellbeing{display:none!important}
+#sidebar .mu-sidebar-collapse{display:grid!important;place-items:center!important;flex:0 0 32px!important;width:32px!important;height:32px!important;border:0!important;border-radius:9px!important;background:transparent!important;color:#65776D!important;font-size:18px!important;cursor:pointer!important}
+#sidebar .mu-sidebar-collapse:hover{background:#F0F1EC!important}
+.main{width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;padding:20px clamp(16px,2.5vw,36px) 48px!important;overflow-x:clip!important}
+.main>.topbar{display:flex!important;align-items:center!important;justify-content:flex-start!important;min-height:48px!important;width:100%!important;margin:0 0 14px!important;padding:0 0 10px!important;border-bottom:1px solid #E9E3DA!important}
+.mu-top-home-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-height:36px!important;padding:7px 14px!important;border:1px solid #DCD8CF!important;border-radius:10px!important;background:#E9ECE7!important;color:#46594D!important;font-size:13px!important;font-weight:650!important;cursor:pointer!important;white-space:nowrap!important}
+.mu-top-home-button span{font-size:17px!important;line-height:1!important}
+.mu-top-home-button:hover{background:#DFE5DE!important}
+.main .crumb{display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important;color:#8A8178!important;font-size:12px!important}
+body.mu-home-active .main{padding-left:clamp(16px,2.5vw,36px)!important}
+body.mu-sidebar-collapsed .app{grid-template-columns:68px minmax(0,1fr)!important}
+body.mu-sidebar-collapsed #sidebar#sidebar{width:68px!important;min-width:68px!important;max-width:68px!important;padding:18px 6px 0!important}
+body.mu-sidebar-collapsed #sidebar>.brand{justify-content:center!important;padding:0!important}
+body.mu-sidebar-collapsed #sidebar .agenda-brand-copy,body.mu-sidebar-collapsed #mainNav .mu-nav-group-label,body.mu-sidebar-collapsed #mainNav .mu-nav-system-label,body.mu-sidebar-collapsed #mainNav .mu-flat-nav-label{display:none!important}
+body.mu-sidebar-collapsed #sidebar .mu-sidebar-collapse{width:40px!important;height:40px!important;transform:rotate(180deg)}
+body.mu-sidebar-collapsed #mainNav .mu-flat-nav-item{justify-content:center!important;width:50px!important;min-height:42px!important;margin:2px auto!important;padding:7px 0!important}
+body.mu-sidebar-collapsed #mainNav .mu-flat-nav-item .ico{font-size:18px!important}
+@media(max-width:900px) and (min-width:761px){.app{grid-template-columns:230px minmax(0,1fr)!important}#sidebar#sidebar{width:230px!important;min-width:230px!important;max-width:230px!important}}
+@media(max-width:760px){.app{display:block!important;min-height:100vh!important;overflow-x:clip!important}#sidebar#sidebar{position:fixed!important;left:-270px!important;top:0!important;bottom:0!important;width:250px!important;min-width:250px!important;max-width:250px!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;padding:18px 12px 14px!important;transition:left .25s!important;box-shadow:12px 0 35px rgba(40,50,43,.12)!important}#sidebar#sidebar.open{left:0!important}#sidebar>.mu-navigation-stack{height:calc(100dvh - 95px)!important}#mainNav.nav{height:100%!important;max-height:100%!important;overflow-y:auto!important;overflow-x:hidden!important}.main{padding:12px 12px 36px!important}body.mu-home-active .main{padding-left:12px!important}body.mu-sidebar-collapsed .app{display:block!important}body.mu-sidebar-collapsed #sidebar#sidebar{left:-270px!important;width:250px!important;min-width:250px!important;max-width:250px!important}}
+</style>
+<script id="mu-top-home-separation-script-v8">
+(()=>{'use strict';
+ const nav=document.getElementById('mainNav');
+ const home=document.querySelector('.mu-top-home-button');
+ const setActive=page=>{nav?.querySelectorAll('.mu-flat-nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page));home?.classList.toggle('active',page==='inicio')};
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(!b)return;setActive(b.dataset.page)});
+ const active=document.querySelector('.page.active');
+ if(active)setActive(active.id.replace('page-',''));
 })();
 </script>
