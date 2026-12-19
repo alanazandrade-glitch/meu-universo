@@ -3956,3 +3956,23 @@ body.mu-sidebar-collapsed #mainNav .mu-flat-nav-item .ico{font-size:18px!importa
 body.mu-sidebar-collapsed #sidebar #mainNav .mu-flat-nav-item{display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;width:50px!important;min-width:50px!important;padding:8px 0!important}
 body.mu-sidebar-collapsed #sidebar #mainNav .mu-flat-nav-item .mu-flat-nav-label{display:none!important}
 </style>
+
+<style id="mu-nav-width-hard-fix-v11">
+/* V11: impedir que os itens do menu encolham até uma coluna de caracteres */
+@media(min-width:761px){
+ #sidebar#sidebar{box-sizing:border-box!important;width:264px!important;min-width:264px!important;max-width:264px!important}
+ #sidebar#sidebar>.mu-navigation-stack{display:block!important;box-sizing:border-box!important;flex:1 1 auto!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:0!important;overflow:hidden!important}
+ #sidebar#sidebar>.mu-navigation-stack>#mainNav.nav{display:block!important;box-sizing:border-box!important;position:relative!important;float:none!important;clear:both!important;width:100%!important;min-width:0!important;max-width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:0 4px 18px 0!important;overflow-x:hidden!important;overflow-y:auto!important}
+ #sidebar #mainNav .mu-flat-nav-list,#sidebar #mainNav .mu-nav-system{display:block!important;box-sizing:border-box!important;position:relative!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;overflow:visible!important}
+ #sidebar #mainNav .mu-flat-nav-item{box-sizing:border-box!important;display:flex!important;position:relative!important;float:none!important;clear:both!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;width:100%!important;min-width:220px!important;max-width:100%!important;height:auto!important;min-height:40px!important;margin:0 0 3px!important;padding:8px 10px!important;white-space:normal!important;writing-mode:horizontal-tb!important;word-break:normal!important;overflow-wrap:normal!important;transform:none!important}
+ #sidebar #mainNav .mu-flat-nav-item>.ico{display:inline-flex!important;position:static!important;flex:0 0 20px!important;width:20px!important;min-width:20px!important;max-width:20px!important;height:20px!important;margin:0!important;padding:0!important;writing-mode:horizontal-tb!important}
+ #sidebar #mainNav .mu-flat-nav-item>.mu-flat-nav-label{display:block!important;position:static!important;float:none!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;white-space:normal!important;writing-mode:horizontal-tb!important;text-orientation:mixed!important;word-break:normal!important;overflow-wrap:break-word!important;transform:none!important;clip:auto!important;font-family:"Jost",Arial,sans-serif!important;font-size:13px!important;font-weight:500!important;line-height:1.4!important;letter-spacing:0!important;text-align:left!important}
+}
+@media(max-width:760px){
+ #sidebar#sidebar>.mu-navigation-stack{width:100%!important;min-width:0!important}
+ #sidebar#sidebar>.mu-navigation-stack>#mainNav.nav{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important}
+ #sidebar #mainNav .mu-flat-nav-list,#sidebar #mainNav .mu-nav-system{display:block!important;width:100%!important;min-width:0!important}
+ #sidebar #mainNav .mu-flat-nav-item{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;width:100%!important;min-width:220px!important;max-width:100%!important;writing-mode:horizontal-tb!important}
+ #sidebar #mainNav .mu-flat-nav-item>.mu-flat-nav-label{display:block!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;writing-mode:horizontal-tb!important;word-break:normal!important;overflow-wrap:break-word!important;font-family:"Jost",Arial,sans-serif!important;font-size:13px!important;line-height:1.4!important;transform:none!important}
+}
+</style>
