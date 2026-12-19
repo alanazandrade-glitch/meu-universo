@@ -3519,3 +3519,60 @@ html:not([data-theme="dark"]) #page-financas .finance-bar i{background:var(--afe
 })();
 </script>
 
+
+
+<style id="mu-left-sidebar-navigation-v2">
+/* Navegação principal fixa na lateral esquerda; Pomodoro permanece no conteúdo da página. */
+.app{display:grid!important;grid-template-columns:258px minmax(0,1fr)!important;align-items:start!important;min-height:100vh!important}
+#sidebar#sidebar{
+ position:sticky!important;inset:0 auto auto 0!important;z-index:60!important;
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ width:258px!important;min-width:258px!important;max-width:258px!important;
+ height:100vh!important;min-height:100vh!important;max-height:100vh!important;
+ margin:0!important;padding:24px 16px 18px!important;gap:20px!important;
+ overflow:hidden!important;background:#F7F3EF!important;
+ border-right:1px solid #E9DED8!important;border-bottom:0!important;
+}
+#sidebar>.brand{flex:0 0 auto!important;margin:0!important;padding:0 8px 12px!important}
+#sidebar>.mu-navigation-stack{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;min-width:0!important;min-height:0!important;overflow:hidden!important}
+#mainNav.nav{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;max-height:none!important;height:auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;padding:0 2px 12px 0!important}
+#mainNav .mu-nav-primary{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important;flex-wrap:nowrap!important;overflow:visible!important;padding:0!important}
+#mainNav .mu-nav-primary button{display:flex!important;width:100%!important;min-height:42px!important;justify-content:flex-start!important;white-space:normal!important;text-align:left!important;border:1px solid transparent!important;border-radius:12px!important;background:transparent!important;padding:10px 11px!important;font-size:12px!important;font-weight:600!important;color:#75645F!important}
+#mainNav .mu-nav-primary button.active{background:#FFFFFF!important;border-color:#E9DED8!important;color:#452c1c!important;box-shadow:0 2px 8px rgba(69,44,28,.05)!important}
+#mainNav .mu-nav-primary .mu-config-link{margin:6px 0 0!important;width:100%!important;height:38px!important;min-height:38px!important;justify-content:flex-start!important;border:1px solid #E9DED8!important;border-radius:12px!important}
+#mainNav .mu-nav-subnav{display:none!important;flex-direction:column!important;align-items:stretch!important;gap:3px!important;flex-wrap:nowrap!important;padding:8px 0 8px 12px!important;margin:0 0 2px 10px!important;border-left:1px solid #D8BAB0!important}
+#mainNav .mu-nav-subnav.active{display:flex!important}
+#mainNav .mu-nav-subnav button{display:flex!important;justify-content:flex-start!important;width:100%!important;min-height:32px!important;white-space:normal!important;text-align:left!important;border:1px solid transparent!important;border-radius:9px!important;background:transparent!important;color:#75645F!important;padding:7px 9px!important;font-size:11px!important}
+#mainNav .mu-nav-subnav button.active{background:#FFFFFF!important;border-color:#E9DED8!important;color:#452c1c!important;font-weight:600!important}
+#mainNav .mu-nav-subnav button:hover,#mainNav .mu-nav-primary button:hover{background:#FFFFFF!important}
+#sidebar .mu-sidebar-wellbeing{flex:0 0 auto!important;max-height:36vh!important;overflow-y:auto!important;margin-top:auto!important}
+.main{width:100%!important;min-width:0!important;max-width:none!important;padding:22px clamp(18px,3vw,44px) 50px!important;margin:0!important}
+body.mu-home-active .main{padding-left:clamp(18px,3vw,44px)!important}
+#page-inicio .mu-main>.pomodoro-card{
+ position:relative!important;inset:auto!important;left:auto!important;top:auto!important;
+ width:min(100%,390px)!important;max-width:390px!important;min-width:0!important;
+ height:auto!important;max-height:none!important;margin:14px auto 18px!important;
+}
+@media(max-width:900px) and (min-width:761px){
+ .app{grid-template-columns:225px minmax(0,1fr)!important}
+ #sidebar#sidebar{width:225px!important;min-width:225px!important;max-width:225px!important;padding:20px 12px 16px!important}
+ .main{padding:18px 18px 40px!important}
+}
+@media(max-width:760px){
+ .app{display:block!important;min-height:100vh!important}
+ #sidebar#sidebar{
+  position:fixed!important;left:-280px!important;top:0!important;bottom:0!important;
+  width:258px!important;min-width:258px!important;max-width:258px!important;
+  height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
+  padding:20px 14px 16px!important;overflow:hidden!important;
+  transition:left .25s!important;box-shadow:12px 0 35px rgba(69,44,28,.14)!important;
+ }
+ #sidebar#sidebar.open{left:0!important}
+ #sidebar>.mu-navigation-stack{min-height:0!important}
+ #mainNav.nav{overflow-y:auto!important}
+ .main{padding:14px 14px 40px!important}
+ body.mu-home-active .main{padding-left:14px!important}
+ #page-inicio .mu-main>.pomodoro-card{position:relative!important;left:auto!important;top:auto!important;width:100%!important;max-width:390px!important;height:auto!important;margin:14px auto!important}
+}
+</style>
+
