@@ -2403,27 +2403,51 @@ html[data-theme="dark"] #page-estudos .study-exam-summary-link{
 
 </head>
 <body><div class="app">
-<aside class="sidebar" id="sidebar"><div class="brand agenda-brand"><button class="brand-mark profile-avatar" id="profilePhotoBtn" title="Adicionar ou trocar foto" aria-label="Adicionar ou trocar foto">＋</button><input id="profilePhotoInput" type="file" accept="image/*" hidden><div class="agenda-brand-copy"><h1>AGENDA</h1><small>seu universo pessoal</small><button class="text-btn" id="profilePhotoEdit" style="font-size:11px;padding:2px 0">Adicionar foto</button></div></div>
+<aside class="sidebar" id="sidebar"><div class="brand agenda-brand"><button class="brand-mark profile-avatar" id="profilePhotoBtn" title="Adicionar ou trocar foto" aria-label="Adicionar ou trocar foto">＋</button><input id="profilePhotoInput" type="file" accept="image/*" hidden><div class="agenda-brand-copy"><h1>meu plano.</h1><small>SEU UNIVERSO PESSOAL</small><button class="text-btn" id="profilePhotoEdit" style="font-size:10px;padding:2px 0">Editar perfil</button></div></div>
 <div class="mu-navigation-stack">
-<nav class="nav" id="mainNav" aria-label="Menus principais">
+<nav class="nav" id="mainNav" aria-label="Navegação principal">
+ <div class="mu-nav-home-label">INÍCIO</div>
+ <button class="mu-home-nav active" data-page="inicio"><span class="ico">⌂</span><span>Meu painel</span></button>
+ <div class="mu-nav-group-label">SEU PLANO</div>
  <div class="mu-nav-primary">
-  <button class="mu-main-nav-button active" data-page="inicio" data-menu-primary="vida"><span class="ico">♡</span>Minha Vida</button>
-  <button class="mu-main-nav-button" data-page="estudos" data-menu-primary="estudos"><span class="ico">✎</span>Estudos</button>
-  <button class="mu-main-nav-button" data-page="financas" data-menu-primary="financas"><span class="ico">◈</span>Finanças</button>
-  <button class="mu-main-nav-button" data-page="tarefas" data-menu-primary="tarefas"><span class="ico">▦</span>Tarefas e Compromissos</button>
-  <button class="mu-config-link" data-page="configuracoes" aria-label="Configurações" title="Configurações">⚙</button>
+  <button class="mu-main-nav-button active" type="button" data-page="inicio" data-menu-primary="vida" aria-expanded="true"><span class="ico">☼</span><span>Minha Vida</span><span class="mu-nav-chevron">⌄</span></button>
+  <div class="mu-nav-subnav active" data-menu-subnav="vida" aria-label="Páginas de Minha Vida">
+   <button class="active" data-page="inicio">Visão da vida</button>
+   <button data-page="tarefas">Meu dia</button>
+   <button data-page="agenda" data-calendar-view="week">Minha semana</button>
+   <button data-page="agenda" data-calendar-view="month">Meu mês</button>
+   <button data-page="pixels">Meu ano</button>
+   <button data-page="goals">Metas de vida</button>
+   <button data-page="notas">Minhas anotações</button>
+   <button data-page="saude">Saúde e bem-estar</button>
+   <button data-page="autocuidado">Beleza e autocuidado</button>
+   <button data-page="casa">Casa e Pet</button>
+   <button data-page="hobbies">Leituras e filmes</button>
+  </div>
+  <button class="mu-main-nav-button" type="button" data-page="financas" data-menu-primary="financas" aria-expanded="false"><span class="ico">▣</span><span>Minhas Finanças</span><span class="mu-nav-chevron">⌄</span></button>
+  <div class="mu-nav-subnav" data-menu-subnav="financas" aria-label="Páginas de Minhas Finanças">
+   <button data-page="financas">Visão financeira</button>
+   <button data-page="financas" data-scroll-to="transactionsList">Movimentações</button>
+   <button data-page="financas" data-scroll-to="transactionsList">Contas a pagar e receber</button>
+   <button data-page="financas" data-scroll-to="budgetPanel">Orçamento e metas financeiras</button>
+   <button data-page="financas" data-scroll-to="financeCategoryChart">Categorias e relatórios</button>
+  </div>
+  <button class="mu-main-nav-button" type="button" data-page="habitos" data-menu-primary="rotina" aria-expanded="false"><span class="ico">◷</span><span>Minha Rotina</span><span class="mu-nav-chevron">⌄</span></button>
+  <div class="mu-nav-subnav" data-menu-subnav="rotina" aria-label="Páginas de Minha Rotina">
+   <button data-page="habitos">Rotina do dia</button>
+   <button data-page="habitos">Hábitos e constância</button>
+   <button data-page="estudos" data-study-tab="pomodoro">Sessões de foco</button>
+   <button data-page="estudos" data-study-tab="overview">Concursos e estudos</button>
+   <button data-page="estudos" data-study-tab="subjects">Disciplinas e tópicos</button>
+   <button data-page="estudos" data-study-tab="statistics">Desempenho</button>
+   <button data-page="tarefas">Tarefas da rotina</button>
+   <button data-page="resumos" data-summary-select="month">Revisões semanais e mensais</button>
+  </div>
  </div>
- <div class="mu-nav-subnav active" data-menu-subnav="vida" aria-label="Páginas de Minha Vida">
-  <button class="active" data-page="inicio">Visão geral</button><button data-page="habitos">Hábitos e Rotina</button><button data-page="saude">Saúde</button><button data-page="autocuidado">Beleza e Autocuidado</button><button data-page="casa">Casa e Pet</button><button data-page="goals">Metas</button><button data-page="hobbies">Leituras e filmes</button><button data-page="notas">Anotações</button>
- </div>
- <div class="mu-nav-subnav" data-menu-subnav="estudos" aria-label="Páginas de Estudos">
-  <button class="active" data-page="estudos">Acompanhamento</button><button data-page="estudos" data-study-tab="overview" data-scroll-to="studyExamDetails">Concursos</button><button data-page="estudos" data-study-tab="subjects">Disciplinas e tópicos</button><button data-page="estudos" data-study-tab="statistics">Desempenho</button><button data-page="estudos" data-study-tab="pomodoro">Pomodoro</button>
- </div>
- <div class="mu-nav-subnav" data-menu-subnav="financas" aria-label="Páginas de Finanças">
-  <button class="active" data-page="financas">Resumo financeiro</button><button data-page="financas" data-scroll-to="transactionsList">Entradas e saídas</button><button data-page="financas" data-scroll-to="budgetPanel">Reserva e orçamento</button><button data-page="financas">Compras e desejos</button>
- </div>
- <div class="mu-nav-subnav" data-menu-subnav="tarefas" aria-label="Páginas de Tarefas e Compromissos">
-  <button class="active" data-page="tarefas">Meu Dia</button><button data-page="agenda">Meu Mês</button><button data-page="pixels">Meu Ano</button><button data-page="resumos">Resumos</button><button data-page="trabalho">Rotina profissional</button><button data-page="pdfs">Central de PDFs</button>
+ <div class="mu-nav-system-label">SISTEMA</div>
+ <div class="mu-nav-system">
+  <button data-page="configuracoes"><span class="ico">♙</span>Minha conta</button>
+  <button data-page="configuracoes"><span class="ico">⚙</span>Configurações</button>
  </div>
 </nav></div>
 <div class="mu-sidebar-wellbeing" id="muSidebarWellbeing" aria-label="Bem-estar diário"></div>
@@ -3575,4 +3599,77 @@ body.mu-home-active .main{padding-left:clamp(18px,3vw,44px)!important}
  #page-inicio .mu-main>.pomodoro-card{position:relative!important;left:auto!important;top:auto!important;width:100%!important;max-width:390px!important;height:auto!important;margin:14px auto!important}
 }
 </style>
+
+
+
+<style id="mu-left-sidebar-reference-v3">
+.app{display:grid!important;grid-template-columns:268px minmax(0,1fr)!important;align-items:stretch!important;min-height:100vh!important}
+#sidebar#sidebar{position:sticky!important;top:0!important;left:auto!important;z-index:60!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;flex-wrap:nowrap!important;width:268px!important;min-width:268px!important;max-width:268px!important;height:100vh!important;min-height:100vh!important;max-height:100vh!important;margin:0!important;padding:22px 15px 16px!important;gap:0!important;overflow:hidden!important;background:#FBFAF7!important;border-right:1px solid #EAE5DE!important;border-bottom:0!important;box-shadow:none!important}
+#sidebar>.brand{display:flex!important;flex:0 0 auto!important;align-items:center!important;gap:11px!important;margin:0 0 28px!important;padding:0 7px 18px!important;border-bottom:1px solid #EEE9E2!important}
+#sidebar .brand-mark{width:36px!important;height:36px!important;flex:0 0 36px!important;border:1px solid #DCD7CE!important;border-radius:11px!important;background:#F5F2EC!important;color:#7D8983!important}
+#sidebar .agenda-brand-copy h1{font-family:Georgia,serif!important;font-size:22px!important;line-height:1.1!important;font-weight:500!important;letter-spacing:-.7px!important;color:#586B65!important;margin:0 0 5px!important}
+#sidebar .agenda-brand-copy small{font-size:8px!important;letter-spacing:1.5px!important;color:#9A9188!important}
+#sidebar .agenda-brand-copy .text-btn{font-size:9px!important;color:#9A9188!important}
+#sidebar>.mu-navigation-stack{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;min-width:0!important;min-height:0!important;overflow:hidden!important}
+#mainNav.nav{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;max-height:none!important;height:auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;padding:0 3px 14px 0!important;scrollbar-width:thin!important;scrollbar-color:#DED8CF transparent!important}
+#mainNav .mu-nav-home-label,#mainNav .mu-nav-group-label,#mainNav .mu-nav-system-label{display:block!important;padding:0 9px!important;margin:0 0 8px!important;color:#A39A91!important;font-size:9px!important;font-weight:650!important;letter-spacing:1.45px!important}
+#mainNav .mu-nav-group-label{margin-top:24px!important}
+#mainNav .mu-home-nav,#mainNav .mu-main-nav-button,#mainNav .mu-nav-subnav button,#mainNav .mu-nav-system button{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;width:100%!important;min-height:39px!important;height:auto!important;margin:0!important;padding:9px 10px!important;border:1px solid transparent!important;border-radius:10px!important;background:transparent!important;color:#696D67!important;text-align:left!important;text-decoration:none!important;white-space:normal!important;font-size:12px!important;font-weight:500!important;line-height:1.35!important;box-shadow:none!important}
+#mainNav .mu-home-nav{margin-bottom:2px!important}
+#mainNav .mu-home-nav.active,#mainNav .mu-main-nav-button.active{background:#F0F2EE!important;border-color:#E6E9E3!important;color:#526B62!important;font-weight:650!important}
+#mainNav .mu-main-nav-button{min-height:43px!important;font-size:12px!important;font-weight:600!important}
+#mainNav .mu-main-nav-button .ico,#mainNav .mu-home-nav .ico,#mainNav .mu-nav-system .ico{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:18px!important;min-width:18px!important;font-size:15px!important;color:#8A958D!important}
+#mainNav .mu-nav-chevron{margin-left:auto!important;color:#A49E94!important;font-size:16px!important;transition:transform .2s ease!important}
+#mainNav .mu-main-nav-button[aria-expanded="true"] .mu-nav-chevron{transform:rotate(180deg)!important}
+#mainNav .mu-nav-subnav{display:none!important;flex-direction:column!important;align-items:stretch!important;gap:1px!important;flex-wrap:nowrap!important;padding:4px 0 9px 17px!important;margin:0 0 5px 17px!important;border-left:1px solid #E4DED5!important}
+#mainNav .mu-nav-subnav.active{display:flex!important}
+#mainNav .mu-nav-subnav button{min-height:32px!important;padding:7px 10px!important;font-size:11px!important;font-weight:450!important;color:#77766F!important;border-radius:8px!important}
+#mainNav .mu-nav-subnav button.active{background:#F2F1EC!important;border-color:#E9E5DC!important;color:#526B62!important;font-weight:650!important}
+#mainNav button:hover{background:#F3F2ED!important}
+#mainNav .mu-nav-system-label{margin-top:20px!important}
+#mainNav .mu-nav-system{display:flex!important;flex-direction:column!important;gap:2px!important}
+#mainNav .mu-nav-system button{min-height:36px!important;font-size:11px!important}
+#sidebar .mu-sidebar-wellbeing{flex:0 0 auto!important;max-height:27vh!important;overflow-y:auto!important;margin-top:auto!important;padding-top:12px!important;border-top:1px solid #EEE9E2!important}
+.main{width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;padding:22px clamp(18px,3vw,44px) 50px!important}
+body.mu-home-active .main{padding-left:clamp(18px,3vw,44px)!important}
+@media(max-width:900px) and (min-width:761px){.app{grid-template-columns:235px minmax(0,1fr)!important}#sidebar#sidebar{width:235px!important;min-width:235px!important;max-width:235px!important;padding:18px 12px 14px!important}.main{padding:18px 18px 40px!important}}
+@media(max-width:760px){.app{display:block!important;min-height:100vh!important}#sidebar#sidebar{position:fixed!important;left:-280px!important;top:0!important;bottom:0!important;width:268px!important;min-width:268px!important;max-width:268px!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;padding:18px 14px 15px!important;overflow:hidden!important;transition:left .25s!important;box-shadow:12px 0 35px rgba(69,44,28,.12)!important}#sidebar#sidebar.open{left:0!important}#sidebar>.mu-navigation-stack{min-height:0!important}#mainNav.nav{overflow-y:auto!important}.main{padding:14px 14px 40px!important}body.mu-home-active .main{padding-left:14px!important}}
+</style>
+
+
+<script id="mu-sidebar-reference-navigation-v3">
+(()=>{'use strict';
+ const nav=document.getElementById('mainNav');if(!nav)return;
+ const groups=[...nav.querySelectorAll('[data-menu-subnav]')];
+ const primaries=[...nav.querySelectorAll('[data-menu-primary]')];
+ const openGroup=(key)=>{
+  groups.forEach(g=>g.classList.toggle('active',g.dataset.menuSubnav===key));
+  primaries.forEach(b=>{const active=b.dataset.menuPrimary===key;b.classList.toggle('active',active);b.setAttribute('aria-expanded',active?'true':'false')});
+ };
+ const pageGroups={inicio:'vida',tarefas:'vida',agenda:'vida',pixels:'vida',goals:'vida',notas:'vida',saude:'vida',autocuidado:'vida',casa:'vida',hobbies:'vida',financas:'financas',habitos:'rotina',estudos:'rotina',resumos:'rotina'};
+ nav.addEventListener('click',e=>{
+  const primary=e.target.closest('[data-menu-primary]');
+  if(primary){openGroup(primary.dataset.menuPrimary);return;}
+  const sub=e.target.closest('.mu-nav-subnav button');
+  if(!sub)return;
+  const group=sub.closest('[data-menu-subnav]')?.dataset.menuSubnav;
+  if(group)openGroup(group);
+  nav.querySelectorAll('.mu-nav-subnav button').forEach(b=>b.classList.toggle('active',b===sub));
+  const studyTab=sub.dataset.studyTab;
+  if(studyTab)setTimeout(()=>{const target=nav.ownerDocument.querySelector('#page-estudos [data-study-tab="'+studyTab+'"]');if(target)target.click()},80);
+  const calendarView=sub.dataset.calendarView;
+  if(calendarView==='week')setTimeout(()=>{const t=document.getElementById('weekToggle');if(t&&!t.classList.contains('active'))t.click()},100);
+  if(calendarView==='month')setTimeout(()=>{const t=document.getElementById('weekToggle');if(t&&t.classList.contains('active'))t.click()},100);
+  const summary=sub.dataset.summarySelect;
+  if(summary)setTimeout(()=>{const t=document.querySelector('[data-summary-period="'+summary+'"]');if(t)t.click()},80);
+  const anchor=sub.dataset.scrollTo;
+  if(anchor)setTimeout(()=>{const t=document.getElementById(anchor);if(t)t.scrollIntoView({behavior:'smooth',block:'center'})},140);
+ });
+ document.addEventListener('click',e=>{
+  const p=e.target.closest('[data-page]');if(!p||nav.contains(p))return;
+  const group=pageGroups[p.dataset.page];if(group)openGroup(group);
+ });
+ const active=nav.querySelector('.mu-nav-subnav button.active');if(active){const group=active.closest('[data-menu-subnav]')?.dataset.menuSubnav;if(group)openGroup(group)}
+})();
+</script>
 
